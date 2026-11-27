@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/logo-uts.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="HU-CHECK UTS — Herramienta inteligente institucional para la evaluación de calidad de historias de usuario. Unidades Tecnológicas de Santander." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700;800&amp;family=Source+Sans+3:ital,wght@0,300;0,400;0,600;0,700;1,400&amp;display=swap" rel="stylesheet" />
+    <title>HU-CHECK UTS · Unidades Tecnológicas de Santander</title>
+    <script>
+      // Aplica tema, contraste y tamaño de texto antes de pintar (evita el destello)
+      (function() {
+        var root = document.documentElement;
+        var state = null, version = 0;
+        try {
+          var data = JSON.parse(localStorage.getItem('hu-check-auth') || 'null');
+          if (data && data.state) { state = data.state; version = data.version || 0; }
+        } catch (e) {}
+        // El oscuro institucional es el tema por defecto
+        if (!(state && version >= 1 && state.theme === 'claro')) {
+          root.setAttribute('data-theme', 'oscuro');
+        }
+        if (state && state.highContrastMode) root.classList.add('high-contrast');
+        if (state && version >= 1 && state.fontScale) {
+          root.style.setProperty('--escala', state.fontScale);
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

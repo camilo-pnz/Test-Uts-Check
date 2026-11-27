@@ -1,0 +1,138 @@
+HU-CHECK UTS - REDISEÑO DEL FRONTEND
+Resumen de cambios y punto en el que quedó el trabajo
+Fecha: 12 de noviembre de 2026
+
+
+1. EN UNA FRASE
+---------------
+El frontend pasó a la identidad institucional de la UTS (uts.edu.co), con tema
+oscuro por defecto. El evaluador, el panel docente y proyectos ya tienen la
+estructura nueva. La guía y los modales solo recibieron los colores del tema.
+Falta revisar en pantalla proyectos, la guía y los modales.
+
+
+2. DIRECCIÓN DE DISEÑO ELEGIDA
+------------------------------
+Se descartaron "Tinta y calma" (se sintió robótica), "Mentor" y "Santander".
+La dirección aprobada es la institucional UTS:
+
+- Colores: verde oscuro #132F20, verde escudo #34531F, verde limón #C3D730,
+  papel #FBF8F3.
+- Tres temas: oscuro (por defecto), claro y alto contraste (negro, blanco y
+  amarillo).
+- Tipografías: Raleway para títulos y botones, Source Sans 3 para el texto.
+- Cabecera con el logo de la UTS; el apartado activo se subraya en limón.
+- Sin barra de servicios ni "Atención al ciudadano".
+- Un solo botón flotante de accesibilidad en la esquina inferior izquierda:
+  tema, tamaño del texto (90 % a 130 %), alto contraste y atajos.
+- Lenguaje llano y cercano ("uteísta"), sin emojis como íconos.
+
+La maqueta de referencia está en .impeccable/mocks/uts-institucional.html.
+PRODUCT.md ya describe esta dirección.
+
+
+3. QUÉ SE CAMBIÓ
+----------------
+Base (frontend/):
+- src/index.css: tokens de los tres temas, clases nuevas (boton-primario,
+  boton-secundario, boton-quieto, tarjeta, ficha, campo, segmento, marca).
+  Las clases antiguas (card, btn-*, input, badge-*) y las variables --uts-*
+  ahora toman los colores del tema.
+- tailwind.config.ts: tokens nuevos y las escalas de color de Tailwind
+  (emerald, amber, rose, slate...) apuntan a los tokens del tema.
+- index.html: aplica tema, contraste y tamaño de texto antes de pintar.
+- src/store/index.ts: tema oscuro por defecto, tamaño de texto (fontScale) y
+  versión 1 del estado guardado (quien tenía tema claro pasa a oscuro una vez).
+- src/App.tsx: pie nuevo, botón de accesibilidad fuera del contenedor antiguo.
+
+Vistas con estructura nueva (src/components/):
+- Navbar.tsx: cabecera institucional.
+- FloatingAccessibility.tsx: botón y panel de accesibilidad.
+- PlaygroundView.tsx y ResultadoEvaluacion.tsx: evaluador. El resultado
+  muestra banda, puntaje, escala con umbrales 60 y 80, la historia con
+  marcatextos (quién, qué, para qué) y hasta tres mejoras con
+  "Sube hasta N puntos".
+- TeacherDashboard.tsx y SecurityBlocksPanel.tsx: panel docente.
+- ProjectsView.tsx: proyectos (lista de proyectos, historias en lista,
+  detalle de la historia, valoración del docente, historias parecidas).
+- Banda.tsx (nuevo): insignia de banda compartida por docente y proyectos.
+- RoleBadge.tsx: distintivo de rol sin emojis.
+
+Solo colores del tema, estructura anterior:
+- GuideView, EvaluationDashboard, AIEvaluationView, HybridEvaluationView,
+  SemanticComparator, AuthModal, AIAssistantModal, TeacherReviewModal,
+  SprintRoadmapModal, AccessibilityShortcutsModal, SecurityBlockModal,
+  CriteriaEditorModal, QuickUserSwitcher, Toast y los modales de proyectos.
+
+Atajos de teclado: siguen iguales (Alt+1 a Alt+4, Alt+H, Alt+I, Alt+K) y se
+agregó Alt+T para cambiar de tema.
+
+
+4. QUÉ ESTÁ VERIFICADO
+----------------------
+Con compilación (después del último cambio):
+- npx tsc --noEmit: sin errores.
+- npm run test: 2 de 2 pruebas pasan.
+- npm run build: termina bien.
+- Detector de impeccable: sin hallazgos en los archivos nuevos.
+
+Con capturas de pantalla (en .impeccable/review/uts/):
+- Evaluador en oscuro, claro, alto contraste y móvil.
+- Panel de accesibilidad.
+- Panel docente en oscuro y claro, con la sesión del docente demo.
+
+OJO: esas capturas son anteriores al cambio de la capa de estilos antigua y a
+la migración de proyectos.
+
+
+5. QUÉ FALTA
+------------
+Sin revisar en pantalla:
+- Proyectos: toda la vista nueva.
+- La guía, el detalle completo de la evaluación y todos los modales, después
+  de pasarlos a los colores del tema.
+- Panel docente con historias evaluadas (los proyectos demo no tenían
+  ninguna): bandas de color, barras por dimensión y lista de fallas.
+- Panel docente en alto contraste y en móvil.
+
+Sin migrar de estructura:
+- Guía INVEST.
+- Modales: ingreso, asistente de IA, valoración del docente, hoja de ruta,
+  atajos, bloqueo de seguridad, y los modales de proyectos (nuevo proyecto,
+  nueva historia, editar, historial, comparar versiones, matriz de similitud).
+- Detalle completo de la evaluación y comparador de historias.
+
+Pendientes del proceso de diseño:
+- Escribir DESIGN.md y hacer la revisión final de impeccable.
+- El brief en .impeccable/surfaces/ todavía describe "Tinta y calma".
+
+Pendientes que ya existían:
+- npm run lint falla: no hay eslint.config.js para ESLint 9.
+- El ejemplo "Historia vaga" ("Quiero ver notas rapido y facil") lo bloquea
+  el filtro de entradas.
+- En el panel docente quité los porcentajes junto a cada dimensión porque no
+  coincidían con los de la guía. Conviene confirmar cuáles son los vigentes.
+- En la base de desarrollo hay filas de prueba en security_blocks.
+
+
+6. COSAS A TENER EN CUENTA
+--------------------------
+- Servidores: el frontend (5173) y el backend (8000) quedaron detenidos por
+  falta de memoria en el equipo. Para verlos de nuevo: iniciar.bat.
+- Git: frontend/src/components/ no está versionado, así que estos cambios no
+  se pueden deshacer con git.
+- Respaldo: antes del cambio masivo de estilos se guardó una copia de los
+  componentes y estilos en una carpeta temporal de la sesión:
+  C:\Users\camil\AppData\Local\Temp\claude\e0edae232c278b0d\23f2d060-e11d-4930-bd01-e726f89304ff\scratchpad\respaldo
+  Es temporal: si se quiere conservar, hay que copiarla a otro lugar.
+  Esa copia ya incluye el evaluador y el panel docente nuevos, pero no la
+  vista de proyectos nueva.
+
+
+7. SIGUIENTE PASO SUGERIDO
+--------------------------
+1. Arrancar la app con iniciar.bat.
+2. Revisar proyectos, la guía y los modales en oscuro, claro y alto
+   contraste, y corregir lo que se vea mal.
+3. Migrar la ventana de valoración del docente y luego la guía.
+4. Escribir DESIGN.md y hacer la revisión final.

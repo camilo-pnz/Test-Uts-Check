@@ -1,0 +1,1152 @@
+[
+  // =========================================================================
+  // LOTE 1: HU-01 a HU-13 (Dominio: Gestión Agrícola y Trazabilidad de Cacao y Café / Perfil dominante: El estudiante que conoce el campo cafetero/cacaotero pero falla en el beneficio o encadena flujos en Gherkin)
+  // =========================================================================
+  {
+    "titulo_hu": "HU-01 Registro de pesaje diario por recolector al destare",
+    "hu": "Como productor dueño de finca kiero registrar los kilos netos de cafe cereza recolectados por cada jornalero al final de la tarde descontando el peso del costal (destare) para liquidar el pago exacto de la semana sin discusiones en el beneficiadero",
+    "ca": "Escenario 1: Cálculo de peso neto y valor ganado en el día\nDado que la tarifa vigente por kilo de café cereza recolectado en el lote \"El Mirador\" es de $900 COP y el peso de la estopa vacía (tara) está fijado en 0.5 kg\nCuando el productor pesa la saca del recolector \"José Urbina\" registrando un peso bruto en báscula de 45.5 kg\nEntonces el sistema descuenta los 0.5 kg de tara, registra 45.0 kg netos recolectados y acumula $40.500 COP en la cuenta semanal del recolector.\n\nEscenario 2: Advertencia por porcentaje de grano verde superior al permitido\nDado que la muestra de revisión del bulto entregado supera el 5% de granos verdes inmaduros\nCuando el productor marca la casilla \"Penalización por grano verde (>5%)\" con 8% detectado\nEntonces el sistema registra la observación de calidad sobre esa pesada para el cálculo o descuento pactado de bonificación.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "G": 2,
+    "errores": [],
+    "ruido_redaccion": [
+      "ortografía",
+      "tildes omitidas",
+      "tecleos mal escritos",
+      "falta de puntuación"
+    ],
+    "motivo_principal": "Ninguno (cumple todos los criterios)",
+    "motivo_secundario": "",
+    "justificacion": "A pesar del 'kiero' y la falta de tildes en el enunciado, la historia captura con total autenticidad el proceso de destare en finca cafetera y aporta un valor clarísimo. Los escenarios en Gherkin usan cifras concretas de peso bruto, tara y tarifa por kilo."
+  },
+  {
+    "titulo_hu": "HU02 - Monitoreo de curva de fermentacion de cacao en cajones",
+    "hu": "Como operario de planta de secado quiero registrar la temperatura de la masa de cacao en los cajones de madera cada 24 horas y el momento de cada volteo para llevar el registro de la temperatura y los volteos del cacao.",
+    "ca": "Escenario 1: Alerta de volteo obligatorio a las 48 horas\nDado que el lote de cacao en baba \"FERM-2026-14\" (clon ICS-95) cumplió 48 horas desde el encajonado y registra una temperatura interna de 45.2 °C\nCuando el operario registra la lectura térmica de las 48 horas\nEntonces el sistema habilita y exige confirmar la tarea \"Primer Volteo de Masa (Paso a Cajón 2)\" para oxigenar el grano.\n\nEscenario 2: Alerta por fermentación fría o pasmada\nDado que el lote lleva 72 horas en el cajón de fermentación y la temperatura esperada debe ser de al menos 44.0 °C\nCuando el operario registra una temperatura de 34.5 °C\nEntonces el sistema emite la alerta \"Riesgo de sub-fermentación: temperatura inferior a 44 °C al tercer día\" para cubrir la masa con costales de fique.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 1,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "G": 2,
+    "errores": [
+      7
+    ],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "motivo_principal": "El beneficio ('para llevar el registro de la temperatura y los volteos del cacao') solo repite con otras palabras la misma funcionalidad descrita en el 'quiero'.",
+    "motivo_secundario": "",
+    "justificacion": "Los escenarios de aceptación son magníficos y manejan los umbrales térmicos reales de la fermentación aeróbica y anaeróbica del cacao. Sin embargo, penalizo el criterio Valiosa (V=1) porque el 'para qué' es circular: repite que quieres registrar la temperatura y los volteos, en lugar de explicar el beneficio real (desarrollar los precursores de aroma a chocolate fino y evitar granos pizarrosos o sobrefermentados)."
+  },
+  {
+    "titulo_hu": "HU_03_Muestreo_Broca_Y_Roya",
+    "hu": "Como agrónomo supervisor de cultivo quiero registrar el porcentaje de infestación de broca en 30 árboles muestreados al azar por hectárea para determinar si el lote supera el umbral de acción económica del 2% y focalizar el control biológico o químico solo en los focos afectados.",
+    "ca": "Escenario 1: Lote supera el umbral del 2% de infestación por broca\nDado que el agrónomo evalúa el lote \"La Esperanza\" (variedad Castillo) contando 3.000 frutos totales en las ramas muestreadas\nCuando registra que 120 frutos presentan perforación de broca\nEntonces el sistema calcula un nivel de infestación del 4.0%, marca el lote en estado \"Alerta Roja - Supera umbral del 2%\" y habilita la orden de aplicación localizada de Beauveria bassiana.\n\nEscenario 2: Infestación controlada bajo el umbral\nDado que de 3.000 frutos evaluados en el lote \"San Pedro\" solo 30 presentan perforación\nCuando el agrónomo guarda el monitoreo fitosanitario\nEntonces el sistema calcula un 1.0% de infestación y clasifica el lote en \"Nivel Seguro (< 2%) - Continuar recolección sanitaria (Re-re)\".",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "G": 2,
+    "errores": [],
+    "ruido_redaccion": [],
+    "motivo_principal": "Ninguno (cumple todos los criterios)",
+    "motivo_secundario": "",
+    "justificacion": "Historia impecable: aplica la metodología real de Cenicafé para muestreo de broca, expresa un beneficio agronómico y económico contundente y define cálculos verificables en Gherkin."
+  },
+  {
+    "titulo_hu": "HU-04 Evaluación sensorial en mesa de catación (Puntaje SCA)",
+    "hu": "Como catador certificado de grano quiero registrar la calificación de los 10 atributos sensoriales (fragancia/aroma, sabor, postgusto, acidez, cuerpo, balance, uniformidad, taza limpia, dulzor y puntaje del catador) de una muestra codificada a ciegas para determinar si el microlote alcanza los 84 puntos de café especial y asignarle su sobreprecio de calidad.",
+    "ca": "Escenario: Catación a ciegas y exportación del lote\nDado que el catador evalúa la muestra ciega \"M-409\" en 5 tazas con tueste medio Agtron 58\nCuando califica cada uno de los 10 atributos con 8.5 puntos y registra 0 tazas defectuosas (sin fermento ni fenol)\nEntonces el sistema suma un puntaje SCA final de 85.0 puntos clasificando el lote como \"Café Especial Excelente\"\nY cuando el comprador internacional en Hamburgo prueba la muestra enviada por DHL la semana siguiente\nY cuando el banco central aprueba el reintegro de divisas en dólares\nEntonces se le paga la prima al caficultor.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Parcial",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "G": 1,
+    "errores": [
+      19
+    ],
+    "ruido_redaccion": [],
+    "motivo_principal": "El escenario Gherkin encadena dos cláusulas 'Y cuando' después del 'Entonces', mezclando el puntaje de laboratorio con el envío internacional por DHL y el reintegro bancario de divisas.",
+    "motivo_secundario": "Falta un escenario donde se descuenten puntos por defectos en taza (2 puntos por quaker/ligero o 4 puntos por fenol).",
+    "justificacion": "El enunciado de la historia y la primera mitad del escenario sobre el protocolo SCA están excelentes. El problema es que después del 'Entonces' agregaste dos 'Y cuando' de otros actores semanas después (el comprador en Hamburgo y el banco central), mezclando procesos de comercio exterior dentro del escenario de catación."
+  },
+  {
+    "titulo_hu": "HU 5 - Certificado de no deforestacion (EUDR) para exportacion",
+    "hu": "Como comprador de exportación quiero consultar el polígono georreferenciado de las fincas que aportaron grano a un lote de exportación para verificar que no provengan de áreas deforestadas después de diciembre de 2020 y cumplir el reglamento de la Unión Europea.",
+    "ca": "Escenario: Verificación de polígonos de finca\nDado que el comprador selecciona el lote de exportación \"EXP-COL-88\" de 250 sacos de 70 kg\nCuando abre el visor geográfico de trazabilidad\nEntonces el mapa se ve profesional, carga rápido y muestra de forma amigable y segura que las fincas cumplen con todo.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 0,
+    "G": 1,
+    "errores": [
+      18,
+      20
+    ],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "motivo_principal": "El 'Entonces' utiliza únicamente calificativos subjetivos y ambiguos ('se ve profesional, carga rápido, amigable, segura y cumplen con todo') imposibles de verificar.",
+    "motivo_secundario": "",
+    "justificacion": "El enunciado de la historia aborda una necesidad crítica actual (Reglamento Europeo EUDR de cero deforestación), pero el escenario Gherkin arruina la verificabilidad (T=0, G=1) al pedir que el mapa 'se vea profesional, amigable y muestre que cumplen con todo'. Debiste especificar el cruce espacial del polígono GeoJSON contra la capa de cobertura boscosa 2020 y de áreas protegidas."
+  },
+  {
+    "titulo_hu": "HU-06 Control de humedad final del grano en secado solar o silo",
+    "hu": "Como operario de planta de secado quiero registrar las mediciones periódicas de porcentaje de humedad del café pergamino o cacao seco y bloquear el empaque en sacos de fique si la humedad está fuera del rango entre 10.0% y 12.0% para evitar la proliferación de hongos (Ocratoxina A) por exceso de humedad o la fractura de la almendra en trilla por sobresecado.",
+    "ca": "Escenario 1: Aprobación de lote para ensacado en rango óptimo (10.0% a 12.0%)\nDado que la tanda de secado \"SEC-901\" de café pergamino seco lleva 28 horas en marquesina solar\nCuando el operario mide con el determinador de humedad tres submuestras cuyo promedio es 11.2% y lo registra en el sistema\nEntonces el sistema aprueba el lote en estado \"Secado Óptimo (11.2%) - Habilitado para empaque en saco y almacenamiento\".\n\nEscenario 2: Bloqueo de empaque por grano húmedo (> 12.0%)\nDado que la medición de humedad del lote de cacao \"CAC-330\" arroja un 14.5% (superior al máximo permitido de 7.5% para cacao o 12.0% para café)\nCuando el operario intenta generar las etiquetas de empaque para bodega de producto terminado\nEntonces el sistema bloquea el cierre de secado e indica \"Humedad fuera de norma: riesgo de moho en almacenamiento, continúe el proceso de secado\".",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "G": 2,
+    "errores": [],
+    "ruido_redaccion": [],
+    "motivo_principal": "Ninguno (cumple todos los criterios)",
+    "motivo_secundario": "",
+    "justificacion": "Excelente historia agroindustrial: explica con total rigor técnico por qué el rango del 10% al 12% previene tanto hongos/ocratoxinas como pérdida de peso y cristalización del grano, respaldado por escenarios Gherkin impecables."
+  },
+  {
+    "titulo_hu": "HU7 Calibracion y cambio de bateria de sondas IoT de humedad de suelo",
+    "hu": "Como técnico de mantenimiento de sensores de suelo quiero recibir una orden de visita técnica cuando un nodo LoRaWAN del cultivo reporte batería inferior al 15% o lecturas congeladas de conductividad eléctrica durante más de 6 horas",
+    "ca": "Escenario 1: Generación de ticket de mantenimiento por batería crítica\nDado que el sensor tensiométrico \"NODO-LOTE4-02\" instalado a 30 cm de profundidad reporta un nivel de batería de 12% (inferior al umbral del 15%)\nCuando el sistema procesa el paquete de estado diario de la estación\nEntonces crea una orden de trabajo preventiva asignada al técnico de zona con las coordenadas GPS del poste y el repuesto requerido \"Batería LiFePO4 3.6V\".",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 0,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "G": 2,
+    "errores": [
+      5
+    ],
+    "ruido_redaccion": [
+      "tildes omitidas",
+      "falta de punto final"
+    ],
+    "motivo_principal": "Beneficio ausente en el enunciado de la HU (olvidó escribir la cláusula 'para...').",
+    "motivo_secundario": "",
+    "justificacion": "El caso de uso para el técnico de sensores de suelo y el escenario Gherkin están muy bien redactados, pero dejaste incompleta la historia al omitir por completo el 'para qué' (p. ej., evitar vacíos de datos climáticos y fallos en el riego automatizado). Sin beneficio explícito, el criterio Valiosa vale 0."
+  },
+  {
+    "titulo_hu": "HU-08Cuarentena por deteccion de Moniliasis o Escoba de Bruja en cacao",
+    "hu": "Como inspector fitosanitario quiero bloquear la expedición de guías de movilización de material vegetal (semillas o varetas porta-yemas) de una finca utilizando un smart contract en Solidity sobre la red Polygon y un mapa en Mapbox GL con polígonos fucsia #FF00FF cuando detecte un foco severo de Moniliophthora roreri para evitar la propagación de la plaga a otros municipios.",
+    "ca": "Escenario 1: Bloqueo de guía de movilización de material reproductivo en predio en cuarentena\nDado que la finca \"Villa Cacao\" con registro ICA \"068-441\" fue declarada en estado \"Cuarentena Fitosanitaria por foco de Moniliasis (>25% de mazorcas afectadas)\"\nCuando el productor o un viverista solicita una licencia de movilización de 500 plántulas o varetas de injerto desde esa finca\nEntonces el sistema rechaza automáticamente la expedición de la guía e informa la resolución de cuarentena vigente.\n\nEscenario 2: Permiso condicionado solo para grano seco fermentado libre de corteza\nDado que la restricción cuarentenaria aplica al material vegetal fresco y mazorcas enteras\nCuando se solicita movilizar 10 sacos de grano de cacao ya fermentado y seco al 7% hacia la fábrica de chocolatería\nEntonces el sistema permite emitir la guía de tránsito comercial tras adjuntar el acta de inspección de grano limpio.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 0,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "G": 2,
+    "errores": [
+      9,
+      14
+    ],
+    "ruido_redaccion": [
+      "espaciado descuidado",
+      "spanglish"
+    ],
+    "motivo_principal": "Impone tecnologías específicas y estilos visuales ('smart contract en Solidity sobre la red Polygon y un mapa en Mapbox GL con polígonos fucsia #FF00FF') dentro del enunciado de la HU.",
+    "motivo_secundario": "Exceso de detalle de implementación que vuelve rígida la historia.",
+    "justificacion": "Los dos escenarios Gherkin demuestran un conocimiento fitosanitario sobresaliente (diferenciando varetas/plántulas restringidas frente a grano seco comercial). Sin embargo, anulaste la Negociabilidad (N=0) en el enunciado de la HU al exigir Solidity, la red Polygon, Mapbox GL y el color hexadecimal #FF00FF."
+  },
+  {
+    "titulo_hu": "HU 09 - Consulta de precios del cafe",
+    "hu": "Como usuario quiero ver el precio del café en la aplicación para saber a cómo está el café.",
+    "ca": "Escenario: Ver precio del café\nDado que el usuario entra a la aplicación\nCuando consulta el precio del café\nEntonces el sistema le muestra el precio del café.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 1,
+    "E": 2,
+    "S": 2,
+    "T": 1,
+    "G": 1,
+    "errores": [
+      1,
+      7,
+      16,
+      22
+    ],
+    "ruido_redaccion": [],
+    "motivo_principal": "Rol genérico ('usuario'), beneficio redundante ('ver el precio... para saber a cómo está') y escenario Gherkin tautológico sin datos concretos.",
+    "motivo_secundario": "No especifica si es precio interno de referencia por carga de 125 kg con factor de rendimiento 88, cotización en Bolsa de Nueva York (Contrato C) o precio de cacao por kilo.",
+    "justificacion": "Usar 'Como usuario' y decir 'quiero ver el precio para saber a cómo está' no aporta contexto ni valor de negocio (V=1). Además, el escenario Gherkin solo repite la misma frase sin definir la unidad comercial (carga de 125 kg de pergamino seco), el factor de rendimiento en trilla ni la cooperativa o punto de compra de referencia."
+  },
+  {
+    "titulo_hu": "HU10 - Ingesta MQTT de telemetría de estaciones agrometeorológicas",
+    "hu": "Como broker Eclipse Mosquitto quiero recibir los paquetes binarios CBOR por el tópico mqtt/fincas/+/sensores desde los ESP32 y hacer un INSERT batch en InfluxDB cada 5 minutos para guardar las series de tiempo.",
+    "ca": "1. Configurar certificados TLS mTLS en el puerto 8883 de Mosquitto.\n2. Escribir un consumidor en Rust que decodifique el payload CBOR.\n3. Crear el bucket agro_metrics en InfluxDB con política de retención de 90 días.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "No",
+    "I": 2,
+    "N": 0,
+    "V": 1,
+    "E": 2,
+    "S": 2,
+    "T": 1,
+    "G": 0,
+    "errores": [
+      2,
+      8,
+      17
+    ],
+    "ruido_redaccion": [
+      "spanglish"
+    ],
+    "motivo_principal": "Rol técnico equivocado ('Como broker Eclipse Mosquitto'), tarea pura de arquitectura IoT/bases de datos disfrazada de HU y criterios de aceptación redactados como lista de tareas de programación.",
+    "motivo_secundario": "No utiliza formato Gherkin.",
+    "justificacion": "Un broker MQTT no es un usuario del sistema agrícola y configurar puertos TLS o escribir consumidores en Rust para InfluxDB son tareas técnicas de implementación, no historias de usuario (N=0, V=1). Además, redactaste los criterios de aceptación como una lista de pasos de infraestructura en lugar de escenarios Gherkin orientados al comportamiento."
+  },
+  {
+    "titulo_hu": "HU-11 Consulta de acumulado semanal de kilos y préstamos por recolector",
+    "hu": "Como recolector de cosecha por jornal (o al destajo por kilo) quiero consultar desde mi celular el resumen diario de kilos que me pesaron en el beneficiadero y los vales de alimentación o anticipos descontados para verificar que mi liquidación del sábado esté completa antes de hacer fila en el pago.",
+    "ca": "Escenario 1: Visualización detallada de pesadas de la semana y saldo neto a recibir\nDado que el recolector \"Pedro Gómez\" acumuló de lunes a viernes 320 kg netos de café cereza a $900 COP/kg ($288.000 COP brutos)\nY solicitó durante la semana un anticipo en efectivo de $50.000 COP y vales de casino/alimentación por $48.000 COP\nCuando consulta su colilla digital de la semana en curso\nEntonces el sistema muestra el desglose día por día de los 320 kg, el total devengado de $288.000 COP, las deducciones por $98.000 COP y el neto a pagar el sábado por $190.000 COP.\n\nEscenario 2: Reporte de inconformidad en una pesada antes del cierre de nómina\nDado que el recolector observa que el jueves solo le figuran 35 kg cuando su tiquete impreso de báscula dice 55 kg\nCuando selecciona la pesada del jueves y reporta \"Inconformidad con tiquete físico\" adjuntando foto del recibo\nEntonces esa pesada pasa a revisión del productor antes de cerrar el pago del sábado.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "G": 2,
+    "errores": [],
+    "ruido_redaccion": [],
+    "motivo_principal": "Ninguno (cumple todos los criterios)",
+    "motivo_secundario": "",
+    "justificacion": "Excelente historia centrada en el recolector de cosecha: digitaliza la tradicional 'libreta o ficha de pesaje', transparenta los descuentos de alimentación/anticipos y define escenarios Gherkin con aritmética exacta."
+  },
+  {
+    "titulo_hu": "HU12 modulo de trazabilidad y certificaciones",
+    "hu": "Como [rol de la cadena] quiero [funcionalidad de sellos Rainforest Alliance, Fairtrade, Orgánico y contabilidad de la finca] para [beneficio]",
+    "ca": "",
+    "tiene_ca": "No",
+    "formato_gherkin": "No",
+    "I": 2,
+    "N": 2,
+    "V": 0,
+    "E": 0,
+    "S": 0,
+    "T": 0,
+    "G": 0,
+    "errores": [
+      4,
+      10,
+      12,
+      15
+    ],
+    "ruido_redaccion": [
+      "tildes omitidas",
+      "copiar y pegar con restos del formato",
+      "falta de puntuación"
+    ],
+    "motivo_principal": "Plantilla dejada sin diligenciar con corchetes ('[rol de la cadena]', '[beneficio]'), alcance épico y ambiguo que mezcla múltiples certificaciones y contabilidad, y ausencia de criterios de aceptación.",
+    "motivo_secundario": "",
+    "justificacion": "Dejaste los corchetes de la plantilla sin completar el rol ni el beneficio (V=0), agrupaste tres certificaciones internacionales más la contabilidad de la finca en un solo enunciado vago (S=0, E=0) y no incluiste criterios de aceptación (T=0, G=0). Es una entrega totalmente descartable."
+  },
+  {
+    "titulo_hu": "HU-13:Aplicación de agroquímicos en periodo de carencia pre-cosecha",
+    "hu": "Como agrónomo supervisor de cultivo quiero autorizar la cosecha inmediata de un lote de café al día siguiente de haberle aplicado un insecticida organofosforado con periodo de carencia de 30 días para aprovechar el pico de precios de compra en la cooperativa.",
+    "ca": "Escenario 1: Bloqueo de orden de cosecha durante el Periodo de Carencia (PC) vigente\nDado que en el lote \"La Loma\" se aplicó el día 1 de noviembre un insumo fitosanitario cuyo Periodo de Carencia (tiempo mínimo entre aplicación y cosecha) es de 30 días calendario\nCuando el productor o el agrónomo intenta programar una jornada de recolección o generar un lote de venta de ese cuartel el día 10 de noviembre (faltando 21 días de carencia)\nEntonces el sistema bloquea la orden de cosecha y comercialización mostrando la alerta \"Lote en Periodo de Carencia por trazas de agroquímico hasta el 1 de diciembre\".\n\nEscenario 2: Liberación del lote una vez cumplido el Periodo de Carencia\nDado que ya transcurrieron 31 días desde la última aplicación del producto con carencia de 30 días\nCuando se programa la recolección del lote \"La Loma\"\nEntonces el sistema autoriza la cosecha y certifica el cumplimiento del tiempo de retiro químico.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 1,
+    "E": 1,
+    "S": 2,
+    "T": 1,
+    "G": 2,
+    "errores": [
+      "Contradicción directa entre el enunciado de la HU (pide 'autorizar la cosecha inmediata al día siguiente de aplicar un insecticida con carencia de 30 días') y la regla de negocio de los CA (que bloquea estrictamente cualquier cosecha antes de cumplirse los 30 días)."
+    ],
+    "ruido_redaccion": [
+      "espaciado descuidado"
+    ],
+    "motivo_principal": "Error fuera de catálogo: Contradicción lógica y sanitaria entre lo que pide el enunciado de la HU y el comportamiento verificado en los escenarios Gherkin.",
+    "motivo_secundario": "",
+    "justificacion": "Tus escenarios en Gherkin son impecables y aplican correctamente la norma de Buenas Prácticas Agrícolas (bloquear la cosecha mientras esté vigente el Periodo de Carencia de 30 días). Sin embargo, en el enunciado de la HU pediste exactamente lo contrario ('autorizar la cosecha inmediata al día siguiente de aplicar el insecticida'), generando una contradicción grave que impide estimar y validar el requisito."
+  },
+
+  // =========================================================================
+  // LOTE 2: HU-14 a HU-26 (Dominio: Gestión Agrícola y Trazabilidad de Cacao y Café / Perfil dominante: El estudiante técnico/apurado que mezcla épicas, dependencias de hardware futuro y pasos de interfaz visual)
+  // =========================================================================
+  {
+    "titulo_hu": "HU-14 Prueba de corte (Cut Test) en recepción de cacao seco",
+    "hu": "Como catador certificado de grano en centro de acopio quiero registrar el conteo de 100 almendras de cacao cortadas longitudinalmente por la mitad con guillotina (clasificando granos bien fermentados, violetas, pizarrosos, mohosos, germinados o dañados por insectos) para clasificar el lote según la norma NTC 1252 en categoría Premio, Corriente o Pasilla y liquidar el precio por kilo correspondiente.",
+    "ca": "Escenario 1: Clasificación como Cacao Premio (Bien fermentado >= 65% y defectos dentro de norma)\nDado que el catador toma una muestra representativa del lote \"CAC-801\" y corta 100 granos en la guillotina\nCuando registra 72 granos bien fermentados (marrones con estrías), 26 ligeramente violetas, 1 pizarroso, 1 mohoso y 0 dañados por insectos\nEntonces el sistema clasifica el lote como \"Cacao Premio (NTC 1252)\" y habilita la liquidación con la tarifa de sobreprecio de primera calidad.\n\nEscenario 2: Degradación o rechazo de lote por exceso de moho interno (> 3%)\nDado que en la prueba de corte de 100 almendras del lote \"CAC-802\" se encuentran 6 granos con moho interno visible (6%)\nCuando el catador guarda el resultado del análisis físico\nEntonces el sistema rechaza la clasificación como Premio o Corriente y marca el lote como \"No apto para chocolatería estándar por exceso de moho (> 3%)\".",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "G": 2,
+    "errores": [],
+    "ruido_redaccion": [],
+    "motivo_principal": "Ninguno (cumple todos los criterios)",
+    "motivo_secundario": "",
+    "justificacion": "Magnífica historia sobre control de calidad físico de cacao en Colombia: aplica los porcentajes reales de la norma técnica NTC 1252 en la prueba de guillotina y construye dos escenarios Gherkin totalmente verificables."
+  },
+  {
+    "titulo_hu": "HU-15 Administración total de la finca cafetera y cacaotera",
+    "hu": "Como productor dueño de finca quiero registrar la compra de fertilizantes, contratar a los recolectores, llevar las horas del despulpado y fermentación, pedir créditos al Banco Agrario, vender los sacos en dólares al exterior y también controlar las vacas y el plátano de sombrío para manejar toda mi finca desde el celular.",
+    "ca": "Given que el dueño de la finca abre el dashboard de la app\nWhen registra los abonos y paga la nomina y vende la cosecha\nThen el sistema guarda toda la informacion de la finca.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Parcial",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 0,
+    "S": 0,
+    "T": 1,
+    "G": 1,
+    "errores": [
+      10,
+      19,
+      21,
+      22
+    ],
+    "ruido_redaccion": [
+      "spanglish",
+      "tildes omitidas"
+    ],
+    "motivo_principal": "Épica gigantesca que mezcla seis módulos distintos (inventario de insumos, nómina de recolectores, poscosecha, créditos bancarios, exportaciones en divisas y ganadería/cultivos asociados), con un único escenario Gherkin en spanglish sin datos concretos.",
+    "motivo_secundario": "",
+    "justificacion": "Intentaste meter un ERP agropecuario entero dentro de una sola historia de usuario, lo cual viola por completo el criterio Pequeña (S=0) y hace imposible estimarla (E=0). Además, mezclaste inglés y español en el Gherkin ('Given que / When / Then') y escribiste un resultado vacío ('guarda toda la información de la finca')."
+  },
+  {
+    "titulo_hu": "HU 16 - Calculo de Factor de Rendimiento en trilla de cafe pergamino",
+    "hu": "Como catador certificado de grano en cooperativa de compra quiero calcular el Factor de Rendimiento en trilla a partir de una muestra de 250 gramos de café pergamino seco (pesando cuántos gramos quedan de almendra sana Excelso libre de pasilla y defectos) para determinar cuántos kilos de pergamino se necesitan para obtener un saco de 70 kg de Excelso y fijar el precio de compra.",
+    "ca": "Escenario 1: Café con bonificación por factor de rendimiento inferior a la base 88\nDado que la fórmula oficial del Factor de Rendimiento es FR = (250 × 70) / gramos de almendra sana Excelso obtenida de una muestra de 250 g de pergamino\nCuando el analista trilla los 250 g, retira la pasilla y pesa 200.0 g de almendra sana Excelso en malla 14 superior\nEntonces el sistema calcula un Factor de Rendimiento de 87.5 kg (mejor que la base 88) y aplica la bonificación por rendimiento sobre el precio base del día.\n\nEscenario 2: Descuento por bajo rendimiento en trilla (Factor mayor a 92.8)\nDado que tras trillar y zarandear la muestra de 250 g de pergamino solo se obtienen 175.0 g de almendra sana por alto porcentaje de grano brocado y averanado\nCuando se registra el peso de almendra sana en 175.0 g\nEntonces el sistema calcula un Factor de Rendimiento de 100.0 kg y liquida el descuento correspondiente por exceso de merma y pasilla.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "G": 2,
+    "errores": [],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "motivo_principal": "Ninguno (cumple todos los criterios)",
+    "motivo_secundario": "",
+    "justificacion": "Brillante historia del negocio cafetero colombiano: incluye la fórmula matemática real del Factor de Rendimiento sobre muestra de 250 g y verifica con exactitud tanto la bonificación (< 88) como el castigo por exceso de pasilla."
+  },
+  {
+    "titulo_hu": "HU17 Alerta de contenido de Cadmio en suelos cacaoteros",
+    "hu": "El sistema debe cruzar los niveles de partes por millón de cadmio (Cd) del lote contra el límite europeo de 0.60 mg/kg usando una red neuronal convolucional en TensorFlow después de que la Agencia Espacial Europea lance e integre el módulo satelital hiperespectral de metales pesados el próximo año.",
+    "ca": "Escenario: Detección de cadmio por satélite\nDado que la Agencia Espacial Europea ya lanzó el satélite y conectó el módulo de TensorFlow\nCuando se escanea la finca desde el espacio\nEntonces el sistema dice cuánto cadmio tiene el chocolate.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 0,
+    "N": 0,
+    "V": 1,
+    "E": 1,
+    "S": 2,
+    "T": 1,
+    "G": 1,
+    "errores": [
+      3,
+      9,
+      11,
+      22
+    ],
+    "ruido_redaccion": [
+      "frase larguísima sin comas"
+    ],
+    "motivo_principal": "Redactada como requisito ('El sistema debe...') sin rol ni beneficio explícito, impone librería de IA (TensorFlow) y depende de un módulo satelital externo que ni siquiera existe aún.",
+    "motivo_secundario": "El escenario Gherkin carece de datos concretos de entrada y salida de laboratorio.",
+    "justificacion": "El control de cadmio en cacao de exportación es un tema real y crítico, pero lo redactaste sin formato de HU (V=1), impusiste TensorFlow (N=0) y supeditaste toda la historia a un módulo satelital futuro inexistente (I=0). En la vida real y en un MVP independiente, el agrónomo o exportador registra el resultado mg/kg del análisis de absorción atómica de suelo/almendra sin esperar satélites."
+  },
+  {
+    "titulo_hu": "HU-18 Plan de fertilización edáfica según análisis de suelo",
+    "hu": "Como agrónomo supervisor de cultivo quiero generar la recomendación de dosis en gramos por árbol de Nitrógeno, Fósforo, Potasio y enmienda dolomita a partir de los resultados de pH y materia orgánica del análisis de laboratorio de suelos para que la plataforma agrícola funcione bien.",
+    "ca": "Escenario 1: Recomendación de encalado previo cuando el pH del suelo es fuertemente ácido (< 5.0)\nDado que el análisis químico del lote \"El Roble\" (café en levante de 12 meses) reporta un pH de 4.6 y aluminio intercambiable de 2.8 meq/100g\nCuando el agrónomo genera el plan nutricional del semestre\nEntonces el sistema prescribe aplicar primero 150 g/planta de Cal Dolomita 30 días antes del fertilizante NPK para evitar pérdidas por fijación de fósforo.\n\nEscenario 2: Suelo en rango óptimo de acidez (pH entre 5.2 y 5.8)\nDado que el análisis de suelo reporta un pH de 5.5 y saturación de aluminio inferior al 15%\nCuando se calcula el plan nutricional\nEntonces el sistema omite la aplicación de enmienda calcárea y calcula directamente los gramos por árbol de fertilizante compuesto según la edad del cultivo.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 1,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "G": 2,
+    "errores": [
+      6
+    ],
+    "ruido_redaccion": [],
+    "motivo_principal": "Beneficio circular/vacío al final del enunciado ('para que la plataforma agrícola funcione bien').",
+    "motivo_secundario": "",
+    "justificacion": "Los escenarios Gherkin sobre acidez del suelo (pH < 5.0) y aplicación previa de cal dolomita demuestran un dominio técnico excelente. Qué lástima que hayas cerrado el enunciado de la HU con el beneficio vacío 'para que la plataforma agrícola funcione bien' (V=1), en vez de indicar el ahorro en fertilizantes desperdiciados y el aumento de productividad por hectárea."
+  },
+  {
+    "titulo_hu": "HU 19 - Generacion de codigo QR de historia del productor para el empaque final",
+    "hu": "Como comprador de exportación quiero generar el perfil público de trazabilidad de un lote (finca de origen, altitud, variedad, fecha de cosecha, días de fermentación y puntaje de taza) para que el tostador o consumidor final conozca el origen verificado del grano.",
+    "ca": "Escenario: Configurar la tarjeta de trazabilidad en pantalla\nDado que hago clic en el botón café oscuro #4E342E con borde dorado de 2px en la esquina derecha\nCuando arrastro el acordeón con efecto fade-in y selecciono el quinto radio button del modal flotante\nEntonces aparece un spinner girando por 2 segundos y el banner superior parpadea con una animación suave.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 1,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 1,
+    "G": 1,
+    "errores": [
+      14,
+      20
+    ],
+    "ruido_redaccion": [
+      "tildes omitidas",
+      "spanglish"
+    ],
+    "motivo_principal": "El escenario Gherkin describe exclusivamente elementos de interfaz gráfica y animaciones ('botón #4E342E con borde dorado', 'efecto fade-in', 'spinner girando') sin verificar ningún dato de trazabilidad del lote.",
+    "motivo_secundario": "",
+    "justificacion": "El enunciado de la historia plantea un caso muy valioso para cafés y cacaos de origen, pero en el Gherkin solo escribiste clics en botones color café #4E342E, efectos fade-in y spinners girando. Un criterio de aceptación debe verificar que la ficha pública consolide correctamente la altitud (ej. 1.750 msnm), la variedad (ej. Geisha/Castillo) y el puntaje de catación del lote, sin revelar datos privados financieros del productor."
+  },
+  {
+    "titulo_hu": "HU-20 Expedición de constancia fitosanitaria para movilización de cosecha",
+    "hu": "Como inspector fitosanitario quiero emitir el concepto de inspección visual de cargamento de grano seco verificando la ausencia de plagas vivas de almacén (como gorgojo del café Araecerus fasciculatus o polilla del cacao Ephestia cautella) antes del embarque hacia puerto para autorizar el tránsito hacia zona portuaria y evitar el rechazo del contenedor en la terminal marítima.",
+    "ca": "Escenario 1: Aprobación de lote libre de insectos vivos de almacenamiento\nDado que el lote de exportación \"EXP-2026-99\" consta de 275 sacos de 70 kg en bodega de trilla y se inspecciona el 10% de los sacos con calador\nCuando el inspector registra \"0 insectos vivos en muestra\" y humedad del grano en 11.0%\nEntonces el sistema expide el certificado de inspección fitosanitaria de transporte con vigencia de 15 días calendario hasta el puerto de embarque.\n\nEscenario 2: Retención del lote por presencia de insectos vivos en sacos\nDado que durante el muestreo con calador se detectan ejemplares vivos de gorgojo del grano en 3 de los sacos muestreados\nCuando el inspector registra el hallazgo \"Presencia de plaga viva de almacén\"\nEntonces el sistema bloquea la guía de despacho a puerto, cambia el lote a \"Retenido - Requiere tratamiento cuarentenario de fumigación\" y exige una nueva inspección tras el periodo de aireación.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "G": 2,
+    "errores": [],
+    "ruido_redaccion": [],
+    "motivo_principal": "Ninguno (cumple todos los criterios)",
+    "motivo_secundario": "",
+    "justificacion": "Excelente historia fitosanitaria: aterriza el riesgo real de que devuelvan una tractomula desde Buenaventura o Cartagena por presencia de gorgojo o polilla en los sacos, con escenarios Gherkin sumamente claros."
+  },
+  {
+    "titulo_hu": "hu21 sensores",
+    "hu": "como tecnico quiero gestionar todo lo de los sensores de las fincas rapido",
+    "ca": "",
+    "tiene_ca": "No",
+    "formato_gherkin": "No",
+    "I": 2,
+    "N": 2,
+    "V": 0,
+    "E": 0,
+    "S": 0,
+    "T": 0,
+    "G": 0,
+    "errores": [
+      5,
+      12,
+      13,
+      15
+    ],
+    "ruido_redaccion": [
+      "tildes omitidas",
+      "mayúsculas descuidadas",
+      "falta de puntuación"
+    ],
+    "motivo_principal": "Enunciado excesivamente vago ('gestionar todo lo de los sensores'), usa palabra subjetiva ('rápido'), carece de beneficio y no tiene criterios de aceptación.",
+    "motivo_secundario": "",
+    "justificacion": "Una frase de 12 palabras que dice 'gestionar todo lo de los sensores rápido' sin beneficio ('para...') ni criterios de aceptación incumple casi toda la rúbrica: no tiene valor explícito (V=0), es una épica inestimable (E=0, S=0) y no se puede verificar (T=0, G=0)."
+  },
+  {
+    "titulo_hu": "HU-22:Control de merma de peso entre café cereza, baba y pergamino seco",
+    "hu": "Como operario de planta de secado en central de beneficio comunitaria quiero que el sistema valide la relación de conversión de peso entre los kilos de café cereza ingresados a la tolva y los kilos de café pergamino seco obtenidos al final del secado (relación normal cercana a 5:1) para detectar pérdidas anormales de grano en el despulpado o sustracciones en los patios.",
+    "ca": "1. Crear la tabla tbl_conversion_beneficio con campos kg_cereza, kg_baba, kg_pergamino_seco y factor_conversion.\n2. Hacer un trigger o servicio en C# .NET que divida kg_cereza entre kg_pergamino_seco.\n3. Validar en el backend que si da mayor a 5.5 mande un correo por SMTP al administrador.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "No",
+    "I": 2,
+    "N": 1,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 1,
+    "G": 0,
+    "errores": [
+      14,
+      17
+    ],
+    "ruido_redaccion": [
+      "espaciado descuidado"
+    ],
+    "motivo_principal": "Los criterios de aceptación están redactados como una lista numerada de tareas de desarrollo (crear tabla SQL, programar en C# .NET, enviar por SMTP) sin usar formato Gherkin.",
+    "motivo_secundario": "",
+    "justificacion": "El enunciado de la historia es excelente y aborda un indicador clave de beneficio húmedo y seco (la relación cereza a pergamino seco ~5:1). Lamentablemente escribiste los criterios de aceptación como tareas de programación en C# y base de datos en lugar de escenarios Gherkin verificables desde el negocio."
+  },
+  {
+    "titulo_hu": "HU 23 Alerta de déficit hídrico para riego en cacao clonal",
+    "hu": "Como productor dueño de finca cacaotera con sistema de riego por goteo quiero recibir una recomendación de tiempo de riego cuando la humedad volumétrica del suelo en la zona radicular baje del punto de reposición para evitar el aborto floral y el marchitamiento de pepinos jóvenes de cacao en época de verano.",
+    "ca": "Contexto inicial: el lote de cacao clonal en textura franco-arcillosa tiene definido un umbral de reposición de humedad volumétrica del 24% y capacidad de campo del 34%\nEvento: las sondas de suelo del lote reportan una humedad promedio de 21.5% a las 06:00 AM sin pronóstico de lluvia\nComportamiento esperado: el sistema genera un aviso de \"Estrés Hídrico Incipiente (21.5%)\" recomendando activar el riego por goteo durante 2.5 horas para restituir la lámina de agua.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Parcial",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "G": 1,
+    "errores": [
+      21
+    ],
+    "ruido_redaccion": [],
+    "motivo_principal": "Usa palabras clave inventadas ('Contexto inicial / Evento / Comportamiento esperado') en lugar de las palabras reservadas estándar de Gherkin ('Dado que / Cuando / Entonces').",
+    "motivo_secundario": "",
+    "justificacion": "El contenido agronómico de la historia y del caso de prueba (capacidad de campo vs. punto de reposición para evitar aborto de pepinos de cacao) es de altísima calidad. Solo penalizo Gherkin en 1 porque cambiaste las palabras clave estándar ('Dado que / Cuando / Entonces') por etiquetas inventadas."
+  },
+  {
+    "titulo_hu": "HU-24: Mezcla de microlotes homogéneos para completar contenedor (Blending)",
+    "hu": "Como comprador de exportación quiero conformar un lote comercial de 275 sacos (un contenedor de 19.25 toneladas) combinando varios microlotes de fincas vecinas que tengan el mismo perfil de taza (>= 84 puntos) y humedad similar una vez que esté terminado el módulo de subastas en vivo con criptomonedas en Dubái para cumplir los contratos de volumen con los tostadores internacionales.",
+    "ca": "Escenario: Conformación de lote de exportación homogéneo\nDado que existen 8 microlotes en bodega que suman 275 sacos, todos con puntaje SCA entre 84.0 y 84.5 puntos y humedad entre 10.8% y 11.4%\nY el módulo de subastas con criptomonedas en Dubái ya fue desarrollado\nCuando el comprador agrupa los 8 microlotes en el blend de exportación \"BLEND-SANTANDER-01\"\nEntonces el sistema genera el código único del lote consolidado manteniendo el vínculo trazable hacia las 8 fincas de origen.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 0,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "G": 2,
+    "errores": [
+      11
+    ],
+    "ruido_redaccion": [
+      "spanglish"
+    ],
+    "motivo_principal": "Declara una dependencia artificial y bloqueante respecto a un módulo inexistente ('una vez que esté terminado el módulo de subastas en vivo con criptomonedas en Dubái').",
+    "motivo_secundario": "",
+    "justificacion": "Consolidar varios microlotes de pequeños productores para llenar un contenedor de 275 sacos manteniendo la trazabilidad es una necesidad real y cotidiana de las exportadoras, y los datos del escenario son muy claros. El error fue supeditar esta funcionalidad a que exista primero un 'módulo de subastas con criptomonedas en Dubái' (I=0)."
+  },
+  {
+    "titulo_hu": "HU-25 Registro de podas de rehabilitación (Zoca o descope) por lote",
+    "hu": "Como agrónomo supervisor de cultivo quiero registrar el tipo y fecha de poda realizada en cada lote (zoca común, zoca pulmón, calavera o poda de mantenimiento en cacao) actualizando la edad productiva de los árboles para proyectar la caída temporal de cosecha en el primer año y el repunte de producción en los años siguientes.",
+    "ca": "Escenario 1: Actualización de estado fenológico y proyección tras zoca total de café\nDado que el lote \"Lote 3 - La Cañada\" cuenta con 5.000 árboles de café de 7 años de edad con agotamiento productivo\nCuando el agrónomo registra la ejecución de \"Zoca común a 30 cm\" sobre los 5.000 árboles con fecha de hoy\nEntonces el lote cambia su etapa fenológica a \"En rehabilitación - Zoca (0 meses)\", ajusta su estimado de cosecha para los próximos 12 meses a 0 kg y programa la labor de \"Selección de chupones\" a los 90 días.\n\nEscenario 2: Zoca parcial por surcos alternos\nDado que el productor decide zoquear únicamente el 50% de los surcos del lote (2.500 árboles) manteniendo en producción los otros 2.500 árboles\nCuando el agrónomo registra la novedad parcial en el lote\nEntonces el sistema subdivide el historial productivo del lote en dos estratos de edad y ajusta el pronóstico de cosecha proporcionalmente al 50%.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "G": 2,
+    "errores": [],
+    "ruido_redaccion": [],
+    "motivo_principal": "Ninguno (cumple todos los criterios)",
+    "motivo_secundario": "",
+    "justificacion": "Excelente historia agronómica: entiende que zoquear un cafetal deja ese lote en 0 kg el primer año y dispara labores posteriores como el deschupone a los 90 días, todo expresado en escenarios Gherkin sumamente claros."
+  },
+  {
+    "titulo_hu": "HU-26: Verificación de deriva y reconexión de estaciones de sensores en campo",
+    "hu": "Como técnico de mantenimiento de sensores de suelo quiero ejecutar una prueba de diagnóstico en sitio tras reemplazar una sonda dañada en la finca para comprobar que el nodo volvió a transmitir lecturas válidas antes de retirarme de la vereda y evitar un segundo viaje de 3 horas en moto.",
+    "ca": "Escenario: Prueba de sonda sumergida en solución patrón\nDado que el técnico reemplazó la sonda de humedad y conductividad en el nodo \"NODO-VEREDA-09\" y la sumerge en la solución de calibración estándar de 1.41 dS/m\nCuando solicita una lectura de prueba instantánea desde la aplicación de campo\nEntonces el sistema muestra la lectura recibida de 1.40 dS/m dentro del margen de tolerancia (+/- 0.05 dS/m) y marca el nodo como \"Operativo y Calibrado\".",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Parcial",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "G": 1,
+    "errores": [
+      "Solo incluye el escenario exitoso donde la sonda calibra bien, omitiendo el escenario de fallo (cuando la lectura sigue fuera de rango o no llega paquete del nodo) que es clave para el técnico en terreno."
+    ],
+    "ruido_redaccion": [],
+    "motivo_principal": "Error fuera de catálogo: Cobertura incompleta de escenarios Gherkin (solo contempla el camino feliz y omite qué informa el sistema si la sonda sigue descalibrada o sin señal).",
+    "motivo_secundario": "",
+    "justificacion": "El beneficio para el técnico rural (no tener que devolverse 3 horas en moto a una vereda lejana) y el escenario con la solución patrón de 1.41 dS/m están geniales. Solo penalizo Gherkin con 1 porque en una herramienta de diagnóstico de fallas es indispensable incluir el escenario donde la prueba falla por desviación mayor a +/- 0.05 dS/m o por falta de respuesta del nodo."
+  },
+
+  // =========================================================================
+  // LOTE 3: HU-27 a HU-38 (Dominio: Gestión Agrícola y Trazabilidad de Cacao y Café / Perfil dominante: El estudiante que escribe de afán, mete labores físicas del campo en el 'Entonces' o infla el alcance en los CA)
+  // =========================================================================
+  {
+    "titulo_hu": "HU-27 Separación de lotes por altitud y variedad genética en beneficio",
+    "hu": "Como operario de planta de secado quiero que el sistema impida mezclar en una misma tolva de fermentación o silo de secado entregas de café cereza de variedades exóticas (como Geisha, Bourbon Rosado o Tabi) con variedades comerciales (Castillo o Cenicafé 1) para preservar la trazabilidad pura del microlote de especialidad y no perder su prima en taza.",
+    "ca": "Escenario 1: Bloqueo de mezcla entre variedad exótica y variedad comercial\nDado que el tanque de fermentación \"TANQUE-02\" ya contiene 400 kg de café en baba de la variedad \"Bourbon Rosado\" cosechado a 1.850 msnm\nCuando el operario intenta asociar al mismo \"TANQUE-02\" una remisión de 250 kg de variedad \"Castillo\"\nEntonces el sistema bloquea la operación e informa \"Incompatibilidad de variedad: el TANQUE-02 está reservado para microlote puro de Bourbon Rosado\".\n\nEscenario 2: Consolidación permitida de remisiones de la misma variedad y franja de altitud\nDado que ingresan dos pesadas del mismo día de la variedad \"Castillo\" provenientes de los lotes vecinos \"Lote A (1.620 msnm)\" y \"Lote B (1.650 msnm)\"\nCuando el operario las asigna al \"TANQUE-01\" de café comercial estándar\nEntonces el sistema suma ambas entregas en un lote de beneficio de 650 kg manteniendo la trazabilidad de ambos cuarteles de origen.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "G": 2,
+    "errores": [],
+    "ruido_redaccion": [],
+    "motivo_principal": "Ninguno (cumple todos los criterios)",
+    "motivo_secundario": "",
+    "justificacion": "Excelente historia del proceso de cafés especiales: si un operario mezcla por descuido 200 kg de Castillo dentro de un tanque de Bourbon Rosado o Geisha, daña un microlote de alto valor; tus escenarios Gherkin previenen ese error con total claridad."
+  },
+  {
+    "titulo_hu": "HU28 Asignacion de cuadrillas de recolectores por cuartel en pase de cosecha",
+    "hu": "Como productor dueño de finca quiero asignar a los recolectores disponibles a los lotes que presentan mayor porcentaje de maduración en la semana pico de traviesa o cosecha principal para evitar que el grano sobremaduro se caiga al suelo y sea atacado por la broca.",
+    "ca": "Escenario: Asignación de lote en cosecha plena\nDado que el lote \"El Alto\" tiene una estimación de 3.000 kg de café maduro listos para coger esta semana\nCuando el productor asigna una cuadrilla de 15 recolectores al lote \"El Alto\"\nEntonces los recolectores madrugan a las 5:30 AM, desayunan caldo en el campamento, se amarran el coco recolector a la cintura, cogen café bajo el sol hasta las 4:00 PM y bajan los bultos al hombro en mula hasta el beneficiadero.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Parcial",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 1,
+    "G": 1,
+    "errores": [
+      19,
+      20
+    ],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "motivo_principal": "El paso 'Entonces' narra actividades físicas y folclóricas de la finca ('madrugan a las 5:30, desayunan caldo, se amarran el coco y bajan los bultos en mula') que el software no ejecuta ni puede verificar.",
+    "motivo_secundario": "",
+    "justificacion": "El enunciado de la historia tiene mucho sentido para organizar los pases de recolección, pero en el 'Entonces' escribiste una crónica costumbrista sobre desayunar caldo, amarrarse el coco y arriar mulas. El 'Entonces' de un escenario Gherkin solo debe especificar qué registra o valida el sistema tras asignar la cuadrilla al lote."
+  },
+  {
+    "titulo_hu": "HU-29: Detección de defectos físicos de trilla en muestra de café verde (Norma Federación / SCA)",
+    "hu": "Como catador certificado de grano quiero registrar la cantidad de defectos primarios (grano negro total, vinagre total, cereza seca, daño por hongos) y defectos secundarios (negro parcial, brocado leve, partido, mordido o concha) en una muestra de 350 g de café verde trillado para determinar si el lote cumple el estándar Excelso UGQ (máximo 0 defectos primarios y 5 equivalentes secundarios) para exportación.",
+    "ca": "Escenario 1: Aprobación de lote como Excelso UGQ de exportación\nDado que se inspecciona una muestra de 350 g de café verde en malla 15 con 0 defectos primarios\nCuando el analista registra 6 granos con punto de broca leve (6/5 = 1 equivalente de defecto secundario) y 10 granos partidos (10/5 = 2 equivalentes), sumando en total 3 defectos completos equivalentes\nEntonces el sistema aprueba el lote como \"Apto para Exportación UGQ (3 de 5 defectos secundarios permitidos)\".\n\nEscenario 2: Rechazo inmediato por presencia de un defecto primario (grano negro o vinagre total)\nDado que durante la inspección de los 350 g se encuentran 2 granos negros totales y 1 grano vinagre total (equivalentes a 3 defectos primarios)\nCuando el catador guarda el conteo de defectos\nEntonces el sistema rechaza el lote para categoría Especial/UGQ e indica \"Rechazado por presencia de defectos primarios: requiere reproceso en seleccionadora electrónica por color\".\n\nEscenario 3: Diseño de logo y empaque de bolsas con válvula desgasificadora en Adobe Illustrator\nDado que el cliente quiere vender café tostado en supermercados\nCuando el diseñador gráfico crea el logo en vectores y elige bolsa metalizada mate\nEntonces la imprenta litográfica entrega 10.000 bolsas impresas.\n\nEscenario 4: Reserva de tiquetes aéreos y hotel para feria de cafés en Tokio\nDado que el gerente comercial va a viajar a la feria SCAJ en Japón\nCuando compra los vuelos en clase ejecutiva y reserva el stand ferial\nEntonces queda inscrito en el evento internacional.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 1,
+    "S": 0,
+    "T": 2,
+    "G": 2,
+    "errores": [
+      "Los Escenarios 3 y 4 de los CA introducen temas completamente ajenos a la historia y al software (diseño gráfico e impresión litográfica de bolsas y compra de tiquetes aéreos a Tokio)."
+    ],
+    "ruido_redaccion": [],
+    "motivo_principal": "Error fuera de catálogo: Scope creep absurdo en los criterios de aceptación (los Escenarios 3 y 4 meten litografía de empaques y agencia de viajes a Japón dentro de una historia de conteo de defectos de café verde).",
+    "motivo_secundario": "",
+    "justificacion": "El enunciado y los dos primeros escenarios sobre equivalencias de defectos primarios y secundarios en muestras de 350 g son dignos de un experto cafetero. Pero arruinaste el tamaño (S=0) y la estimación (E=1) en los Escenarios 3 y 4 al meter diseño en Illustrator, imprenta de bolsas y compra de vuelos a Tokio."
+  },
+  {
+    "titulo_hu": "HU 30 Registro offline de labores culturales y sincronizacion al llegar a la casa de la finca",
+    "hu": "como recolector de cosecha por jornal o trabajador de campo quiero registrar mis jornales de plateo desyerbe con guadaña o recoleccion en los lotes de la montaña donde no hay señal celular para que los datos se guarden en el telefono y se suban solos cuando llegue al wifi del beneficiadero en la tarde",
+    "ca": "Escenario 1: Guardado local sin cobertura de red móvil y sincronización automática posterior\nDado que el trabajador se encuentra en el lote \"La Cumbre\" sin conexión a internet (modo sin conexión activo)\nCuando registra el cumplimiento de 1 jornal de \"Control mecánico de arvenses (Selector/Guadaña)\" en el lote \"La Cumbre\" a las 16:00\nEntonces el registro queda almacenado localmente en el dispositivo con estado \"Pendiente de sincronizar (Marca de tiempo original 16:00)\"\nY al detectar conexión de red en el campamento a las 17:30 se transmite automáticamente al servidor conservando la hora original de las 16:00.\n\nEscenario 2: Prevención de registros duplicados ante reconexiones intermitentes\nDado que la señal en la vereda es inestable y el envío del paquete se corta a mitad de transmisión\nCuando el dispositivo reintenta la sincronización del jornal registrado\nEntonces el sistema identifica el identificador único del registro local y actualiza la planilla sin duplicar el jornal en la nómina del trabajador.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "G": 2,
+    "errores": [],
+    "ruido_redaccion": [
+      "tildes omitidas",
+      "mayúsculas descuidadas",
+      "falta de puntuación"
+    ],
+    "motivo_principal": "Ninguno (cumple todos los criterios)",
+    "motivo_secundario": "",
+    "justificacion": "Aunque el enunciado carece de puntuación y tildes, la historia aborda la realidad número uno del campo colombiano (la falta de señal celular en los lotes de ladera) y define escenarios Gherkin muy sólidos sobre marca de tiempo original e idempotencia."
+  },
+  {
+    "titulo_hu": "HU-31: Compra de lotes por internet",
+    "hu": "Como cliente quiero comprar cacao de forma fácil, rápida y bonita para tener buen cacao.",
+    "ca": "Escenario: Comprar cacao\nDado que el cliente entra a la página\nCuando compra el cacao\nEntonces la compra es fácil, rápida y bonita.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 1,
+    "E": 1,
+    "S": 2,
+    "T": 0,
+    "G": 1,
+    "errores": [
+      1,
+      13,
+      18,
+      22
+    ],
+    "ruido_redaccion": [],
+    "motivo_principal": "Rol genérico ('cliente'), adjetivos subjetivos ('fácil, rápida y bonita') repetidos en la HU y en el Gherkin, y ausencia de datos concretos de negociación (toneladas, perfil de fermentación, Incoterm).",
+    "motivo_secundario": "",
+    "justificacion": "Usar el rol genérico 'cliente' en lugar de 'Comprador de exportación' y poner como beneficio 'para tener buen cacao' reduce el valor de la historia (V=1). Además, tanto la HU como el escenario Gherkin dependen de las palabras subjetivas 'fácil, rápida y bonita' (T=0, G=1) sin un solo dato verificable."
+  },
+  {
+    "titulo_hu": "HU32 - Cierre anual de cosecha y exportacion",
+    "hu": "como productor dueño de finca quiero liquidar todos los jornales del año hacer la declaracion de renta ante la DIAN renovar la cedula cafetera exportar los contenedores en barco a Europa y calibrar todos los sensores del suelo para cerrar el año de la finca",
+    "ca": "Dado que se acabo el año cafetero cuando cierro el año entonces el sistema hace todo",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Parcial",
+    "I": 2,
+    "N": 2,
+    "V": 1,
+    "E": 0,
+    "S": 0,
+    "T": 1,
+    "G": 1,
+    "errores": [
+      7,
+      10,
+      12,
+      22
+    ],
+    "ruido_redaccion": [
+      "texto en una sola línea",
+      "tildes omitidas",
+      "mayúsculas descuidadas",
+      "falta de puntuación"
+    ],
+    "motivo_principal": "Épica masiva escrita en una sola línea sin puntuación que mezcla cinco temas inconexos (nómina anual, impuestos DIAN, trámite gremial de cédula cafetera, logística naviera y calibración de sensores), con beneficio tautológico y CA sin datos.",
+    "motivo_secundario": "",
+    "justificacion": "Mezclaste cinco responsabilidades de distintos actores y entidades (DIAN, Federación de Cafeteros, navieras y mantenimiento IoT) en un solo bloque sin comas y repetiste 'para cerrar el año' como beneficio (V=1, S=0, E=0). Escribir 'entonces el sistema hace todo' en el Gherkin no permite verificar nada."
+  },
+  {
+    "titulo_hu": "HU-33Trazabilidad de tiempo de espera entre cosecha y despulpado / encajonado",
+    "hu": "Como operario de planta de secado y beneficio quiero registrar la hora exacta de corte del lote en campo frente a la hora de inicio del despulpado (en café) o encajonado (en cacao) y alertar si transcurren más de 12 horas sin procesar para evitar fermentaciones descontroladas en el costal que generen defecto de grano vinagre o stinker.",
+    "ca": "Escenario 1: Procesamiento oportuno dentro de la ventana de 12 horas post-cosecha\nDado que el lote de café cereza \"CER-501\" cerró su recolección en campo a las 15:30\nCuando ingresa a la tolva de recibo y se inicia el despulpado a las 18:00 del mismo día (2.5 horas después)\nEntonces el sistema registra un tiempo de espera post-cosecha de 2.5 horas en estado \"Óptimo (< 12 horas)\".\n\nEscenario 2: Alerta de riesgo de grano vinagre por demora mayor a 12 horas en costales\nDado que una remisión de café cereza fue cosechada ayer a las 14:00 y permaneció empacada en estopas sin despulpar\nCuando se recibe en la planta de beneficio hoy a las 08:00 (18 horas después de cosechada)\nEntonces el sistema marca el lote con la alerta de calidad \"Retraso post-cosecha (18 h > 12 h máx): procesar separado del lote especial por riesgo de sobrefermento en cereza\".",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "G": 2,
+    "errores": [],
+    "ruido_redaccion": [
+      "espaciado descuidado",
+      "spanglish"
+    ],
+    "motivo_principal": "Ninguno (cumple todos los criterios)",
+    "motivo_secundario": "",
+    "justificacion": "Excelente historia de poscosecha: dejar el café cereza metido en costales de un día para otro calienta la masa y produce el defecto de grano vinagre; tus escenarios Gherkin controlan esa ventana de 12 horas y obligan a separar el lote rezagado."
+  },
+  {
+    "titulo_hu": "HU 34 - Registro de floraciones principales para pronóstico de cosecha a 32 semanas",
+    "hu": "Como agrónomo supervisor de cultivo quiero registrar la fecha y magnitud (alta, media o baja) de cada floración ocurrida en los lotes de café para proyectar automáticamente en qué semanas del año (aproximadamente 30 a 32 semanas después de la antesis floral) ocurrirá el pase pico de recolección y programar con anticipación la contratación de mano de obra.",
+    "ca": "",
+    "tiene_ca": "No",
+    "formato_gherkin": "No",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 1,
+    "S": 2,
+    "T": 0,
+    "G": 0,
+    "errores": [
+      15
+    ],
+    "ruido_redaccion": [],
+    "motivo_principal": "Carece por completo de criterios de aceptación (ca vacío).",
+    "motivo_secundario": "",
+    "justificacion": "El enunciado de la historia es extraordinario desde la fisiología del cafeto (el fruto tarda entre 30 y 32 semanas desde la floración hasta la madurez según los grados-día de la zona) y el beneficio para planear la mano de obra es clarísimo. Sin embargo, dejaste vacío el campo de criterios de aceptación, por lo que T y G quedan en 0."
+  },
+  {
+    "titulo_hu": "HU-35 Verificación de sello orgánico en insumos aplicados",
+    "hu": "Como inspector fitosanitario o auditor de certificación quiero consultar el historial de todos los insumos aplicados en los últimos 36 meses sobre un lote inscrito como orgánico para comprobar que no se hayan utilizado moléculas de síntesis química prohibidas.",
+    "ca": "Escenario: Consultar historial de insumos en lote orgánico\nDado que soy el inspector fitosanitario o auditor de certificación\nCuando consulto el historial de todos los insumos aplicados en los últimos 36 meses sobre un lote inscrito como orgánico\nEntonces compruebo que no se hayan utilizado moléculas de síntesis química prohibidas.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 1,
+    "G": 1,
+    "errores": [
+      16
+    ],
+    "ruido_redaccion": [],
+    "motivo_principal": "El criterio de aceptación en Gherkin simplemente repite palabra por palabra el enunciado de la HU sin definir datos concretos ni qué ocurre si se detecta un agroquímico sintético (pérdida de certificación y retorno a periodo de transición de 3 años).",
+    "motivo_secundario": "",
+    "justificacion": "La historia sobre el periodo de transición de 36 meses para certificación orgánica es muy pertinente, pero en el Gherkin solo copiaste y pegaste la misma oración de la HU dividida en tres líneas. Un buen criterio de aceptación debe probar qué pasa cuando alguien registra un herbicida sintético (ej. Glifosato) o un fertilizante químico sobre un lote marcado como orgánico."
+  },
+  {
+    "titulo_hu": "HU-36: Mapeo de conductividad eléctrica y NPK con drones multiespectrales",
+    "hu": "Como técnico de mantenimiento de sensores de suelo quiero calibrar las lecturas de nitrógeno de las sondas terrestres una vez que la Federación construya el laboratorio cuántico de espectroscopía láser orbital para ajustar las curvas de los sensores.",
+    "ca": "1. Crear un script en Python con OpenCV y GDAL para procesar los ortomosaicos TIFF.\n2. Guardar los tensores de reflectancia NDVI en PostgreSQL con PostGIS.\n3. Correr un contenedor Docker en AWS Batch cada domingo.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "No",
+    "I": 0,
+    "N": 0,
+    "V": 2,
+    "E": 1,
+    "S": 2,
+    "T": 1,
+    "G": 0,
+    "errores": [
+      9,
+      11,
+      17
+    ],
+    "ruido_redaccion": [],
+    "motivo_principal": "Depende de un 'laboratorio cuántico orbital' inexistente (I=0) y sus criterios de aceptación son una lista de tareas técnicas que imponen tecnologías (Python, OpenCV, GDAL, PostGIS, Docker, AWS Batch) sin usar Gherkin.",
+    "motivo_secundario": "",
+    "justificacion": "Ataste la historia a un 'laboratorio cuántico orbital' que no existe (I=0) y en los criterios de aceptación escribiste tareas de programación en Python, Docker y AWS Batch en lugar de escenarios Gherkin (N=0, G=0). La calibración de sondas debe poderse verificar contra muestras de laboratorio de suelos convencionales."
+  },
+  {
+    "titulo_hu": "HU 37 Trazabilidad de fermentación de cafés diferenciados (Honey y Naturales)",
+    "hu": "Como operario de planta de secado quiero registrar el protocolo de beneficio aplicado a un microlote especial (Lavado con fermentación prolongada en cereza, Honey Amarillo/Rojo/Negro con mucílago o Natural en cereza entera) junto con los grados Brix iniciales del mucílago y el pH final de corte de fermentación para estandarizar las recetas de procesamiento que lograron mejores puntajes en catación y poder replicarlas en los siguientes pases de cosecha.",
+    "ca": "Escenario 1: Corte de fermentación por alcance de pH objetivo en café lavado anaeróbico\nDado que el microlote \"ML-GEISHA-04\" ingresó a tanque sellado con 21.5 °Brix de azúcares en mucílago y pH inicial de 5.4\nY la receta objetivo indica lavar el grano cuando el pH del mosto descienda a 3.9\nCuando el operario registra a las 36 horas una medición de pH de 3.9\nEntonces el sistema indica \"Punto de corte alcanzado (pH 3.9)\", ordena finalizar la fermentación y habilita el paso a secado registrando las 36 horas totales del proceso.\n\nEscenario 2: Trazabilidad de lote procesado como Café Natural (sin despulpar)\nDado que el microlote \"ML-TABI-09\" se asigna a la modalidad \"Beneficio Natural (Cereza entera)\"\nCuando el operario inicia la trazabilidad del lote\nEntonces el sistema omite las etapas de despulpado y lavado de mucílago y exige el control directo de espesor de capa y volteos en camas africanas hasta llegar al 11.0% de humedad.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "G": 2,
+    "errores": [],
+    "ruido_redaccion": [],
+    "motivo_principal": "Ninguno (cumple todos los criterios)",
+    "motivo_secundario": "",
+    "justificacion": "Una de las mejores historias del lote: refleja la caficultura moderna de especialidad en Colombia (control por grados Brix y caída de pH a 3.9, además de procesos Honey y Naturales en camas africanas) con escenarios Gherkin impecables."
+  },
+  {
+    "titulo_hu": "HU-38:Aprobación de muestra pre-embarque (PSS) por el comprador",
+    "hu": "Como comprador de exportación quiero registrar la aprobación o rechazo de la muestra pre-embarque (Pre-Shipment Sample - PSS) de un lote contratado antes de que los sacos salgan de la trilladora hacia el puerto para asegurar que el café o cacao que se va a embarcar coincida con la calidad pactada en el contrato.",
+    "ca": "Escenario: Flujo completo desde el muestreo en trilladora hasta el embarque marítimo\nDado que la trilladora alistó los 275 sacos del contrato \"CONT-2026-55\"\nCuando el catador de la exportadora extrae 300 g de muestra pre-embarque y los envía al comprador\nY cuando el comprador recibe el paquete, lo tuesta, lo cata y aprueba la muestra PSS en el sistema\nY cuando la agencia de aduanas emite el documento de exportación DEX y la naviera sube el contenedor al buque\nEntonces el contrato queda embarcado.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Parcial",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "G": 1,
+    "errores": [
+      19
+    ],
+    "ruido_redaccion": [
+      "espaciado descuidado"
+    ],
+    "motivo_principal": "El escenario Gherkin encadena tres cláusulas 'Cuando' ejecutadas por actores diferentes en distintas etapas (el catador que envía la muestra, el comprador que la aprueba y la agencia de aduanas/naviera que sube el contenedor al barco).",
+    "motivo_secundario": "Omite el escenario donde el comprador rechaza la muestra PSS por diferencia de perfil y exige reemplazo del lote.",
+    "justificacion": "La historia sobre la muestra pre-embarque (PSS) es muy acertada en comercio exterior de café y cacao. El fallo está en el Gherkin: encadenaste tres 'Cuando' de distintos actores (catador, comprador y aduana/naviera) en un mismo escenario en lugar de probar qué estado toma el lote cuando el comprador aprueba o rechaza la muestra."
+  },
+
+  // =========================================================================
+  // LOTE 4: HU-39 a HU-50 (Dominio: Gestión Agrícola y Trazabilidad de Cacao y Café / Perfil dominante: El estudiante detallista con errores puntuales de negociabilidad, plantillas incompletas o entregas inservibles)
+  // =========================================================================
+  {
+    "titulo_hu": "HU-39 Control de compatibilidad de clones de cacao en siembra e injertación",
+    "hu": "Como agrónomo supervisor de cultivo quiero validar la matriz de compatibilidad sexual (autocompatibles vs. autoincompatibles) de la combinación de clones de cacao planificada para un lote nuevo antes de ordenar la injertación para asegurar que al menos el 70% de los árboles tengan polinización cruzada efectiva y evitar lotes improductivos por incompatibilidad floral.",
+    "ca": "Escenario 1: Aprobación de diseño de siembra con clones intercompatibles\nDado que el productor planea establecer 1.000 árboles en el lote \"La Vega\" combinando en surcos alternos el clon \"FEAR-5\" (autoincompatible de alto rendimiento, 50%) con los clones \"CCN-51\" e \"ICS-95\" (autocompatibles y dadores universales de polen, 50%)\nCuando el agrónomo valida el arreglo clonal del lote en el sistema\nEntonces el sistema aprueba el diseño indicando \"Matriz de polinización compatible: donadores de polen suficientes para el clon FEAR-5\".\n\nEscenario 2: Bloqueo de diseño monoclonal con material autoincompatible\nDado que el clon \"FSA-12\" o \"FEAR-5\" es autoincompatible (no se fecunda con su propio polen)\nCuando se intenta registrar un plan de siembra o injertación con el 100% de árboles de un único clon autoincompatible sin surcos polinizadores\nEntonces el sistema emite la alerta crítica \"Riesgo de improductividad severa: el clon seleccionado es autoincompatible y requiere intercalarse con clones donadores compatibles\".",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "G": 2,
+    "errores": [],
+    "ruido_redaccion": [],
+    "motivo_principal": "Ninguno (cumple todos los criterios)",
+    "motivo_secundario": "",
+    "justificacion": "Historia agronómica sobresaliente: en cacaocultura colombiana sembrar un solo clon autoincompatible (como FEAR-5 sin polinizadores) condena al agricultor a tener árboles llenos de flores que nunca cuajan mazorcas; tus escenarios Gherkin validan esa regla a la perfección."
+  },
+  {
+    "titulo_hu": "HU 40 - Grafico radar (Spider Chart) de perfil sensorial de taza",
+    "hu": "Como catador certificado de grano quiero visualizar la rueda y polígono de los 10 atributos de catación de un lote renderizado con Apache ECharts en un componente React con relleno semitransparente rgba(139, 69, 19, 0.4) consultando un endpoint GraphQL para comparar el perfil sensorial de la cosecha actual frente al año anterior.",
+    "ca": "Escenario 1: Superposición comparativa de dos cosechas del mismo lote\nDado que el lote \"Finca El Edén - Tabi\" tuvo en la cosecha 2025 un puntaje de Acidez de 8.00 y Cuerpo de 7.75\nY en la cosecha 2026 obtuvo Acidez de 8.50 y Cuerpo de 8.25\nCuando el catador selecciona comparar ambos análisis sensoriales del lote\nEntonces el sistema presenta simultáneamente los valores de los 10 atributos de ambas cosechas destacando un incremento total de +1.75 puntos en la nota SCA final.\n\nEscenario 2: Identificación de notas aromáticas descriptivas (Rueda de sabores)\nDado que el catador asoció a la muestra los descriptores \"Jazmín\", \"Panela\" y \"Mandarina\"\nCuando se genera la ficha técnica sensorial del microlote\nEntonces los descriptores quedan incluidos en el certificado de perfil de taza para el comprador.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 0,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "G": 2,
+    "errores": [
+      9
+    ],
+    "ruido_redaccion": [
+      "tildes omitidas",
+      "spanglish"
+    ],
+    "motivo_principal": "Impone librería gráfica, framework, color RGBA y protocolo de API ('Apache ECharts en un componente React con relleno rgba(139, 69, 19, 0.4) consultando un endpoint GraphQL') en el enunciado de la HU.",
+    "motivo_secundario": "",
+    "justificacion": "Los escenarios de aceptación son excelentes y el valor de comparar la evolución sensorial de una cosecha a otra es claro. Sin embargo, penalizo Negociable con 0 porque en el enunciado de la historia impusiste Apache ECharts, React, el código de color rgba(139, 69, 19, 0.4) y GraphQL."
+  },
+  {
+    "titulo_hu": "HU-41:Cálculo de prima social Fairtrade / Comercio Justo para asociación de productores",
+    "hu": "Como comprador de exportación quiero liquidar por separado el precio base del grano y el monto correspondiente a la Prima Social de Comercio Justo (Fairtrade) en cada factura de compra a una cooperativa certificada para demostrar en auditoría internacional el pago íntegro del incentivo destinado a proyectos comunitarios y de mejoramiento productivo.",
+    "ca": "Escenario 1: Liquidación discriminada de prima Fairtrade en café orgánico certificado\nDado que la asociación de caficultores \"Asocafé Sur\" tiene su certificado Fairtrade y Orgánico vigente\nY el contrato de exportación pacta 37.500 libras (1 contenedor) con una prima social Fairtrade de $0.20 USD/lb y diferencial orgánico de $0.30 USD/lb\nCuando se genera la liquidación de compra del contenedor\nEntonces el sistema discrimina en rubros contables separados el valor comercial del grano, los $7.500 USD de Prima Social Fairtrade y los $11.250 USD de diferencial orgánico.\n\nEscenario 2: Bloqueo de prima certificada si el sello de la cooperativa se encuentra vencido o suspendido\nDado que el certificado Fairtrade FLO-ID de la organización proveedora figura en estado \"Suspendido o Vencido\" a la fecha del contrato\nCuando se intenta liquidar el lote como \"Café Certificado Fairtrade\"\nEntonces el sistema bloquea la emisión del contrato certificado e informa que el lote solo puede comercializarse como café convencional hasta renovar el alcance del sello.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "G": 2,
+    "errores": [],
+    "ruido_redaccion": [
+      "espaciado descuidado"
+    ],
+    "motivo_principal": "Ninguno (cumple todos los criterios)",
+    "motivo_secundario": "",
+    "justificacion": "Muy buena historia sobre comercio de cafés certificados: utiliza los valores reales en centavos de dólar por libra de las primas Fairtrade y Orgánico y valida la vigencia del certificado FLO-ID en los escenarios Gherkin."
+  },
+  {
+    "titulo_hu": "HU42 - Control de temperatura de agua y combustion en secadores mecanicos (Silos)",
+    "hu": "Como operario de planta de secado quiero recibir una alerta sonora y visual cuando la temperatura del aire caliente inyectado al silo mecánico supere los 50 °C para regular el quemador de cisco y evitar que el pergamino se arrebate o tome olor a humo (defecto fenólico/ahumado).",
+    "ca": "Escenario: Disparo de alarma por sobretemperatura mayor a 50 °C en la cámara del silo\nDado que el silo de tres pisos \"SILO-01\" contiene 30 cargas de café húmedo y el límite máximo permitido de aire de secado es de 50.0 °C para proteger el embrión de la semilla\nCuando la termocupla del ducto principal registra 54.5 °C durante más de 3 minutos continuos\nEntonces el sistema activa la alarma de \"Sobretemperatura en Silo 01 (54.5 °C > 50.0 °C): riesgo de grano arrebatado o cristalizado\" y solicita confirmar el ajuste de la compuerta de aire.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Parcial",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "G": 1,
+    "errores": [
+      "Solo incluye un escenario Gherkin y omite el escenario de normalización/cierre de la alarma cuando la temperatura vuelve al rango seguro (40 °C - 48 °C) o el caso de apagado de la llama."
+    ],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "motivo_principal": "Error fuera de catálogo: Cobertura insuficiente en Gherkin (solo contempla el disparo de la alarma por calor excesivo, omitiendo qué ocurre cuando la temperatura se estabiliza o cae por apagado del horno de cisco).",
+    "motivo_secundario": "",
+    "justificacion": "El problema agroindustrial (no pasar de 50 °C en el silo para no matar el embrión ni cristalizar el grano) está perfectamente planteado. Sin embargo, para que el Gherkin merezca el puntaje máximo debió incluir también el escenario donde la temperatura baja del mínimo (p. ej. < 35 °C porque se apagó el quemador de cisco) o el restablecimiento de la alerta."
+  },
+  {
+    "titulo_hu": "HU-43: Pipeline ETL en Apache Spark para imágenes satelitales Sentinel-2",
+    "hu": "Como sistema de trazabilidad agrícola quiero correr un job de PySpark en Databricks cada medianoche que descargue las bandas B4 y B8 de Copernicus y las guarde en Parquet sobre un Data Lake en Azure para tener los archivos en la nube.",
+    "ca": "Given que el cluster de Databricks tiene 4 workers activos\nWhen corre el notebook de PySpark a las 00:00 UTC\nThen los archivos Parquet se guardan de forma eficiente y escalable.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Parcial",
+    "I": 2,
+    "N": 0,
+    "V": 1,
+    "E": 1,
+    "S": 2,
+    "T": 0,
+    "G": 1,
+    "errores": [
+      2,
+      6,
+      8,
+      9,
+      18,
+      21
+    ],
+    "ruido_redaccion": [
+      "spanglish"
+    ],
+    "motivo_principal": "Reúne seis errores: rol de sistema ('Como sistema de trazabilidad'), tarea técnica de ingeniería de datos, imposición de PySpark/Databricks/Parquet/Azure, beneficio vacío ('para tener los archivos en la nube'), Gherkin en inglés/español y cierre subjetivo ('eficiente y escalable').",
+    "motivo_secundario": "",
+    "justificacion": "El sistema no es un actor de negocio y programar pipelines en Databricks con PySpark es una tarea técnica de ingeniería de datos con un beneficio circular ('para tener los archivos en la nube', V=1, N=0). Además, mezclaste palabras clave en inglés ('Given que / When / Then') y cerraste con los adjetivos subjetivos 'eficiente y escalable' (T=0)."
+  },
+  {
+    "titulo_hu": "HU 44 Registro de recolección sanitaria de frutos caídos y brocados (Re-re) y destronque de mazorcas enfermas",
+    "hu": "Como inspector fitosanitario o asistente técnico quiero verificar el registro semanal de rondas de remoción de mazorcas con monilia en cacao y repase de granos secos/caídos en café por cada lote de la finca para certificar el cumplimiento del manejo integrado de plagas antes de autorizar incentivos de renovación o sellos de sostenibilidad.",
+    "ca": "Escenario 1: Cumplimiento de frecuencia quincenal de remoción de mazorcas enfermas en época de lluvias\nDado que el protocolo fitosanitario para época lluviosa exige realizar rondas de corta y entierro de mazorcas con monilia al menos cada 15 días\nY el lote \"Cacao Sur\" registra dos labores sanitarias ejecutadas los días 2 y 16 del mes actual con georreferenciación en el lote\nCuando el inspector consulta el indicador de cumplimiento fitosanitario del mes\nEntonces el lote figura en estado \"Cumple protocolo cultural de control de Moniliasis (Intervalo <= 15 días)\".\n\nEscenario 2: Alerta de incumplimiento por más de 21 días sin ronda sanitaria\nDado que han transcurrido 24 días desde la última labor registrada de remoción de frutos enfermos en el lote \"Cacao Norte\"\nCuando el inspector genera el acta de visita de seguimiento\nEntonces el sistema marca una no conformidad menor indicando \"Retraso en ronda sanitaria (24 días sin registro de corta de mazorcas enfermas)\".",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "G": 2,
+    "errores": [],
+    "ruido_redaccion": [],
+    "motivo_principal": "Ninguno (cumple todos los criterios)",
+    "motivo_secundario": "",
+    "justificacion": "Muy buena historia del dominio fitosanitario: tanto en café (Re-re) como en cacao (corta semanal/quincenal de mazorcas con monilia antes de que esporulen) la constancia de los intervalos de días es la regla de negocio central, y tus escenarios Gherkin la prueban con exactitud."
+  },
+  {
+    "titulo_hu": "HU-45 Secado del grano",
+    "hu": "El sistema debe controlar todo el secado de forma amigable y segura.",
+    "ca": "Escenario: Secar grano\nDado que hay grano húmedo\nCuando se seca\nEntonces queda bien seco y bonito.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 1,
+    "E": 0,
+    "S": 0,
+    "T": 0,
+    "G": 1,
+    "errores": [
+      3,
+      12,
+      13,
+      18,
+      22
+    ],
+    "ruido_redaccion": [],
+    "motivo_principal": "Redactada como requisito sin rol ni beneficio ('El sistema debe...'), alcance vago e inestimable ('controlar todo el secado'), usa palabras subjetivas ('amigable y segura', 'bien seco y bonito') y el Gherkin no tiene datos concretos.",
+    "motivo_secundario": "",
+    "justificacion": "Esta historia de 12 palabras no sirve para desarrollo: omitiste el rol y el beneficio (V=1), pediste 'controlar todo el secado' sin acotar qué funcionalidad puntual necesitas (E=0, S=0), y pusiste 'amigable, segura, bien seco y bonito' como únicos criterios (T=0, G=1)."
+  },
+  {
+    "titulo_hu": "HU-46: Balance de masa de compras vs. ventas de grano certificado (Mass Balance)",
+    "hu": "Como comprador de exportación quiero que el sistema controle el saldo en kilos de grano certificado (Orgánico, Rainforest o Fairtrade) comprado a productores con sello vigente y bloquee la emisión de facturas o contratos de venta certificados que superen los kilos realmente acopiados (descontando la merma de trilla) para evitar sanciones legales y cancelación de nuestra licencia de exportador por vender más volumen certificado del que ingresó físicamente a bodega.",
+    "ca": "Escenario 1: Descuento automático del inventario certificado al asignar un contrato de exportación\nDado que la exportadora acopió en el trimestre 25.000 kg de café pergamino certificado \"Orgánico\" que tras la trilla equivalen a 20.000 kg netos de café Excelso exportable\nCuando el comprador asigna un lote de 19.250 kg (275 sacos) a un contrato de exportación con sello \"Orgánico\"\nEntonces el sistema autoriza el despacho certificado y actualiza el saldo remanente de balance de masa orgánico a 750 kg disponibles.\n\nEscenario 2: Bloqueo por intento de sobrevender volumen certificado (Déficit en balance de masa)\nDado que en el libro de balance de masa solo quedan 750 kg disponibles con sello \"Orgánico\"\nCuando se intenta registrar una segunda venta certificada como \"Orgánica\" por 5.000 kg rellenándola con café convencional\nEntonces el sistema bloquea la operación y muestra la alerta \"Violación de Balance de Masa: faltan 4.250 kg de origen certificado Orgánico verificado\".",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "G": 2,
+    "errores": [],
+    "ruido_redaccion": [],
+    "motivo_principal": "Ninguno (cumple todos los criterios)",
+    "motivo_secundario": "",
+    "justificacion": "Excelente historia de trazabilidad y auditoría de sellos (Mass Balance): contempla incluso la conversión de pergamino a Excelso trillado y bloquea cualquier intento de vender café convencional disfrazado de certificado."
+  },
+  {
+    "titulo_hu": "HU 47 Calculo de costo real de produccion por arroba de cafe o kilo de cacao",
+    "hu": "Como productor dueño de finca quiero consultar el costo unitario de producción por arroba (12.5 kg) de café pergamino seco sumando los gastos de mano de obra de recolección, fertilizantes y beneficio divididos entre las arrobas producidas en el semestre para [escribir aquí para qué le sirve saber el punto de equilibrio]",
+    "ca": "Escenario: Cálculo de punto de equilibrio y margen por arroba\nDado que en el primer semestre de 2026 la finca invirtió $18.000.000 COP en recolección, $7.000.000 COP en fertilización y $3.000.000 COP en labores culturales y beneficio (Total costos: $28.000.000 COP)\nY la producción total vendida en el semestre fue de 200 arrobas de café pergamino seco\nCuando el productor consulta el informe de costo unitario del semestre\nEntonces el sistema calcula un costo de producción de $140.000 COP por arroba y lo compara contra el precio promedio de venta para mostrar la utilidad neta por arroba.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 0,
+    "E": 0,
+    "S": 2,
+    "T": 2,
+    "G": 2,
+    "errores": [
+      4
+    ],
+    "ruido_redaccion": [
+      "tildes omitidas",
+      "copiar y pegar con restos del formato",
+      "falta de punto final"
+    ],
+    "motivo_principal": "Dejó la plantilla sin terminar con el texto entre corchetes ('para [escribir aquí para qué le sirve saber el punto de equilibrio]').",
+    "motivo_secundario": "",
+    "justificacion": "El escenario Gherkin con el cálculo del costo por arroba ($140.000 COP) está impecable, pero olvidaste reemplazar el marcador entre corchetes '[escribir aquí para qué le sirve saber el punto de equilibrio]' al final de la HU. Dejar restos de la plantilla sin completar penaliza automáticamente V=0 y E=0."
+  },
+  {
+    "titulo_hu": "HU-48: Alerta de taponamiento o falla de caudal en electroválvulas de fertirriego",
+    "hu": "Como técnico de mantenimiento de sensores de suelo quiero recibir un aviso cuando el caudalímetro de una línea de riego reporte un flujo inferior al 60% del caudal nominal mientras la bomba está encendida.",
+    "ca": "Escenario: Detección de caída de caudal en línea de riego\nDado que la electroválvula del sector 2 está abierta con la bomba encendida\nCuando el sensor de flujo detecta que pasa poca agua por la tubería\nEntonces el sistema genera un aviso de posible taponamiento de goteros para el técnico.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 0,
+    "E": 2,
+    "S": 2,
+    "T": 1,
+    "G": 1,
+    "errores": [
+      5,
+      22
+    ],
+    "ruido_redaccion": [],
+    "motivo_principal": "Beneficio ausente en el enunciado de la HU (no incluye la cláusula 'para...') y escenario Gherkin sin datos concretos ('detecta que pasa poca agua' en vez de usar litros por minuto y el umbral del 60%).",
+    "motivo_secundario": "",
+    "justificacion": "Omitiste el 'para qué' en el enunciado de la historia (purgar los filtros o destapar las mangueras a tiempo antes de que las plantas sufran estrés hídrico o se queme la motobomba), lo cual deja V=0. Además, en el Gherkin cambiaste el umbral del 60% por la frase ambigua 'pasa poca agua por la tubería' sin cifras verificables."
+  },
+  {
+    "titulo_hu": "HU-49 Control de consumo de agua en lavado de café (Tecnología Ecomill / Becolsub)",
+    "hu": "Como productor dueño de finca comprometido con la certificación ambiental quiero registrar la lectura del medidor de agua del módulo de beneficio antes y después de lavar cada tanda de café para verificar que el consumo específico no supere los 4.0 litros de agua por kilo de café pergamino seco y detectar fugas o llaves abiertas en los tanques.",
+    "ca": "Escenario 1: Consumo de agua dentro del estándar ecológico (<= 4.0 L/kg de CPS)\nDado que se procesó una tanda equivalente a 500 kg de café pergamino seco (CPS)\nY la lectura inicial del medidor del beneficiadero fue de 1.240,0 m³ y la lectura final fue de 1.241,6 m³ (consumo de 1,6 m³ = 1.600 litros)\nCuando el productor guarda las lecturas del lote beneficiado\nEntonces el sistema calcula un consumo específico de 3.2 litros de agua por kg de CPS y lo califica como \"Cumple meta ambiental (<= 4.0 L/kg)\".\n\nEscenario 2: Alerta por desperdicio de agua superior al límite ambiental\nDado que para lavar una tanda de 300 kg de CPS el medidor registra un gasto de 4.500 litros (15.0 L/kg)\nCuando se registra el cierre de lavado\nEntonces el sistema emite la alerta \"Exceso de consumo hídrico (15.0 L/kg > 4.0 L/kg): verifique empaques de hidrociclón o llaves abiertas en el tanque tina\".",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "G": 2,
+    "errores": [],
+    "ruido_redaccion": [],
+    "motivo_principal": "Ninguno (cumple todos los criterios)",
+    "motivo_secundario": "",
+    "justificacion": "Excelente historia ambiental cafetera: mientras el beneficio tradicional gastaba 40 litros por kilo, el estándar ecológico moderno exige menos de 4 a 5 L/kg, y tus dos escenarios Gherkin lo verifican con lecturas de medidor en m³ y litros exactos."
+  },
+  {
+    "titulo_hu": "HU 50 - Catacion automatica con nariz electronica e inteligencia artificial",
+    "hu": "Como recolector de cosecha por jornal quiero que el sistema huela el café con un cromatógrafo de gases conectado por puerto serial COM4 en Assembler, venda futuros en la Bolsa de Nueva York con bots de trading, pague la nómina por Nequi y muestre un dashboard 3D hermoso, rápido y amigable para poder usar el sistema.",
+    "ca": "- Programar el driver del cromatógrafo en Assembler sobre el puerto COM4.\n- Conectar la API de Wall Street para hacer trading de futuros de café.\n- Que la pantalla 3D sea súper bonita, intuitiva y rápida.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "No",
+    "I": 2,
+    "N": 0,
+    "V": 1,
+    "E": 0,
+    "S": 0,
+    "T": 0,
+    "G": 0,
+    "errores": [
+      2,
+      6,
+      9,
+      10,
+      13,
+      17,
+      18
+    ],
+    "ruido_redaccion": [
+      "tildes omitidas",
+      "spanglish"
+    ],
+    "motivo_principal": "Historia completamente absurda e inservible que acumula siete errores: rol incoherente con la tarea (un recolector por jornal pidiendo cromatografía y trading en Wall Street), beneficio circular ('para poder usar el sistema'), épica de tres dominios distintos, imposición de Assembler/COM4/Nequi, palabras subjetivas ('hermoso, rápido, amigable, súper bonita') y CA redactados como lista técnica sin Gherkin.",
+    "motivo_secundario": "",
+    "justificacion": "Esta historia falla en todos los criterios posibles: un recolector de cosecha por jornal no opera cromatógrafos ni hace trading financiero en Nueva York, el beneficio 'para poder usar el sistema' es circular (V=1) y mezclaste Assembler por puerto COM4, bolsa de valores y pagos de nómina en una sola épica (N=0, S=0, E=0). Además, los criterios de aceptación no están en Gherkin y piden cosas subjetivas como una pantalla 3D 'súper bonita, intuitiva y rápida' (T=0, G=0)."
+  }
+]

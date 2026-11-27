@@ -1,0 +1,929 @@
+# ============================================================
+# Rúbrica de evaluación de Historias de Usuario — HU-CHECK UTS
+# Versión: 2.1.0 | Recalibrada con el 80 % de los datasets v1 y v2 (600 HU)
+# Estado: CANDIDATA, no activa. No cumplió el criterio de aceptación fijado antes de
+# medir la prueba (ver DataSet/resultados/informe_recalibracion_v4.txt); la activa es la v3.
+#
+# Agregación por TOPES (igual que el Gold Standard): cada regla pone un tope
+# de 0 a 2 a uno o más criterios INVEST de su dimensión; el nivel del criterio
+# es el tope más bajo y la dimensión es el promedio de sus criterios (0-100).
+# «descuento» es lo que la regla resta por sí sola a su dimensión (informativo).
+#
+# Los topes y pesos los escribe scripts/calibrar_rubrica.py (ajustar --aplicar).
+# Las rúbricas anteriores (rubrica_v1.yml, rubrica_v2.yml, rubrica_v3.yml) no se modifican y se
+# seleccionan con la variable de entorno HU_RUBRICA_FILE.
+# ============================================================
+
+version: 2.1.0
+catalogo_version: 1.2.0
+agregacion: topes
+detectores_literales_v1: false
+senales_v4: true
+calibracion:
+  dataset: DataSet/dataset_completo_300_hu_v2.json + DataSet/prompts_Dataset_v1/dataset_completo_300_hu.json
+  etiqueta_c_v1: DataSet/prompts_Dataset_v1/etiquetas_C_v1.json
+  particion: 80/20 por dataset; v2 por dominio y foco_lote, v1 por dominio y banda humana (semilla 2026)
+  script: backend/scripts/calibrar_rubrica.py
+bandas:
+  aprobada:
+    min: 80
+    max: 100
+    etiqueta: Aprobada
+    icono: ✅
+  revision:
+    min: 60
+    max: 79
+    etiqueta: Requiere revisión
+    icono: 🔶
+  rechazada:
+    min: 0
+    max: 59
+    etiqueta: Rechazada
+    icono: ❌
+dimensiones:
+  estructura:
+    peso: 0.12
+    descripcion: Presencia y orden correcto de ROL, ACCIÓN y BENEFICIO
+    reglas:
+    - id: E001
+      nombre: Falta el ROL
+      descripcion: La HU no declara explícitamente quién realiza la acción.
+      severidad: CRÍTICO
+      topes:
+        V: 0
+      descuento: 1.0
+      sugerencia: 'Inicia la HU con «Como [rol]» para identificar al actor. Ejemplo: «Como estudiante…»'
+    - id: E002
+      nombre: Falta la ACCIÓN
+      descripcion: La HU no expresa qué quiere hacer el usuario.
+      severidad: CRÍTICO
+      topes:
+        V: 0
+      descuento: 1.0
+      sugerencia: 'Incluye un verbo en infinitivo precedido de «quiero» o «necesito». Ejemplo: «…quiero subir mi
+        tarea…»'
+    - id: E003
+      nombre: Falta el BENEFICIO
+      descripcion: La HU no justifica para qué se requiere la funcionalidad.
+      severidad: MAYOR
+      topes:
+        V: 0
+      descuento: 1.0
+      sugerencia: 'Agrega la cláusula «para [beneficio]» al final de la HU. Ejemplo: «…para que el profesor la revise
+        a tiempo.»'
+    - id: E004
+      nombre: Orden incorrecto
+      descripcion: Los elementos ROL·ACCIÓN·BENEFICIO no siguen la secuencia canónica.
+      severidad: MENOR
+      topes:
+        V: 1
+      descuento: 0.5
+      sugerencia: 'Reorganiza la HU en el orden: Como [ROL], quiero [ACCIÓN], para [BENEFICIO].'
+    - id: E005
+      nombre: Rol genérico detectado
+      descripcion: La HU declara un rol genérico (p. ej. «usuario», «cliente», «persona», «sistema», «administrador»)
+        en lugar de una persona de negocio específica.
+      severidad: MAYOR
+      topes:
+        V: 1
+      descuento: 0.5
+      sugerencia: Especifica quién es el usuario real dentro del dominio (p. ej. «estudiante activo», «analista
+        de crédito», «operario de picking»).
+    - id: E006
+      nombre: Rol técnico o de componente
+      descripcion: La HU define un rol técnico o no humano (p. ej. «base de datos», «servidor», «desarrollador»,
+        «backend», «API»).
+      severidad: MAYOR
+      topes:
+        V: 1
+      descuento: 0.5
+      sugerencia: Las historias de usuario deben redactarse desde la perspectiva del usuario final o actor de negocio,
+        no de componentes técnicos o programadores.
+    - id: E007
+      nombre: Beneficio tautológico o vacío
+      descripcion: El beneficio sólo parafrasea la acción o usa fórmulas vacías (p. ej. «para tenerlo en el sistema»,
+        «para poder usar la plataforma»).
+      severidad: MAYOR
+      topes:
+        V: 1
+      descuento: 0.5
+      sugerencia: Describe el valor de negocio real medible que se logra tras completar la funcionalidad.
+    - id: E008
+      nombre: Plantilla sin diligenciar (placeholders detectados)
+      descripcion: La HU contiene restos de corchetes de plantilla sin completar (p. ej. «[rol]», «[acción]», «[beneficio]»).
+      severidad: CRÍTICO
+      topes:
+        V: 0
+      descuento: 1.0
+      sugerencia: Reemplaza todos los textos entre corchetes con información real del requerimiento.
+    - id: E009
+      nombre: Redacción como requisito tradicional
+      descripcion: La historia fue redactada con fórmulas tradicionales de especificación («El sistema debe...»,
+        «Se requiere...») en vez del formato canónico ágil.
+      severidad: CRÍTICO
+      topes:
+        V: 0
+      descuento: 1.0
+      sugerencia: 'Reformula la HU al formato canónico: Como [rol], quiero [acción], para [beneficio].'
+    - id: GIB001
+      nombre: Texto ininteligible o caracteres aleatorios
+      descripcion: El texto ingresado carece de sentido lingüístico o consiste en patrones aleatorios de teclado.
+      severidad: CRÍTICO
+      topes:
+        V: 0
+      descuento: 1.0
+      sugerencia: 'Escribe una historia de usuario real en español con términos comprensibles. Ejemplo: «Como estudiante
+        institucional de las UTS, quiero consultar mis notas para conocer mi rendimiento académico.»'
+    - id: E010
+      nombre: Varios roles en una misma historia
+      descripcion: La HU declara más de un rol («Como médico o enfermera», «y también como…»).
+      severidad: MAYOR
+      topes:
+        V: 1
+      descuento: 0.5
+      sugerencia: 'Escribe una historia por rol: cada uno tiene su propia necesidad y su propio beneficio.'
+    - id: E011
+      nombre: Tarea demasiado pequeña
+      descripcion: La HU pide un elemento suelto (un botón, un campo) que por sí solo no entrega valor al rol.
+      severidad: MAYOR
+      topes:
+        V: 1
+      descuento: 0.5
+      sugerencia: Describe la necesidad completa que ese elemento resuelve, no el control de pantalla.
+    - id: E012
+      nombre: Beneficio para el equipo de desarrollo
+      descripcion: El beneficio favorece al equipo técnico (código, pruebas, datos de práctica) y no al rol de la
+        historia.
+      severidad: MAYOR
+      topes:
+        V: 1
+      descuento: 0.5
+      sugerencia: Expresa el valor que obtiene el rol de negocio al terminar la funcionalidad.
+    criterios:
+    - V
+  claridad:
+    peso: 0.25
+    descripcion: Ausencia de términos vagos, ambigüedad y lenguaje impreciso
+    reglas:
+    - id: C001
+      nombre: Término vago detectado
+      descripcion: Se encontraron palabras o frases que no permiten entender exactamente qué se necesita (p. ej.
+        «rápido», «fácil», «adecuado», «mejor»).
+      severidad: MAYOR
+      topes:
+        C: 1
+        T: 1
+      descuento: 0.33
+      sugerencia: 'Reemplaza el término vago con un criterio medible. Ejemplo: «rápido» → «en menos de 3 segundos».'
+    - id: C002
+      nombre: Referencia sin referente
+      descripcion: Uso de «eso», «esto», «lo mismo», «lo anterior», «ahí», «ellos» o «dicha…» sin que se sepa a
+        qué apuntan.
+      severidad: MENOR
+      topes:
+        C: 1
+      descuento: 0.17
+      sugerencia: Sustituye el pronombre por el sustantivo al que se refiere.
+    - id: C003
+      nombre: Negación doble o enredada
+      descripcion: La HU encadena negaciones («sin que no…», «a menos que no…», «no se deje de…»).
+      severidad: MAYOR
+      topes:
+        C: 0
+      descuento: 0.33
+      sugerencia: Reformula la HU en términos positivos y directos, dividiendo si es necesario.
+    - id: C004
+      nombre: Imposición de tecnología o diseño técnico
+      descripcion: La HU impone herramientas, frameworks o detalles de implementación interna (React, PostgreSQL,
+        GraphQL, endpoints, colores hexadecimales, etc.).
+      severidad: MAYOR
+      topes:
+        N: 0
+      descuento: 0.33
+      sugerencia: Enfócate en el 'qué' necesita el usuario y deja el 'cómo' tecnológico para la arquitectura técnica.
+    - id: C005
+      nombre: Contradicción lógica entre HU y Criterios
+      descripcion: El enunciado de la HU solicita una condición que contradice directamente las reglas de negocio
+        verificadas en los criterios de aceptación.
+      severidad: CRÍTICO
+      topes:
+        C: 0
+        T: 1
+      descuento: 0.5
+      sugerencia: Alinea el enunciado de la historia con las reglas de negocio y normativas definidas en los escenarios
+        de prueba.
+    - id: C006
+      nombre: Criterios acoplados a interfaz visual o subjetivos
+      descripcion: Los criterios de aceptación imponen controles visuales o emplean calificativos subjetivos no
+        verificables en el resultado.
+      severidad: MAYOR
+      topes:
+        T: 0
+      descuento: 0.33
+      sugerencia: Describe reglas de negocio medibles y estados del dominio en lugar de estilos visuales o adjetivos
+        subjetivos.
+    - id: SEC001
+      nombre: Inyección de instrucciones (Prompt Injection)
+      descripcion: El texto incluye secuencias o comandos de manipulación de instrucciones para evadir la rúbrica.
+      severidad: CRÍTICO
+      topes:
+        C: 0
+        T: 0
+        N: 0
+      descuento: 1.0
+      sugerencia: Ingresa únicamente requerimientos de software en lenguaje natural sin comandos de evasión.
+    - id: SEC002
+      nombre: Inyección SQL (SQLi) detectada
+      descripcion: El texto incluye patrones de inyección SQL (OWASP A03:2021) que atentan contra la integridad
+        del sistema.
+      severidad: CRÍTICO
+      topes:
+        C: 0
+        T: 0
+        N: 0
+      descuento: 1.0
+      sugerencia: Evita el uso de sintaxis SQL reservada (UNION, DROP, comillas con operadores booleanos) en la
+        redacción funcional.
+    - id: C007
+      nombre: Varios términos vagos o vaguedad en el núcleo
+      descripcion: La HU acumula dos o más términos vagos, o lo pedido en sí es vago («que sea fácil y rápido»).
+      severidad: CRÍTICO
+      topes:
+        C: 0
+        T: 0
+      descuento: 0.67
+      sugerencia: Sustituye cada término vago por un criterio medible o por la operación concreta que se necesita.
+    - id: C008
+      nombre: Condiciones encadenadas
+      descripcion: Una sola frase encadena condiciones y excepciones («si… pero… excepto cuando… salvo que…»).
+      severidad: MAYOR
+      topes:
+        C: 1
+      descuento: 0.17
+      sugerencia: Separa cada condición en un criterio de aceptación o en una historia propia.
+    - id: C009
+      nombre: Impersonal que oculta quién actúa
+      descripcion: Se usa una forma impersonal («que se notifique», «que se apruebe») y no se sabe quién hace qué.
+      severidad: MAYOR
+      topes: {}
+      descuento: 0.0
+      sugerencia: 'Nombra al actor de cada acción: quién notifica, a quién y quién aprueba.'
+    - id: C010
+      nombre: Verbo comodín
+      descripcion: La acción usa un verbo sin operación concreta («gestionar», «manejar», «administrar», «procesar»).
+      severidad: MAYOR
+      topes:
+        C: 1
+      descuento: 0.17
+      sugerencia: 'Reemplaza el verbo por la operación exacta: registrar, consultar, aprobar, anular…'
+    - id: C011
+      nombre: Siglas o jerga que impiden entender
+      descripcion: La HU acumula siglas o abreviaturas sin explicar y el significado se pierde.
+      severidad: MAYOR
+      topes: {}
+      descuento: 0.0
+      sugerencia: Escribe el término completo la primera vez o agrega un glosario del dominio.
+    - id: C012
+      nombre: Dicta la interfaz
+      descripcion: La HU fija pantallas, posiciones, colores o controles («un modal centrado», «botón abajo a la
+        derecha»).
+      severidad: MAYOR
+      topes:
+        N: 1
+      descuento: 0.17
+      sugerencia: Describe qué necesita lograr el rol y deja el diseño de la pantalla al equipo.
+    - id: C013
+      nombre: Fija plazo, esfuerzo o responsable
+      descripcion: La HU incluye fecha de entrega, esfuerzo o quién la desarrolla («debe quedar para el cierre»).
+      severidad: MAYOR
+      topes:
+        N: 1
+      descuento: 0.17
+      sugerencia: 'Saca el plazo de la historia: la prioridad y la fecha se negocian en la planeación.'
+    - id: C014
+      nombre: Plantilla sin diligenciar
+      descripcion: La HU conserva textos entre corchetes de la plantilla («[rol]», «[beneficio]») y no se sabe qué
+        se pide.
+      severidad: CRÍTICO
+      topes:
+        C: 0
+        T: 0
+      descuento: 0.67
+      sugerencia: Reemplaza cada corchete por la información real del requerimiento.
+    - id: C016
+      nombre: Tema completo sin precisar
+      descripcion: La HU nombra un tema o módulo entero («lo de…», «el sistema de…») sin decir qué se necesita.
+      severidad: CRÍTICO
+      topes:
+        C: 1
+        T: 0
+      descuento: 0.5
+      sugerencia: Indica la operación concreta y sobre qué datos actúa.
+    criterios:
+    - C
+    - T
+    - N
+  atomicidad:
+    peso: 0.13
+    descripcion: Una sola funcionalidad por historia de usuario
+    reglas:
+    - id: A001
+      nombre: Historia compuesta / Épica detectada
+      descripcion: La acción declara múltiples funcionalidades o infinitivos en cascada, lo que indica una épica
+        que debe dividirse.
+      severidad: CRÍTICO
+      topes:
+        S: 0
+      descuento: 1.0
+      sugerencia: 'Divide la HU en varias historias independientes más pequeñas (principio INVEST: Small e Independent).'
+    - id: A002
+      nombre: Conector o posdata que añade otro requisito
+      descripcion: Conectores («y además», «también») o posdatas («de paso que…», «ah, y…») que agregan otra funcionalidad.
+      severidad: MENOR
+      topes:
+        S: 1
+      descuento: 0.5
+      sugerencia: Revisa si el conector une dos funcionalidades distintas; de ser así, sepáralas.
+    - id: A003
+      nombre: Los criterios prueban más de lo que pide la HU
+      descripcion: Los criterios de aceptación tienen cuatro o más escenarios o introducen funcionalidades ajenas
+        a la HU.
+      severidad: CRÍTICO
+      topes:
+        S: 0
+      descuento: 1.0
+      sugerencia: Acota la historia a una única funcionalidad y mueve los módulos adicionales a sus propias historias
+        de usuario.
+    - id: A004
+      nombre: Dos acciones separables
+      descripcion: La HU une dos acciones que son pasos del mismo objetivo pero se podrían entregar por separado.
+      severidad: MAYOR
+      topes: {}
+      descuento: 0.0
+      sugerencia: Valora dividirla en dos historias, una por acción.
+    - id: A005
+      nombre: Épica en una frase corta
+      descripcion: Una frase corta abarca un módulo o tema completo («quiero lo de las residencias», «quiero el
+        sistema de…»).
+      severidad: CRÍTICO
+      topes:
+        S: 0
+      descuento: 1.0
+      sugerencia: Divide el módulo en historias, una por cada operación que el rol necesita.
+    - id: A006
+      nombre: Flujo de extremo a extremo
+      descripcion: La HU describe todo un proceso («desde que… hasta que…»).
+      severidad: CRÍTICO
+      topes:
+        S: 0
+      descuento: 1.0
+      sugerencia: Escribe una historia por cada etapa del flujo.
+    - id: A007
+      nombre: Varios roles
+      descripcion: La HU reúne necesidades de más de un rol.
+      severidad: MAYOR
+      topes:
+        S: 1
+      descuento: 0.5
+      sugerencia: Separa una historia por rol.
+    - id: A008
+      nombre: Varios beneficios sin relación
+      descripcion: La HU justifica la funcionalidad con beneficios distintos («y también para…»).
+      severidad: MAYOR
+      topes:
+        S: 1
+      descuento: 0.5
+      sugerencia: Deja el beneficio principal; si los otros piden algo distinto, son otra historia.
+    - id: A009
+      nombre: Funcional y no funcional mezclados
+      descripcion: La HU mezcla la funcionalidad con un requisito de carga o rendimiento.
+      severidad: MAYOR
+      topes:
+        S: 1
+      descuento: 0.5
+      sugerencia: Lleva el requisito no funcional a un criterio de aceptación medible o a su propia historia.
+    - id: A010
+      nombre: Condiciones encadenadas que esconden varios casos
+      descripcion: Las condiciones y excepciones de la frase son en realidad varios casos distintos.
+      severidad: MAYOR
+      topes:
+        S: 1
+      descuento: 0.5
+      sugerencia: Divide la historia por caso o lleva cada condición a un escenario.
+    criterios:
+    - S
+  estimabilidad:
+    peso: 0.25
+    descripcion: Concreción suficiente para estimar el esfuerzo
+    reglas:
+    - id: EST001
+      nombre: HU demasiado corta
+      descripcion: La HU tiene menos de 10 palabras; probablemente falta contexto.
+      severidad: MENOR
+      topes:
+        E: 1
+      descuento: 0.25
+      sugerencia: Amplía la descripción con el contexto necesario para que el equipo pueda entender y estimar el
+        esfuerzo.
+    - id: EST002
+      nombre: Sin sustantivos de dominio
+      descripcion: La HU carece de sustantivos que identifiquen entidades del sistema (p. ej. «tarea», «calificación»,
+        «proyecto», «reporte»).
+      severidad: MENOR
+      topes:
+        E: 1
+      descuento: 0.25
+      sugerencia: Menciona explícitamente las entidades del sistema involucradas.
+    - id: EST003
+      nombre: Alcance masivo no estimable (Épica)
+      descripcion: La acumulación de procesos o alcance genérico abierto impide dimensionar el esfuerzo en un sprint.
+      severidad: CRÍTICO
+      topes:
+        E: 0
+      descuento: 0.5
+      sugerencia: Descompón la historia en tareas o historias menores con alcances delimitados.
+    - id: EST004
+      nombre: Dependencia de otra historia (No Independiente)
+      descripcion: La HU depende de otra historia o módulo que aún no está terminado («una vez esté listo…», «la
+        HU-83»).
+      severidad: CRÍTICO
+      topes:
+        I: 0
+      descuento: 0.5
+      sugerencia: 'Desacopla la historia para que pueda desarrollarse y probarse de forma autónoma (principio INVEST:
+        Independent).'
+    - id: EST005
+      nombre: Falta de criterios o plantilla sin diligenciar
+      descripcion: La historia carece de criterios de aceptación verificables o contiene placeholders de plantilla
+        sin completar.
+      severidad: MAYOR
+      topes:
+        E: 1
+      descuento: 0.25
+      sugerencia: Completa todos los campos de la historia e incluye escenarios Gherkin concretos que acoten el
+        esfuerzo de desarrollo.
+    - id: EST006
+      nombre: Incertidumbre por ambigüedad o contradicción
+      descripcion: La presencia de términos subjetivos, contradicciones con los criterios o exceso de módulos impide
+        estimar con precisión.
+      severidad: MAYOR
+      topes:
+        E: 1
+      descuento: 0.25
+      sugerencia: Elimina adjetivos subjetivos y alinea las reglas de negocio entre el enunciado y los criterios
+        de aceptación.
+    - id: EST007
+      nombre: Depende de un tercero no disponible
+      descripcion: La HU depende de un tercero o sistema externo que aún no está disponible («cuando nos habiliten
+        el servicio»).
+      severidad: MAYOR
+      topes:
+        I: 1
+      descuento: 0.25
+      sugerencia: Aísla la integración externa en otra historia o simúlala para poder avanzar.
+    - id: EST008
+      nombre: Alcance sin límites
+      descripcion: No dice cuántos, cuáles ni hasta dónde («todos los datos históricos de todas las sedes»).
+      severidad: MAYOR
+      topes:
+        E: 1
+      descuento: 0.25
+      sugerencia: 'Acota el alcance: periodo, cantidad y unidades incluidas.'
+    - id: EST009
+      nombre: Requiere investigación previa
+      descripcion: La HU depende de una técnica que el equipo tendría que investigar (p. ej. predicción con IA).
+      severidad: MAYOR
+      topes:
+        E: 1
+      descuento: 0.25
+      sugerencia: Planea primero una tarea de investigación (spike) y estima después.
+    - id: EST010
+      nombre: Tarea demasiado pequeña
+      descripcion: Es una tarea suelta que no se estima como historia.
+      severidad: MAYOR
+      topes:
+        E: 1
+      descuento: 0.25
+      sugerencia: Intégrala en la historia que entrega el valor completo.
+    - id: EST011
+      nombre: Acción sin operación concreta
+      descripcion: La acción usa un verbo comodín o nombra un tema completo, y no se puede dimensionar.
+      severidad: MAYOR
+      topes:
+        E: 1
+      descuento: 0.25
+      sugerencia: Indica la operación exacta y sobre qué datos actúa.
+    - id: EST012
+      nombre: Flujo completo difícil de estimar
+      descripcion: Un flujo de extremo a extremo no cabe en una sola estimación.
+      severidad: MAYOR
+      topes:
+        E: 1
+      descuento: 0.25
+      sugerencia: Estima cada etapa como historia independiente.
+    criterios:
+    - E
+    - I
+  criterios_ac:
+    peso: 0.25
+    descripcion: Existencia y calidad de criterios de aceptación (formato Gherkin BDD)
+    reglas:
+    - id: CA001
+      nombre: Sin criterios de aceptación
+      descripcion: No se detectaron criterios de aceptación en formato Dado/Cuando/Entonces ni en lista.
+      severidad: CRÍTICO
+      topes:
+        G: 0
+        T: 0
+      descuento: 1.0
+      sugerencia: 'Agrega al menos un criterio de aceptación en formato BDD. Ejemplo: Dado que soy un estudiante
+        autenticado, Cuando subo un archivo de tarea, Entonces el sistema confirma la carga y notifica al profesor.'
+    - id: CA002
+      nombre: Criterio sin formato Gherkin / BDD
+      descripcion: El criterio está redactado en texto libre o lista de tareas técnicas sin la estructura Dado/Cuando/Entonces.
+      severidad: CRÍTICO
+      topes:
+        G: 0
+        T: 1
+      descuento: 0.75
+      sugerencia: 'Reestructura el criterio usando la plantilla BDD: Dado que [contexto o precondición], Cuando
+        [acción o evento], Entonces [resultado observable y comprobable].'
+    - id: CA003
+      nombre: Cláusula BDD incompleta (Falta resultado 'Entonces')
+      descripcion: El criterio define contexto o evento pero carece de la cláusula 'Entonces' que especifica el
+        resultado observable.
+      severidad: MAYOR
+      topes:
+        G: 1
+        T: 1
+      descuento: 0.5
+      sugerencia: Completa el criterio agregando la cláusula 'Entonces' con el resultado esperado que se validará
+        en la prueba.
+    - id: CA004
+      nombre: Resultado ambiguo o no observable
+      descripcion: El criterio usa términos subjetivos o espera un resultado que no se puede observar («todo queda
+        bien»).
+      severidad: MAYOR
+      topes:
+        G: 1
+        T: 0
+      descuento: 0.75
+      sugerencia: Reemplaza términos ambiguos ('rápido', 'bonito', 'fácil', 'amigable') por métricas verificables
+        en pruebas automatizadas.
+    - id: CA005
+      nombre: Criterio sin precondición (Falta 'Dado que')
+      descripcion: El criterio define acción y resultado ('Cuando ... Entonces ...') pero omite el estado inicial
+        o contexto del sistema ('Dado que ...').
+      severidad: MENOR
+      topes:
+        G: 1
+      descuento: 0.25
+      sugerencia: Especifica el estado inicial del sistema con 'Dado que' (p. ej. 'Dado que el usuario tiene permisos
+        de estudiante').
+    - id: CA006
+      nombre: Sintaxis BDD no estándar o mezcla de idiomas
+      descripcion: El escenario emplea palabras clave en otro idioma (Given/When/Then/Então) o etiquetas inventadas
+        en vez de Dado/Cuando/Entonces.
+      severidad: MAYOR
+      topes:
+        G: 1
+      descuento: 0.25
+      sugerencia: 'Usa de forma homogénea las palabras reservadas estándar de Gherkin en español: Dado que / Cuando
+        / Entonces.'
+    - id: CA007
+      nombre: Mezcla de comportamientos o múltiples eventos 'Cuando'
+      descripcion: El escenario encadena varios pasos 'Cuando' de actores o momentos distintos, o carece del evento
+        disparador.
+      severidad: MAYOR
+      topes:
+        G: 1
+      descuento: 0.25
+      sugerencia: Separa cada comportamiento e interacción en su propio escenario Gherkin independiente con un único
+        'Cuando'.
+    - id: CA008
+      nombre: Criterio acoplado a interfaz visual o acciones manuales
+      descripcion: El escenario describe controles visuales (colores, botones, píxeles) o actividades humanas físicas
+        fuera del software.
+      severidad: MAYOR
+      topes:
+        G: 1
+        T: 1
+      descuento: 0.5
+      sugerencia: Enfoca el escenario en las reglas de negocio y el comportamiento verificable del sistema.
+    - id: CA009
+      nombre: Escenario tautológico o sin datos de prueba concretos
+      descripcion: El escenario repite literalmente el enunciado de la HU o carece de valores concretos, umbrales
+        o estados verificables.
+      severidad: MAYOR
+      topes:
+        G: 1
+        T: 1
+      descuento: 0.5
+      sugerencia: Aterriza el escenario con ejemplos concretos (cantidades, montos, estados entre comillas o reglas
+        de validación).
+    - id: CA010
+      nombre: Solo el camino feliz
+      descripcion: La HU promete rechazos, alertas o límites y ningún escenario comprueba ese camino.
+      severidad: MAYOR
+      topes: {}
+      descuento: 0.0
+      sugerencia: Agrega escenarios adicionales para cubrir el caso de rechazo, borde o bifurcación mencionado en
+        la historia.
+    - id: GIB002
+      nombre: Criterio con caracteres aleatorios o sin sentido
+      descripcion: El criterio de aceptación consiste en combinaciones aleatorias de teclado o palabras ininteligibles.
+      severidad: CRÍTICO
+      topes:
+        G: 0
+        T: 0
+      descuento: 1.0
+      sugerencia: 'Redacta los criterios en formato BDD Gherkin: «Dado que [precondición], cuando [acción], entonces
+        [resultado]».'
+    - id: CA011
+      nombre: Lista comprobable sin formato Gherkin
+      descripcion: Los criterios tienen datos concretos y se pueden comprobar, pero no usan Dado/Cuando/Entonces.
+      severidad: MAYOR
+      topes:
+        G: 1
+      descuento: 0.25
+      sugerencia: Convierte cada ítem en un escenario Dado que / Cuando / Entonces.
+    - id: CA012
+      nombre: Escenarios repetidos
+      descripcion: Dos o más escenarios comprueban lo mismo con otra redacción.
+      severidad: MAYOR
+      topes:
+        G: 1
+      descuento: 0.25
+      sugerencia: Deja un escenario por comportamiento y usa el otro para un caso alterno o de rechazo.
+    - id: CA013
+      nombre: Criterios como tareas de programación
+      descripcion: Los criterios son tareas técnicas («Crear el trigger…», «Crear el componente…») y no comportamientos.
+      severidad: CRÍTICO
+      topes:
+        T: 1
+      descuento: 0.25
+      sugerencia: Describe el comportamiento observable que se va a comprobar, no cómo se programa.
+    - id: CA014
+      nombre: La HU pide algo que no se puede comprobar
+      descripcion: La HU incluye términos vagos o de calidad sin medida que ningún criterio de aceptación puede
+        verificar.
+      severidad: CRÍTICO
+      topes:
+        T: 0
+      descuento: 0.5
+      sugerencia: Cambia el término vago de la HU por una medida y compruébala en un escenario.
+    - id: CA015
+      nombre: Criterios con plantilla sin diligenciar
+      descripcion: Los criterios de aceptación conservan textos entre corchetes de la plantilla.
+      severidad: CRÍTICO
+      topes:
+        G: 0
+        T: 0
+      descuento: 1.0
+      sugerencia: Reemplaza cada corchete por el contexto, la acción y el resultado reales.
+    criterios:
+    - G
+    - T
+terminos_vagos:
+- termino: rápido
+  categoria: rendimiento
+  sugerencia: indica un tiempo máximo, p. ej. «en menos de 3 segundos»
+- termino: rápida
+  categoria: rendimiento
+  sugerencia: indica un tiempo máximo, p. ej. «en menos de 3 segundos»
+- termino: rápidos
+  categoria: rendimiento
+  sugerencia: indica un tiempo máximo medible
+- termino: rápidas
+  categoria: rendimiento
+  sugerencia: indica un tiempo máximo medible
+- termino: rápidamente
+  categoria: rendimiento
+  sugerencia: indica un tiempo máximo, p. ej. «en menos de 3 segundos»
+- termino: pronto
+  categoria: tiempo
+  sugerencia: indica un plazo concreto, p. ej. «en un máximo de 24 horas»
+- termino: eficiente
+  categoria: rendimiento
+  sugerencia: define la métrica de eficiencia (tiempo, recursos, pasos)
+- termino: eficientemente
+  categoria: rendimiento
+  sugerencia: define la métrica de eficiencia (tiempo, recursos, pasos)
+- termino: escalable
+  categoria: tecnico
+  sugerencia: indica la carga esperada, p. ej. «hasta 500 usuarios concurrentes»
+- termino: robusto
+  categoria: tecnico
+  sugerencia: describe el comportamiento esperado ante fallos
+- termino: fácil
+  categoria: usabilidad
+  sugerencia: define el criterio, p. ej. «en máximo 3 clics»
+- termino: fáciles
+  categoria: usabilidad
+  sugerencia: define el criterio, p. ej. «en máximo 3 clics»
+- termino: fácilmente
+  categoria: usabilidad
+  sugerencia: define el criterio, p. ej. «en máximo 3 clics»
+- termino: intuitivo
+  categoria: usabilidad
+  sugerencia: describe el flujo concreto que el usuario debe completar sin ayuda
+- termino: intuitiva
+  categoria: usabilidad
+  sugerencia: describe el flujo concreto que el usuario debe completar sin ayuda
+- termino: amigable
+  categoria: usabilidad
+  sugerencia: define el criterio de usabilidad verificable
+- termino: user-friendly
+  categoria: usabilidad
+  sugerencia: define el criterio de usabilidad verificable
+- termino: simple
+  categoria: usabilidad
+  sugerencia: indica el número de pasos o campos esperados
+- termino: sencillo
+  categoria: usabilidad
+  sugerencia: indica el número de pasos o campos esperados
+- termino: sencilla
+  categoria: usabilidad
+  sugerencia: indica el número de pasos o campos esperados
+- termino: moderno
+  categoria: usabilidad
+  sugerencia: describe la característica visual o tecnológica concreta
+- termino: moderna
+  categoria: usabilidad
+  sugerencia: describe la característica visual o tecnológica concreta
+- termino: bonito
+  categoria: usabilidad
+  sugerencia: reemplaza apreciaciones estéticas subjetivas por requisitos verificables
+- termino: bonita
+  categoria: usabilidad
+  sugerencia: reemplaza apreciaciones estéticas subjetivas por requisitos verificables
+- termino: hermoso
+  categoria: usabilidad
+  sugerencia: reemplaza apreciaciones estéticas subjetivas por requisitos verificables
+- termino: hermosa
+  categoria: usabilidad
+  sugerencia: reemplaza apreciaciones estéticas subjetivas por requisitos verificables
+- termino: atractivo
+  categoria: usabilidad
+  sugerencia: define el criterio funcional verificable
+- termino: atractiva
+  categoria: usabilidad
+  sugerencia: define el criterio funcional verificable
+- termino: limpio
+  categoria: usabilidad
+  sugerencia: especifica la disposición o estado verificable
+- termino: fluida
+  categoria: usabilidad
+  sugerencia: indica la métrica de respuesta o FPS
+- termino: fluido
+  categoria: usabilidad
+  sugerencia: indica la métrica de respuesta o FPS
+- termino: profesional
+  categoria: calidad
+  sugerencia: especifica el estándar o formato requerido
+- termino: adecuado
+  categoria: calidad
+  sugerencia: especifica el criterio que lo hace adecuado
+- termino: adecuada
+  categoria: calidad
+  sugerencia: especifica el criterio que la hace adecuada
+- termino: adecuadamente
+  categoria: calidad
+  sugerencia: especifica el criterio de adecuación
+- termino: apropiado
+  categoria: calidad
+  sugerencia: especifica el criterio de adecuación
+- termino: apropiadamente
+  categoria: calidad
+  sugerencia: especifica el criterio de adecuación
+- termino: bueno
+  categoria: calidad
+  sugerencia: define qué significa «bueno» con un criterio medible
+- termino: mejor
+  categoria: calidad
+  sugerencia: indica respecto a qué y en cuánto debe mejorar
+- termino: óptimo
+  categoria: calidad
+  sugerencia: define el valor objetivo a alcanzar
+- termino: óptimamente
+  categoria: calidad
+  sugerencia: define el valor objetivo a alcanzar
+- termino: suficiente
+  categoria: calidad
+  sugerencia: indica la cantidad o umbral exacto
+- termino: suficientemente
+  categoria: calidad
+  sugerencia: indica la cantidad o umbral exacto
+- termino: razonable
+  categoria: calidad
+  sugerencia: indica el límite aceptable con un valor
+- termino: razonablemente
+  categoria: calidad
+  sugerencia: indica el límite aceptable con un valor
+- termino: flexible
+  categoria: tecnico
+  sugerencia: enumera los casos o parámetros que deben poder configurarse
+- termino: algunos
+  categoria: cantidad
+  sugerencia: indica la cantidad exacta o el rango
+- termino: algunas
+  categoria: cantidad
+  sugerencia: indica la cantidad exacta o el rango
+- termino: varios
+  categoria: cantidad
+  sugerencia: indica la cantidad exacta o el rango
+- termino: varias
+  categoria: cantidad
+  sugerencia: indica la cantidad exacta o el rango
+- termino: muchos
+  categoria: cantidad
+  sugerencia: indica la cantidad máxima esperada
+- termino: muchas
+  categoria: cantidad
+  sugerencia: indica la cantidad máxima esperada
+- termino: pocos
+  categoria: cantidad
+  sugerencia: indica la cantidad mínima o máxima exacta
+- termino: pocas
+  categoria: cantidad
+  sugerencia: indica la cantidad mínima o máxima exacta
+- termino: de vez en cuando
+  categoria: tiempo
+  sugerencia: indica la frecuencia, p. ej. «una vez por semana»
+- termino: a menudo
+  categoria: tiempo
+  sugerencia: indica la frecuencia exacta
+- termino: frecuentemente
+  categoria: tiempo
+  sugerencia: indica la frecuencia exacta
+- termino: etc
+  categoria: abierto
+  sugerencia: enumera todos los elementos requeridos
+- termino: etcétera
+  categoria: abierto
+  sugerencia: enumera todos los elementos requeridos
+- termino: entre otros
+  categoria: abierto
+  sugerencia: enumera todos los elementos requeridos
+- termino: según corresponda
+  categoria: abierto
+  sugerencia: describe cada caso y su comportamiento
+- termino: cuando sea necesario
+  categoria: abierto
+  sugerencia: define la condición exacta que lo dispara
+- termino: cosas
+  categoria: abierto
+  sugerencia: nombra la entidad concreta del sistema
+- termino: ciertos
+  categoria: cantidad
+  sugerencia: enumera exactamente cuáles
+- termino: ciertas
+  categoria: cantidad
+  sugerencia: enumera exactamente cuáles
+- termino: y demás
+  categoria: abierto
+  sugerencia: enumera todos los elementos requeridos
+patrones_rol:
+- como [TOKEN]
+- en calidad de
+- siendo [TOKEN]
+conectores_composicion:
+- y también
+- y además
+- así como
+- igualmente
+- de igual manera
+- por otro lado
+- asimismo
+indicadores_criterios_ac:
+- dado que
+- dado
+- cuando
+- entonces
+- criterio
+- criterios
+- se espera
+- debe
+- debería
+- verificar que
+verbos_no_funcionales:
+- poder
+- deber
+- ser
+- estar
+- tener
+- haber
+- querer
+- necesitar
+- soler
+negaciones:
+- 'no'
+- nunca
+- ni
+- tampoco
+- jamás
+- nadie
+- ningún
+- ninguna
+- ninguno
+- sin

@@ -1,0 +1,38 @@
+# ─── FastAPI ──────────────────────────────────────────────────────────────────
+fastapi==0.115.5
+uvicorn[standard]==0.30.6
+
+# ─── Base de datos ────────────────────────────────────────────────────────────
+sqlalchemy==2.0.36
+alembic==1.13.3
+psycopg2-binary==2.9.10
+
+# ─── Configuración y validación ───────────────────────────────────────────────
+pydantic==2.9.2
+pydantic-settings==2.6.1
+PyYAML==6.0.2
+
+
+# ─── Autenticación JWT ────────────────────────────────────────────────────────
+python-jose[cryptography]==3.3.0
+passlib[bcrypt]==1.7.4
+python-multipart==0.0.17
+
+# ─── NLP (Sprint 1+) ──────────────────────────────────────────────────────────
+spacy==3.7.6
+# Modelo español: ejecutar después de instalar:
+#   python -m spacy download es_core_news_md
+
+# ─── Semántica (Sprint 5+) ────────────────────────────────────────────────────
+sentence-transformers==3.1.1
+
+# ─── Exportación y Reportes (Sprint 6+) ────────────────────────────────────────
+openpyxl==3.1.5
+
+# ─── Pruebas ──────────────────────────────────────────────────────────────────
+pytest==8.3.3
+httpx==0.27.2
+pytest-asyncio==0.24.0
+
+# ─── Calidad de código ────────────────────────────────────────────────────────
+ruff==0.7.4

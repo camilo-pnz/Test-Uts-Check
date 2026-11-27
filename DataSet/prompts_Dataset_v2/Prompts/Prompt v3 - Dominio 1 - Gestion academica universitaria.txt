@@ -1,0 +1,249 @@
+Eres un docente de Ingeniería de Software / Metodologías Ágiles de una universidad colombiana. Vas a crear historias de usuario (HU) que parezcan escritas por ESTUDIANTES REALES, con los errores típicos y variados que cometen personas reales. Servirán para recalibrar un sistema de calificación automática. Cada HU viene calificada con la rúbrica INVEST + Claridad + Gherkin.
+
+TAREA
+Genera 50 HU NUEVAS en una sola respuesta, numeradas de HU-51 a HU-100, organizadas en 8 lotes. Dominio: Gestión académica universitaria (matrícula y registro, biblioteca, trabajos de grado, bienestar y servicios del campus).
+
+Son NUEVAS de verdad: este dominio ya tiene 50 HU (HU-01 a HU-50). No repitas, reformules ni hagas variaciones de sus temas; busca procesos, roles y situaciones del dominio que no estén en la lista "TEMAS YA USADOS" del final.
+
+PLAN DE LOTES (respétalo tal cual)
+Lote 1 · HU-51 a HU-58 (8 HU) · Foco: claridad · Perfil dominante: el que escribe como habla y da por hecho que lo entienden
+Lote 2 · HU-59 a HU-65 (7 HU) · Foco: claridad · Perfil dominante: el que redacta en negativo y con condiciones enredadas
+Lote 3 · HU-66 a HU-73 (8 HU) · Foco: atomicidad · Perfil dominante: el que quiere meter todo el proyecto en una historia
+Lote 4 · HU-74 a HU-80 (7 HU) · Foco: atomicidad · Perfil dominante: el que conoce bien el negocio y va agregando "de paso" más cosas
+Lote 5 · HU-81 a HU-85 (5 HU) · Foco: independencia y negociabilidad · Perfil dominante: el que piensa como programador y dicta la solución
+Lote 6 · HU-86 a HU-90 (5 HU) · Foco: valor y estimabilidad · Perfil dominante: el que copió la plantilla del docente sin entenderla
+Lote 7 · HU-91 a HU-95 (5 HU) · Foco: verificabilidad y Gherkin · Perfil dominante: el apurado que entrega a última hora
+Lote 8 · HU-96 a HU-100 (5 HU) · Foco: general · Perfil dominante: perfiles mezclados, uno distinto por HU
+
+PRINCIPIO CENTRAL
+Los errores de un estudiante no son un checklist limpio. Son desordenados, a veces combinados, a veces sutiles y a veces absurdos. Cada HU debe sentirse escrita por una persona distinta, con su propia forma de equivocarse. Evita que los errores parezcan inyectados por una máquina.
+
+FORMATO BASE
+"Como <rol> quiero <funcionalidad> para <beneficio>". Criterios de aceptación (CA) en Gherkin en español ("Dado que / Cuando / Entonces") cuando estén bien hechos.
+
+RÚBRICA (cada criterio vale 0, 1 o 2: 0 = no cumple, 1 = cumple parcialmente, 2 = cumple)
+I Independiente: se puede construir y entregar sin esperar otra HU.
+N Negociable: dice qué se necesita, no cómo construirlo.
+V Valiosa: rol concreto y beneficio claro para ese rol.
+E Estimable: hay contexto suficiente para dimensionar el esfuerzo.
+S Pequeña / atómica: un solo objetivo funcional.
+T Verificable: se puede comprobar sin opiniones.
+C Clara: admite una sola interpretación. Sin vaguedad, sin referencias que no se sabe a qué apuntan, sin negaciones enredadas, sin contradicciones.
+G Gherkin: CA bien estructurados, un comportamiento por escenario, pasos verificables.
+Un criterio no afectado por ningún error vale 2.
+
+DIFERENCIAS QUE DEBES RESPETAR AL CALIFICAR
+- C (clara) no es T (verificable). "Quiero que el reporte cargue rápido" es clara en su intención pero no verificable: baja T; baja C solo si no se entiende qué reporte o qué se quiere. "Quiero poder editarlo" no se entiende sobre qué actúa: baja C.
+- S (atómica) no es E (estimable). Una HU puede tener un solo objetivo y ser imposible de estimar, o tener dos objetivos perfectamente estimables.
+- Usa el 1 de verdad. El 1 es para el caso dudoso o parcial, no un sustituto del 0. En cada uno de los lotes 1 a 4, C y S deben tomar los tres valores (0, 1 y 2) al menos una vez. En el conjunto de las 50 HU, cada uno de los ocho criterios debe tomar los tres valores, y ninguno de los valores 0 y 1 puede aparecer menos de 4 veces por criterio.
+
+CATÁLOGO DE ERRORES QUE SÍ PENALIZAN (con el tope de nota)
+
+A. Forma de la HU
+1. Rol genérico ("usuario", "persona", "cliente" sin contexto) → V máx 1
+2. Rol equivocado: "Como sistema...", "Como desarrollador...", "Como base de datos..." → V máx 1
+3. Sin rol: redactada como requisito ("El sistema debe permitir...") → V máx 1
+4. Plantilla sin terminar: deja "[rol]", "[funcionalidad]" o frases a medias → V = 0, E = 0, C = 0
+5. Beneficio ausente → V = 0
+6. Beneficio circular o vacío ("para poder usar el sistema", "para que funcione") → V máx 1
+7. Beneficio que solo repite la funcionalidad con otras palabras → V máx 1
+
+B. Contenido
+8. Tarea técnica disfrazada de HU ("crear la tabla usuarios", "conectar la API") → N = 0, V máx 1
+9. Impone solución (framework, base de datos, color, tipo de botón) → N = 0
+10. Varios objetivos independientes mezclados con "y"/"además"/"también" (épica disfrazada) → S = 0, E máx 1
+11. Depende de otra HU o de un módulo que aún no existe → I = 0
+12. Demasiado vaga para estimar ("gestionar todo lo de los pedidos") → E = 0, C máx 1
+13. Palabras ambiguas o subjetivas ("fácil de usar", "rápido", "amigable", "bonito", "seguro") → T = 0, E máx 1
+14. Demasiado detalle de implementación, que la vuelve rígida → N máx 1
+
+C. Criterios de aceptación y Gherkin
+15. Sin CA → T = 0, G = 0
+16. CA que copian la HU con otras palabras → T máx 1, G máx 1
+17. CA escritos como lista de tareas de desarrollo ("crear formulario", "validar campos en el backend") → T máx 1, G = 0
+18. CA subjetivos ("debe funcionar bien", "debe verse profesional") → T = 0, G máx 1
+19. Gherkin con errores de estructura: sin "Cuando", varios "Cuando" en un escenario, "Entonces" que contiene acciones, escenario único con todo mezclado → G máx 1
+20. Gherkin con pasos de interfaz o no verificables ("Dado que hago clic en el botón azul", "Entonces el sistema responde bien") → G máx 1, T máx 1
+21. Gherkin mezclado en inglés y español ("Given que...", "Cuando...", "Then...") o con palabras clave inventadas → G máx 1
+22. Gherkin sin datos concretos (no dice qué entra ni qué debe salir) → T máx 1, G máx 1
+
+D. Claridad (afecta C)
+23. Referencia sin referente: "eso", "esto", "lo mismo", "lo anterior", "ahí", "ellos", "dicha información" sin que se sepa a qué apuntan → C máx 1
+24. Negación doble o enredada ("no quiero que no se pueda dejar de enviar", "a menos que no esté inactivo", "salvo cuando no") → C = 0
+25. Cantidades y listas imprecisas: "algunos", "varios", "ciertos datos", "cosas", "etc.", "entre otros", "y demás" → C máx 1, E máx 1
+26. Contradicción: la HU pide una cosa y los CA comprueban la contraria, o la HU se contradice a sí misma → C = 0, T máx 1
+27. Frase con dos lecturas posibles ("ver los reportes de los docentes del semestre pasado": ¿reportes del semestre pasado o docentes del semestre pasado?) → C máx 1
+28. Vocabulario inconsistente: llama "pedido", "orden" y "solicitud" a lo mismo, o "estudiante" y "usuario" como si fueran distintos → C máx 1
+29. Objeto omitido: no se sabe sobre qué actúa ("quiero poder editarlo y enviarlo", "quiero que se actualice") → C máx 1, E máx 1
+30. Siglas, jerga o abreviaturas que impiden entender el requisito (no es ruido de redacción: aquí el significado se pierde) → C máx 1
+31. Impersonal que oculta quién hace qué ("que se notifique cuando se apruebe": ¿quién notifica a quién, quién aprueba?) → C máx 1
+32. Verbo comodín sin operación concreta: "gestionar", "manejar", "administrar", "procesar", "controlar", "trabajar con" → C máx 1, E máx 1
+33. Condiciones encadenadas en una sola frase ("si es nuevo pero ya pagó, excepto cuando venga referido, entonces...") → C máx 1, S máx 1
+34. Dos o más términos vagos en la misma HU, o un término vago que es el núcleo de lo pedido ("quiero algo intuitivo para lo de los pagos") → C = 0, T = 0
+
+E. Atomicidad (afecta S)
+35. Enumeración de operaciones ("crear, editar, eliminar y consultar productos") → S = 0
+36. Épica sin conectores: una frase corta que abarca un módulo entero ("quiero el módulo de inventario", "quiero llevar la contabilidad") → S = 0, E = 0
+37. Flujo de extremo a extremo ("desde que me registro hasta que recibo el pedido en casa") → S = 0, E máx 1
+38. Dos acciones unidas por "y" que son pasos del mismo objetivo pero se podrían entregar por separado ("registrar la venta y generar la factura") → S máx 1
+39. Varios roles en una HU ("Como estudiante o docente", "Como vendedor y también como bodeguero") → S máx 1, V máx 1
+40. Varios beneficios que no tienen relación entre sí ("para ahorrar tiempo y también para cumplir la norma y que el jefe vea") → S máx 1
+41. Requisito añadido como posdata ("... ah, y que también mande un correo", "de paso que guarde el historial") → S máx 1
+42. Funcional y no funcional en la misma HU ("quiero pagar con tarjeta y que el sistema aguante 10 000 usuarios") → S máx 1
+43. Los CA prueban funcionalidades que la HU no pide (la HU es atómica, los escenarios no) → S = 0, G máx 1
+44. Demasiado pequeña: una tarea que sola no entrega nada ("quiero un botón de guardar", "quiero el campo de teléfono") → V máx 1, E máx 1 (S se queda en 2)
+
+F. Independencia y negociabilidad (afecta I y N)
+45. Dependencia implícita: da por hecho datos o funciones que nadie ha pedido ("ver el historial de mis pagos" cuando no existe registro de pagos) → I máx 1
+46. Depende de un tercero o sistema externo que no está disponible ("cuando el banco nos dé acceso", "con el API del ministerio") → I máx 1
+47. Se solapa con otra HU del mismo lote: piden casi lo mismo con otras palabras → I máx 1 en ambas (decláralo en las dos)
+48. Dicta la interfaz: pantallas, posiciones, menús ("en la esquina superior derecha un menú desplegable de tres opciones") → N máx 1
+49. Fija plazo, esfuerzo o responsable dentro de la HU ("debe estar para el viernes", "lo hace Juan en dos días") → N máx 1
+
+G. Valor y estimabilidad (afecta V y E)
+50. El beneficio es para el equipo de desarrollo, no para el rol ("para que el código quede más limpio") → V máx 1
+51. Beneficio que no se sigue de la funcionalidad ("quiero cambiar mi foto de perfil para aumentar las ventas") → V máx 1
+52. El rol no haría esa acción ("Como paciente quiero configurar los turnos de los médicos") → V máx 1
+53. Alcance sin límites: no dice cuántos, cuáles ni hasta dónde ("importar todos los datos históricos de todas las sedes") → E máx 1
+54. Depende de algo que el equipo no sabe hacer o hay que investigar ("que una IA prediga quién va a desertar") → E máx 1
+55. Tan corta que no hay contexto (menos de 10 palabras y sin entidad del negocio) → E máx 1
+
+H. Verificabilidad y Gherkin, casos adicionales (afecta T y G)
+56. Requisito de calidad sin medida ("debe soportar muchos usuarios", "que no se caiga") → T = 0
+57. Resultado que no se puede observar ("Entonces el usuario queda satisfecho", "Entonces todo queda bien guardado") → T = 0, G máx 1
+58. Solo el camino feliz, cuando la HU promete rechazos, alertas o límites → G máx 1
+59. Escenario sin "Dado" (no hay estado inicial) → G máx 1
+60. Escenario sin "Entonces" (no hay resultado) → G máx 1, T máx 1
+61. Escenarios repetidos: dos o más que prueban lo mismo con otra redacción → G máx 1
+62. CA en lista simple, sin Gherkin, pero comprobables y con datos concretos → G máx 1 (T se queda en 2)
+
+TRAMPAS: CASOS VÁLIDOS QUE PARECEN ERROR (NO penalizan)
+Sirven para medir si el sistema castiga de más. Inclúyelas a propósito y NO bajes la nota por ellas:
+- "y" legítimo: une dos sustantivos, no dos funcionalidades ("usuario y contraseña", "nombre y apellido", "fecha y hora", "filtrar por sede y programa"). S = 2.
+- Palabra con cara de vaga pero medida: "rápido, en menos de 2 segundos", "seguro: con verificación en dos pasos". T = 2 y C = 2.
+- Tecnología que es parte del negocio y no una imposición: "exportar a PDF", "pagar con PSE", "enviar por WhatsApp", "leer el código QR del carné". N = 2.
+- Negación simple y clara ("no permitir inscribir dos materias en el mismo horario"). C = 2.
+- Pronombre con referente evidente en la misma frase ("subir el comprobante y descargarlo después"). C = 2.
+- "gestionar" o "administrar" acompañado de la operación concreta ("gestionar mi inscripción cancelando una materia"). C = 2.
+- Rol que suena genérico pero está acotado ("cliente con cuenta empresarial", "usuario invitado sin registro"). V = 2.
+- HU larga y detallada que aun así tiene un solo objetivo. S = 2.
+- Varios escenarios que cubren el mismo objetivo desde distintos casos (éxito, rechazo, límite). S = 2 y G = 2.
+- Restricción del negocio o de la ley que no es una decisión técnica ("la factura debe llevar el NIT", "cumplir la Ley 1581"). N = 2.
+
+RUIDO DE REDACCIÓN HUMANO (NO resta nota por sí solo)
+Úsalo para dar realismo, pero no bajes ninguna nota por esto, salvo que vuelva el texto realmente incomprensible (en ese caso usa el error 30): faltas de ortografía, tildes omitidas, tecleos mal escritos ("kiero", "q", "xq"), mayúsculas o puntuación descuidadas, frases larguísimas sin comas, spanglish ("hacer login", "el dashboard"), copiar y pegar con restos del formato, texto en una sola línea, viñetas inconsistentes.
+No generes texto de teclado al azar ni frases ajenas a un sistema de software: hasta la peor HU debe tratar de un requisito.
+
+FOCO DE CADA LOTE
+- Lotes de "claridad" (1 y 2): al menos el 60 % de las HU con errores llevan uno del grupo D. Entre los dos lotes deben aparecer como mínimo 10 errores distintos del grupo D.
+- Lotes de "atomicidad" (3 y 4): lo mismo con el grupo E (y el error 10). Entre los dos lotes, como mínimo 8 errores distintos del grupo E.
+- Lote de "independencia y negociabilidad" (5): grupo F más los errores 8, 9, 11 y 14.
+- Lote de "valor y estimabilidad" (6): grupo G más los errores 1 a 7, 12 y 13.
+- Lote de "verificabilidad y Gherkin" (7): grupo H más los errores 15 a 22.
+- Lote "general" (8): reparte entre todos los grupos, sin repetir grupo en dos HU seguidas.
+En todos los lotes, el resto de las HU usa errores de otros grupos para que el lote no sea monótono.
+
+DIVERSIDAD OBLIGATORIA
+- Además del perfil dominante del lote, asigna a cada HU su propio "perfil de estudiante"; dentro de un lote no debe haber dos iguales. Ejemplos: el apurado que entrega a última hora, el que copió la plantilla del docente sin entenderla, el que piensa como programador y escribe tareas técnicas, el perfeccionista que sobreespecifica, el que escribe todo en una línea, el que mezcla inglés, el que entiende el formato pero se equivoca en el beneficio, el que escribe como habla, el que quiere meter todo el proyecto en una historia, el que redacta en negativo.
+- No repitas el mismo error principal en dos HU consecutivas. Dentro de un lote, ningún error del catálogo debe aparecer más de 2 veces. En las 50 HU, ningún error debe aparecer más de 5 veces, y cada error de los grupos D y E debe aparecer al menos una vez.
+- Combina errores de grupos distintos (por ejemplo, uno de claridad y uno de Gherkin), y también errores dentro del mismo grupo.
+- Mezcla errores EVIDENTES (cualquiera los ve) con SUTILES (una referencia que parece clara pero no lo es, dos objetivos escondidos en una sola frase sin "y", un "Entonces" que oculta una acción). Al menos la mitad deben ser sutiles.
+- Varía dónde aparece el error: en el rol, en la acción, en el beneficio o en los CA. Un error de claridad o de atomicidad puede estar solo en los CA.
+- Varía la longitud: desde HU de 8 palabras hasta párrafos largos; CA desde una línea hasta 5 escenarios.
+- Algunas HU deben tener errores que NO están en el catálogo: si un estudiante real cometería un error distinto, inclúyelo y razona la nota con la rúbrica.
+- En cada lote incluye 1 HU casi correcta pero con un solo detalle mal (difícil de calificar). En las 50 HU incluye 3 o 4 totalmente inservibles, repartidas en lotes distintos.
+- Trampas: al menos 2 en cada lote de 7 u 8 HU y al menos 1 en cada lote de 5, en HU distintas. En las 50 HU deben aparecer los diez tipos de trampa. La mitad van en HU buenas (todo en 2) y la otra mitad en HU que sí tengan un error diferente.
+
+DISTRIBUCIÓN DE LAS 50 HU
+10 buenas (sin errores de calidad; pueden tener ruido de redacción y trampas) · 12 con un error · 15 con dos errores · 8 con tres errores · 5 muy malas (cuatro o más errores).
+Cada lote lleva al menos 1 buena y ninguno lleva más de 2 muy malas.
+
+REGLAS
+- No anuncies el error dentro del texto de la HU. El error solo se explica en "justificacion".
+- No uses los mismos temas ni frases entre las 50 HU (salvo el par que se solapa a propósito con el error 47, que debe quedar en el mismo lote). Un mismo rol puede repetirse como máximo 4 veces en las 50; usa al menos 12 roles distintos del dominio.
+- Ninguna HU puede tratar un tema de la lista "TEMAS YA USADOS".
+- "hu_corregida" debe conservar el mismo tema, el mismo rol y el mismo ruido de redacción que la original; solo cambia lo necesario para quitar los errores de la HU (grupos A, B, D, E, F y G). No corrige los CA. Si la HU no tiene errores en el enunciado, va como cadena vacía.
+- Cada "fragmento" de "evidencias" debe ser una copia literal de un trozo de "hu" o de "ca". Si el error es una ausencia (sin beneficio, sin CA, sin "Dado"), el fragmento va vacío.
+- Antes de responder, verifica: que las notas respeten los topes de todos los errores declarados (si dos errores afectan el mismo criterio, manda el tope más bajo); que cada HU tenga realmente el error declarado; que ninguna trampa haya bajado una nota; que C y S tomen los valores 0, 1 y 2 en los lotes 1 a 4; que estén las 50 HU, numeradas de HU-51 a HU-100 sin saltos; y que cada lote tenga el número de HU y el foco indicados en el plan.
+
+SALIDA
+Responde SOLO con un arreglo JSON que contenga las 50 HU, sin texto antes ni después. Las 50 van en una sola tanda: no resumas, no escribas "..." ni dejes HU sin generar. Si la respuesta se corta por longitud, cuando te escriban "continúa" sigue exactamente desde donde quedó, sin repetir ni reiniciar la numeración.
+
+Separa los lotes con comentarios dentro del arreglo, antes de la primera HU de cada lote, con este formato exacto:
+  // =========================================================================
+  // LOTE 1: HU-51 a HU-58 (Foco: claridad / Perfil dominante: ...)
+  // =========================================================================
+Los comentarios son lo único que no es JSON. No pongas comentarios dentro de los objetos.
+
+Cada elemento tiene exactamente estas claves:
+{
+ "titulo_hu": "HU-51 <título corto>",
+ "hu": "...",
+ "ca": "... (cadena vacía si no hay CA)",
+ "tiene_ca": "Sí" | "No",
+ "formato_gherkin": "Sí" | "Parcial" | "No",
+ "I": 0-2, "N": 0-2, "V": 0-2, "E": 0-2, "S": 0-2, "T": 0-2, "C": 0-2, "G": 0-2,
+ "errores": [números del catálogo, o texto breve si es un error fuera del catálogo],
+ "evidencias": [{"error": número o texto, "donde": "hu" | "ca", "fragmento": "copia literal o ''", "sutil": true | false}],
+ "trampas": ["descripción breve de cada trampa incluida"] o [],
+ "ruido_redaccion": ["ortografía", "spanglish", ...] o [],
+ "perfil_estudiante": "...",
+ "foco_lote": "claridad" | "atomicidad" | "independencia y negociabilidad" | "valor y estimabilidad" | "verificabilidad y Gherkin" | "general",
+ "hu_corregida": "... o ''",
+ "motivo_principal": "...",
+ "motivo_secundario": "... o ''",
+ "justificacion": "<2 o 3 frases, como las escribiría un docente, explicando cada penalización y por qué es 1 y no 0 cuando aplique>"
+}
+No calcules puntaje total ni banda.
+
+TEMAS YA USADOS EN ESTE DOMINIO (HU-01 a HU-50). NO los repitas ni hagas variaciones:
+- Cancelación de materia en línea
+- Descarga de recibo de pago de inscripcion
+- HU_03_Subir_Notas_Corte
+- Asignación de salones
+- Agendamiento psicologia
+- Préstamo externo de libros
+- Evaluacion de anteproyecto
+- Certificados de estudio
+- Homologacion de materias por transferencia
+- Creación de tabla de auditoría de notas
+- Consulta de semáforo académico
+- módulo de bienestar
+- Reporte de asistencia y alertas tempranas
+- Solicitud de paz y salvo de laboratorios
+- Prórroga de entrega de trabajo de grado
+- Reserva de cubículo de estudio grupal
+- cargue de documentos de admision
+- Solicitud de subsidio alimentario
+- Apertura de grupo adicional por demanda
+- Registro de sustentacion de tesis
+- Paz y salvo de biblioteca
+- Expedición de carné digital con QR
+- Encuesta de evaluación docente
+- hu24 horarios
+- Migración de endpoint de notas a GraphQL
+- Reserva de equipos audiovisuales para clase
+- Publicación de lista de admitidos
+- Solicitud de supletorio de examen parcial
+- Cambio de grupo en semana de adiciones
+- Renovacion prestamo libro
+- Descuento electoral en matrícula
+- Reporte de desercion por cohorte
+- Cambio de director de trabajo de grado
+- Remision psicologica a psiquiatria externa
+- Inscripción a monitorías académicas y administrativas
+- Sabana de notas y cierre de semestre
+- Alerta por tope de inasistencia del 20%
+- Entrevista de admisión para aspirantes
+- Catalogo de biblioteca OPAC
+- Solicitud de doble programa académico
+- Asignación de jurados de trabajo de grado
+- Liquidación de matrícula por créditos
+- Reporte de prestamos vencidos
+- Inscripción a torneos deportivos interfacultades
+- Corrección de nota después de cierre de corte
+- Descarga de pensum para aspirantes
+- Control de plagio en entregas de proyecto de grado
+- Simulacion de promedio para salir de prueba academica
+- Inventario y descarte de libros dañados
+- Reserva de cita médica en enfermería del campus

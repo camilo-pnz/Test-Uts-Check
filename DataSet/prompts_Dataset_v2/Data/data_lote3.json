@@ -1,0 +1,2143 @@
+[
+  {
+    "titulo_hu": "HU-51 Préstamo de portátiles para llevar a casa",
+    "hu": "Como estudiante de pregrado quiero pedir prestado un portatil de la biblioteca para llevarmelo a la casa igual que lo otro, que no me lo presten si tengo multas pendientes, para poder hacer los trabajos de la semana cuando no tengo computador propio",
+    "ca": "Escenario 1: préstamo exitoso\nDado que el estudiante con código 2201345 no tiene multas pendientes y hay 3 portátiles disponibles\nCuando solicita el préstamo de un portátil para llevar\nEntonces el sistema registra el préstamo con fecha de devolución a 3 días hábiles\nY quedan 2 portátiles disponibles\n\nEscenario 2: estudiante con multa\nDado que el estudiante con código 2201345 tiene una multa pendiente de $8.000\nCuando solicita el préstamo de un portátil para llevar\nEntonces el sistema rechaza la solicitud con el mensaje 'Tiene multas pendientes en biblioteca'",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "C": 1,
+    "G": 2,
+    "errores": [
+      23
+    ],
+    "evidencias": [
+      {
+        "error": 23,
+        "donde": "hu",
+        "fragmento": "igual que lo otro",
+        "sutil": true
+      }
+    ],
+    "trampas": [
+      "Negación simple y clara: 'que no me lo presten si tengo multas pendientes'"
+    ],
+    "ruido_redaccion": [
+      "tildes omitidas",
+      "registro oral"
+    ],
+    "perfil_estudiante": "El que escribe como habla y da por hecho que lo entienden",
+    "foco_lote": "claridad",
+    "hu_corregida": "Como estudiante de pregrado quiero pedir prestado un portatil de la biblioteca para llevarmelo a la casa igual que el prestamo externo de libros, que no me lo presten si tengo multas pendientes, para poder hacer los trabajos de la semana cuando no tengo computador propio",
+    "motivo_principal": "Referencia sin referente: 'igual que lo otro' no dice qué servicio se toma como modelo.",
+    "motivo_secundario": "",
+    "justificacion": "'Igual que lo otro' no permite saber si el modelo es el préstamo externo de libros, el préstamo en sala u otro servicio, por eso C baja a 1; no es 0 porque la intención central (llevar el portátil a casa) se entiende. La negación sobre las multas es simple y los CA traen datos concretos, así que lo demás queda en 2."
+  },
+  {
+    "titulo_hu": "HU-52 Solicitud de reintegro tras retiro",
+    "hu": "Como estudiante retirado quiero radicar la sol. de reintegro por SIGA con el formato RA-07 diligenciado para volver a matricularme el prox periodo sin perder los creditos que ya aprobé... ah y que de una vez me llegue al correo el recibo de los derechos de reintegro",
+    "ca": "Escenario: radicación de reintegro\nDado que el estudiante con código 1904567 se retiró en el periodo 2025-2 y tiene 64 créditos aprobados\nCuando radica la solicitud de reintegro para el periodo 2027-1\nEntonces la solicitud queda en estado 'Radicada' con un número de radicado\nY la historia académica conserva los 64 créditos aprobados",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 1,
+    "T": 2,
+    "C": 1,
+    "G": 2,
+    "errores": [
+      30,
+      41
+    ],
+    "evidencias": [
+      {
+        "error": 30,
+        "donde": "hu",
+        "fragmento": "por SIGA con el formato RA-07 diligenciado",
+        "sutil": true
+      },
+      {
+        "error": 41,
+        "donde": "hu",
+        "fragmento": "ah y que de una vez me llegue al correo el recibo de los derechos de reintegro",
+        "sutil": false
+      }
+    ],
+    "trampas": [],
+    "ruido_redaccion": [
+      "abreviaturas ('sol.', 'prox')",
+      "tildes omitidas",
+      "puntos suspensivos"
+    ],
+    "perfil_estudiante": "El que escribe con las siglas internas de la oficina donde hace monitoría",
+    "foco_lote": "claridad",
+    "hu_corregida": "Como estudiante retirado quiero radicar la solicitud de reintegro en el portal academico adjuntando el formato de solicitud de reintegro diligenciado para volver a matricularme el prox periodo sin perder los creditos que ya aprobé",
+    "motivo_principal": "Siglas internas ('SIGA', 'RA-07') que impiden saber qué sistema y qué documento se usan.",
+    "motivo_secundario": "Posdata que añade el envío del recibo por correo como otro requisito.",
+    "justificacion": "'SIGA' y 'RA-07' son siglas internas: quien no trabaja en registro no sabe qué formulario es ni qué contiene, así que C queda en 1 (el trámite de reintegro sí se entiende). La posdata del recibo por correo es otra funcionalidad entregable por separado, lo que deja S en 1 y no en 0 porque está ligada al mismo trámite."
+  },
+  {
+    "titulo_hu": "HU-53 lo de residencias",
+    "hu": "Como usuario quiero lo de las residencias pero que sea intuitivo y rapido",
+    "ca": "",
+    "tiene_ca": "No",
+    "formato_gherkin": "No",
+    "I": 2,
+    "N": 2,
+    "V": 0,
+    "E": 0,
+    "S": 0,
+    "T": 0,
+    "C": 0,
+    "G": 0,
+    "errores": [
+      1,
+      5,
+      36,
+      34,
+      15
+    ],
+    "evidencias": [
+      {
+        "error": 1,
+        "donde": "hu",
+        "fragmento": "Como usuario",
+        "sutil": false
+      },
+      {
+        "error": 5,
+        "donde": "hu",
+        "fragmento": "",
+        "sutil": false
+      },
+      {
+        "error": 36,
+        "donde": "hu",
+        "fragmento": "quiero lo de las residencias",
+        "sutil": false
+      },
+      {
+        "error": 34,
+        "donde": "hu",
+        "fragmento": "que sea intuitivo y rapido",
+        "sutil": false
+      },
+      {
+        "error": 15,
+        "donde": "ca",
+        "fragmento": "",
+        "sutil": false
+      }
+    ],
+    "trampas": [],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "perfil_estudiante": "El que escribe una línea y espera que el docente adivine el resto",
+    "foco_lote": "claridad",
+    "hu_corregida": "Como usuario estudiante foraneo quiero solicitar un cupo en las residencias universitarias para el proximo semestre indicando la fecha de llegada, para tener donde vivir cerca del campus",
+    "motivo_principal": "Dos términos vagos ('intuitivo', 'rapido') sobre un núcleo que tampoco se define: no se sabe qué se pide.",
+    "motivo_secundario": "Épica sin conectores ('lo de las residencias'), rol genérico, sin beneficio y sin CA.",
+    "justificacion": "HU inservible: 'lo de las residencias' abarca un módulo entero (S y E en 0) y lo único que concreta son dos adjetivos vagos, por eso C y T quedan en 0. No hay beneficio (V = 0) ni CA (G = 0); el rol 'usuario' también sería genérico, pero la ausencia de beneficio ya deja V en 0."
+  },
+  {
+    "titulo_hu": "HU-54 Administración de casilleros",
+    "hu": "Como funcionario de servicios generales quiero asignar, renovar, liberar y bloquear los casilleros de los bloques A, B, C y demas, para saber en todo momento cuales estan ocupados y por quien",
+    "ca": "Escenario 1: asignar casillero\nDado que el casillero B-112 está libre\nCuando el funcionario lo asigna al estudiante con código 2310987 hasta el 30 de junio\nEntonces el casillero B-112 aparece como ocupado por el estudiante 2310987\n\nEscenario 2: liberar casillero\nDado que el casillero A-045 está ocupado por el estudiante 2209876\nCuando el funcionario lo libera\nEntonces el casillero A-045 aparece como libre",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 1,
+    "S": 0,
+    "T": 2,
+    "C": 1,
+    "G": 2,
+    "errores": [
+      35,
+      25
+    ],
+    "evidencias": [
+      {
+        "error": 35,
+        "donde": "hu",
+        "fragmento": "asignar, renovar, liberar y bloquear los casilleros",
+        "sutil": false
+      },
+      {
+        "error": 25,
+        "donde": "hu",
+        "fragmento": "los bloques A, B, C y demas",
+        "sutil": true
+      }
+    ],
+    "trampas": [],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "perfil_estudiante": "El que lista todas las operaciones porque así lo vio en el proyecto del semestre pasado",
+    "foco_lote": "claridad",
+    "hu_corregida": "Como funcionario de servicios generales quiero asignar un casillero de los bloques A, B y C a un estudiante por un periodo, para saber en todo momento cuales estan ocupados y por quien",
+    "motivo_principal": "Enumeración de cuatro operaciones distintas sobre los casilleros.",
+    "motivo_secundario": "Lista abierta 'y demas' que no deja saber qué bloques entran.",
+    "justificacion": "Asignar, renovar, liberar y bloquear son cuatro funcionalidades entregables por separado, por eso S = 0. El 'y demas' deja abierto el alcance de bloques, lo que baja C y E a 1; no a 0 porque al menos se nombran A, B y C y las operaciones son concretas."
+  },
+  {
+    "titulo_hu": "HU-55 Reserva de computador en sala de cómputo",
+    "hu": "Como estudiante de ingenieria de sistemas quiero reservar un computador de la sala de computo indicando la fecha y hora de inicio, por bloques de maximo 2 horas, y que el sistema no me permita tener dos reservas que se crucen, para asegurar un equipo con el software de la carrera cuando tengo que hacer laboratorios fuera de clase",
+    "ca": "Escenario 1: reserva válida\nDado que el computador SC2-07 está libre el 12 de marzo de 10:00 a 12:00\nCuando el estudiante 2120456 lo reserva para el 12 de marzo de 10:00 a 12:00\nEntonces la reserva queda confirmada a nombre del estudiante 2120456\n\nEscenario 2: reservas cruzadas\nDado que el estudiante 2120456 tiene una reserva el 12 de marzo de 10:00 a 12:00\nCuando intenta reservar otro computador el 12 de marzo de 11:00 a 13:00\nEntonces el sistema rechaza la reserva con el mensaje 'Ya tiene una reserva en ese horario'\n\nEscenario 3: bloque mayor a 2 horas\nDado que el computador SC2-07 está libre todo el 13 de marzo\nCuando el estudiante 2120456 intenta reservarlo de 08:00 a 11:00\nEntonces el sistema rechaza la reserva indicando que el máximo es de 2 horas",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "C": 2,
+    "G": 2,
+    "errores": [],
+    "evidencias": [],
+    "trampas": [
+      "'y' legítimo entre sustantivos: 'la fecha y hora de inicio'",
+      "Negación simple y clara: 'no me permita tener dos reservas que se crucen'"
+    ],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "perfil_estudiante": "El estudiante juicioso que escribe como habla pero revisa antes de entregar",
+    "foco_lote": "claridad",
+    "hu_corregida": "",
+    "motivo_principal": "Sin errores de calidad: un solo objetivo, regla de cruce clara y escenarios con datos.",
+    "motivo_secundario": "",
+    "justificacion": "La 'y' de 'fecha y hora' une datos de la misma reserva y la restricción de cruces es parte del mismo objetivo, así que S = 2. La negación es simple y los tres escenarios cubren éxito, rechazo y límite con datos concretos; todo queda en 2."
+  },
+  {
+    "titulo_hu": "HU-56 Carta de presentación para práctica",
+    "hu": "Como estudiante de ultimo semestre quiero descargar en PDF la carta de presentacion firmada por la coordinacion para la empresa donde voy a hacer la practica, para entregarla en el proceso de seleccion",
+    "ca": "Escenario 1: descarga de la carta\nDado que el estudiante 1810234 tiene la práctica aprobada para la empresa 'Ferretería El Tornillo S.A.S.'\nCuando solicita el certificado de práctica\nEntonces se descarga un PDF con la constancia dirigida a 'Ferretería El Tornillo S.A.S.' y la firma de la coordinación\n\nEscenario 2: práctica sin aprobar\nDado que el estudiante 1810234 no tiene la práctica aprobada\nCuando solicita la carta de presentación\nEntonces el sistema muestra 'Su práctica aún no ha sido aprobada' y no genera el documento",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "C": 1,
+    "G": 2,
+    "errores": [
+      28
+    ],
+    "evidencias": [
+      {
+        "error": 28,
+        "donde": "ca",
+        "fragmento": "Cuando solicita el certificado de práctica",
+        "sutil": true
+      },
+      {
+        "error": 28,
+        "donde": "ca",
+        "fragmento": "Entonces se descarga un PDF con la constancia dirigida",
+        "sutil": true
+      }
+    ],
+    "trampas": [
+      "Tecnología que es parte del negocio: 'descargar en PDF'"
+    ],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "perfil_estudiante": "El que copia y pega escenarios de otro trabajo y cambia los nombres a medias",
+    "foco_lote": "claridad",
+    "hu_corregida": "",
+    "motivo_principal": "Vocabulario inconsistente en los CA: 'carta de presentación', 'certificado de práctica' y 'constancia' para el mismo documento.",
+    "motivo_secundario": "",
+    "justificacion": "La HU está bien, pero en los CA el documento se llama de tres formas distintas y un lector puede pensar que el certificado de práctica (que se expide al terminar) es otra cosa; por eso C = 1. No es 0 porque el contexto del segundo escenario permite inferir que es el mismo documento; el PDF es parte del negocio y no baja N."
+  },
+  {
+    "titulo_hu": "HU-57 Tarjetón de elecciones estudiantiles",
+    "hu": "Como estudiante de pregrado quiero que el dia de las elecciones no deje de aparecerme el tarjeton mientras no haya votado, para elegir al representante estudiantil ante el consejo academico. Esto tiene que estar listo antes del 20 de noviembre que son las votaciones",
+    "ca": "Escenario: votación\nDado que el estudiante 2011122 está habilitado y no ha votado\nCuando ingresa a la plataforma de elecciones\nCuando selecciona al candidato 'Plancha 2' y confirma\nEntonces el voto queda registrado y el tarjetón ya no se le muestra",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Parcial",
+    "I": 2,
+    "N": 1,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "C": 0,
+    "G": 1,
+    "errores": [
+      24,
+      49,
+      19
+    ],
+    "evidencias": [
+      {
+        "error": 24,
+        "donde": "hu",
+        "fragmento": "no deje de aparecerme el tarjeton mientras no haya votado",
+        "sutil": false
+      },
+      {
+        "error": 49,
+        "donde": "hu",
+        "fragmento": "Esto tiene que estar listo antes del 20 de noviembre",
+        "sutil": false
+      },
+      {
+        "error": 19,
+        "donde": "ca",
+        "fragmento": "Cuando ingresa a la plataforma de elecciones\nCuando selecciona al candidato 'Plancha 2' y confirma",
+        "sutil": true
+      }
+    ],
+    "trampas": [],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "perfil_estudiante": "El que habla con dobles negaciones como en la casa ('no le deje de avisar')",
+    "foco_lote": "claridad",
+    "hu_corregida": "Como estudiante de pregrado quiero que el dia de las elecciones me aparezca el tarjeton solo si todavia no he votado, para elegir al representante estudiantil ante el consejo academico",
+    "motivo_principal": "Doble negación ('no deje de aparecerme... mientras no haya votado') que obliga a descifrar la regla.",
+    "motivo_secundario": "Fija el plazo de entrega dentro de la HU y el escenario tiene dos 'Cuando'.",
+    "justificacion": "La doble negación deja C en 0: hay que invertir dos veces la frase para saber cuándo se muestra el tarjetón. El plazo del 20 de noviembre es una decisión de planeación, no del requisito, por eso N = 1; y el escenario con dos 'Cuando' mezcla ingreso y voto, G = 1 (los datos sí son verificables, T = 2)."
+  },
+  {
+    "titulo_hu": "HU-58 Oferta de cursos vacacionales",
+    "hu": "Como coordinador de programa quiero manejar la oferta de cursos vacacionales a partir de las materias perdidas de los estudiantes del semestre pasado, para abrir solo los cursos que tengan 15 inscritos o mas",
+    "ca": "Escenario 1: curso con demanda suficiente\nDado que la materia 'Cálculo Integral' tiene 18 estudiantes preinscritos para curso vacacional\nCuando el coordinador cierra la etapa de preinscripción\nEntonces el curso 'Cálculo Integral' queda abierto en la oferta vacacional\n\nEscenario 2: curso con poca demanda\nDado que la materia 'Física II' tiene 9 estudiantes preinscritos\nCuando el coordinador cierra la etapa de preinscripción\nEntonces el curso 'Física II' queda como no abierto",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 1,
+    "S": 2,
+    "T": 2,
+    "C": 1,
+    "G": 2,
+    "errores": [
+      32,
+      27
+    ],
+    "evidencias": [
+      {
+        "error": 32,
+        "donde": "hu",
+        "fragmento": "manejar la oferta de cursos vacacionales",
+        "sutil": true
+      },
+      {
+        "error": 27,
+        "donde": "hu",
+        "fragmento": "las materias perdidas de los estudiantes del semestre pasado",
+        "sutil": true
+      }
+    ],
+    "trampas": [],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "perfil_estudiante": "El que usa verbos de oficina ('manejar', 'gestionar') porque así habla su jefe",
+    "foco_lote": "claridad",
+    "hu_corregida": "Como coordinador de programa quiero decidir que cursos vacacionales se abren segun las materias que los estudiantes perdieron en el semestre pasado, para abrir solo los cursos que tengan 15 inscritos o mas",
+    "motivo_principal": "Verbo comodín 'manejar' sin decir qué operación hace el coordinador sobre la oferta.",
+    "motivo_secundario": "Frase con dos lecturas: ¿materias perdidas en el semestre pasado o estudiantes que estaban el semestre pasado?",
+    "justificacion": "'Manejar la oferta' no dice si se crea, se publica o se decide qué cursos abrir, lo que baja C y E a 1; los CA aclaran en parte que se trata de abrir o no cada curso, por eso no es 0. 'Del semestre pasado' puede modificar a las materias o a los estudiantes, otra ambigüedad que mantiene C en 1."
+  },
+  {
+    "titulo_hu": "HU-59 Fraccionamiento de matrícula en cuotas",
+    "hu": "Como funcionario de cartera quiero que el sistema apruebe el pago de la matricula en tres cuotas por PSE si el estudiante es de pregrado pero ya pago el 30 % inicial, excepto cuando tenga deuda de semestres anteriores, salvo que haya firmado acuerdo de pago, para no tener que revisar cada caso a mano",
+    "ca": "Escenario: aprobación del fraccionamiento\nDado que el estudiante 2230011 es de pregrado y pagó el 30 % inicial por PSE\nCuando solicita pagar el saldo en tres cuotas\nEntonces la solicitud queda aprobada con tres cuotas de $1.400.000",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 1,
+    "T": 2,
+    "C": 1,
+    "G": 1,
+    "errores": [
+      33,
+      58
+    ],
+    "evidencias": [
+      {
+        "error": 33,
+        "donde": "hu",
+        "fragmento": "si el estudiante es de pregrado pero ya pago el 30 % inicial, excepto cuando tenga deuda de semestres anteriores, salvo que haya firmado acuerdo de pago",
+        "sutil": false
+      },
+      {
+        "error": 58,
+        "donde": "ca",
+        "fragmento": "Entonces la solicitud queda aprobada con tres cuotas de $1.400.000",
+        "sutil": true
+      }
+    ],
+    "trampas": [
+      "Tecnología que es parte del negocio: 'pago ... por PSE'"
+    ],
+    "ruido_redaccion": [
+      "tildes omitidas",
+      "frase larga sin pausas"
+    ],
+    "perfil_estudiante": "El que escribe la regla tal como se la dictaron por teléfono, con excepciones encadenadas",
+    "foco_lote": "claridad",
+    "hu_corregida": "Como funcionario de cartera quiero que el sistema apruebe el pago de la matricula en tres cuotas por PSE a los estudiantes de pregrado que ya pagaron el 30 % inicial y no tienen deuda pendiente (una deuda con acuerdo de pago firmado no cuenta como pendiente), para no tener que revisar cada caso a mano",
+    "motivo_principal": "Condiciones encadenadas ('pero... excepto cuando... salvo que...') en una sola frase.",
+    "motivo_secundario": "Los CA solo prueban la aprobación, aunque la HU promete rechazos por deuda.",
+    "justificacion": "La cadena 'pero / excepto / salvo que' obliga a reconstruir la regla y mezcla varios casos en una frase, por eso C y S quedan en 1; se puede descifrar, así que no es 0. Los CA solo cubren el camino feliz y no prueban el rechazo por deuda ni la excepción del acuerdo, G = 1; el PSE es un medio de pago del negocio y no baja N."
+  },
+  {
+    "titulo_hu": "HU-60 aplazamiento semestre",
+    "hu": "El sistema no debe impedir que el estudiante no pueda aplazar el semestre a menos que no tenga la matricula activa y el tramite tiene que ser rapido",
+    "ca": "- Que funcione bien el aplazamiento\n- Que el tramite se sienta rapido y claro para el estudiante",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "No",
+    "I": 2,
+    "N": 2,
+    "V": 0,
+    "E": 1,
+    "S": 2,
+    "T": 0,
+    "C": 0,
+    "G": 0,
+    "errores": [
+      3,
+      5,
+      24,
+      13,
+      18
+    ],
+    "evidencias": [
+      {
+        "error": 3,
+        "donde": "hu",
+        "fragmento": "El sistema no debe impedir",
+        "sutil": false
+      },
+      {
+        "error": 5,
+        "donde": "hu",
+        "fragmento": "",
+        "sutil": false
+      },
+      {
+        "error": 24,
+        "donde": "hu",
+        "fragmento": "no debe impedir que el estudiante no pueda aplazar el semestre a menos que no tenga la matricula activa",
+        "sutil": false
+      },
+      {
+        "error": 13,
+        "donde": "hu",
+        "fragmento": "el tramite tiene que ser rapido",
+        "sutil": false
+      },
+      {
+        "error": 18,
+        "donde": "ca",
+        "fragmento": "Que funcione bien el aplazamiento",
+        "sutil": false
+      }
+    ],
+    "trampas": [],
+    "ruido_redaccion": [
+      "tildes omitidas",
+      "viñetas con guion"
+    ],
+    "perfil_estudiante": "El que redacta todo en negativo para 'cubrir todos los casos'",
+    "foco_lote": "claridad",
+    "hu_corregida": "Como estudiante quiero aplazar el semestre siempre que tenga la matricula activa, con respuesta al tramite en maximo 3 dias habiles, para reservar mi cupo y retomar el siguiente periodo",
+    "motivo_principal": "Triple negación que hace imposible saber cuándo se permite aplazar.",
+    "motivo_secundario": "Sin rol ni beneficio, 'rapido' sin medida y CA subjetivos.",
+    "justificacion": "'No debe impedir que no pueda... a menos que no tenga' es ilegible: C = 0. Está redactada como requisito y sin beneficio (V = 0), 'rapido' no tiene medida y los CA son opiniones ('funcione bien', 'se sienta rapido'), así que T = 0; G se pone en 0 y no en 1 porque no hay ni un intento de escenario."
+  },
+  {
+    "titulo_hu": "HU-61 Préstamo interbibliotecario",
+    "hu": "Como estudiante de maestria quiero gestionar mi prestamo interbibliotecario solicitando un libro que no esta en el catalogo de la universidad a una de las bibliotecas en convenio, para consultarlo sin tener que viajar a otra ciudad",
+    "ca": "Escenario 1: solicitud aceptada\nDado que el libro con ISBN 978-0-13-468599-1 no está en el catálogo de la universidad y la biblioteca de la Universidad Aliada, en convenio, lo tiene disponible\nCuando el estudiante 2401188 solicita el préstamo interbibliotecario de ese libro\nEntonces la solicitud queda en estado 'En trámite' con fecha estimada de llegada a 8 días hábiles\n\nEscenario 2: libro disponible en el catálogo propio\nDado que el libro con ISBN 978-958-12-0345-6 sí está en el catálogo de la universidad\nCuando el estudiante 2401188 solicita el préstamo interbibliotecario de ese libro\nEntonces el sistema rechaza la solicitud e indica la signatura del ejemplar en la biblioteca propia\n\nEscenario 3: límite de solicitudes\nDado que el estudiante 2401188 tiene 2 solicitudes interbibliotecarias activas\nCuando solicita una tercera\nEntonces el sistema rechaza la solicitud con el mensaje 'Máximo 2 préstamos interbibliotecarios activos'",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "C": 2,
+    "G": 2,
+    "errores": [],
+    "evidencias": [],
+    "trampas": [
+      "'gestionar' acompañado de la operación concreta: 'gestionar mi prestamo interbibliotecario solicitando un libro'",
+      "Pronombre con referente evidente: 'consultarlo' (el libro)",
+      "Varios escenarios del mismo objetivo: éxito, rechazo y límite"
+    ],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "perfil_estudiante": "El estudiante de posgrado ordenado que escribe largo pero preciso",
+    "foco_lote": "claridad",
+    "hu_corregida": "",
+    "motivo_principal": "Sin errores de calidad: 'gestionar' viene con la operación concreta y los escenarios cubren éxito, rechazo y límite.",
+    "motivo_secundario": "",
+    "justificacion": "'Gestionar' no es comodín aquí porque la misma frase dice que la operación es solicitar el libro, y 'consultarlo' apunta sin duda al libro: C = 2. Los tres escenarios prueban el mismo objetivo desde casos distintos, así que S y G quedan en 2."
+  },
+  {
+    "titulo_hu": "HU-62 Entrega de informe final de práctica",
+    "hu": "Como estudiante en practica empresarial quiero subirlo a la plataforma antes de que cierre el semestre para que se califique a tiempo y no me quede la practica pendiente",
+    "ca": "Escenario 1: entrega a tiempo\nDado que la fecha límite de entrega es el 28 de noviembre\nCuando el estudiante 2150321 sube el archivo 'informe_final_practica.pdf' el 25 de noviembre\nEntonces la entrega queda registrada con fecha 25 de noviembre y estado 'Pendiente de calificación'\n\nEscenario 2: entrega tardía\nDado que la fecha límite de entrega era el 28 de noviembre\nCuando el estudiante 2150321 intenta subir el archivo el 30 de noviembre\nEntonces el sistema no permite la carga y muestra 'El plazo de entrega venció'",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 1,
+    "S": 2,
+    "T": 2,
+    "C": 1,
+    "G": 2,
+    "errores": [
+      29,
+      31
+    ],
+    "evidencias": [
+      {
+        "error": 29,
+        "donde": "hu",
+        "fragmento": "quiero subirlo a la plataforma",
+        "sutil": true
+      },
+      {
+        "error": 31,
+        "donde": "hu",
+        "fragmento": "para que se califique a tiempo",
+        "sutil": true
+      }
+    ],
+    "trampas": [],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "perfil_estudiante": "El que escribe en voz pasiva y supone que el lector ya sabe de qué entrega habla",
+    "foco_lote": "claridad",
+    "hu_corregida": "Como estudiante en practica empresarial quiero subir el informe final de practica a la plataforma antes de que cierre el semestre para que el docente tutor de practicas lo califique a tiempo y no me quede la practica pendiente",
+    "motivo_principal": "Objeto omitido: 'subirlo' no dice qué documento se sube.",
+    "motivo_secundario": "Impersonal 'que se califique': no se sabe quién califica.",
+    "justificacion": "En la HU no aparece qué se sube (solo el nombre del archivo en los CA lo insinúa), por eso C y E bajan a 1 y no a 0. 'Que se califique' oculta si califica el tutor de la empresa o el docente, otra falta de claridad que mantiene C en 1."
+  },
+  {
+    "titulo_hu": "HU-63 Inscripción a la ruta del bus institucional",
+    "hu": "Como estudiante de la sede alterna quiero inscribirme en la ruta del bus institucional, sin permitir inscripciones cuando la ruta ya tenga 40 inscritos, y ademas ver en el mapa donde va el bus en tiempo real, para no perder el transporte entre sedes",
+    "ca": "Scenario 1: inscripción normal\nDado que la ruta 'Sede alterna - Campus central' tiene 25 inscritos\nWhen el estudiante 2290456 se inscribe\nThen queda inscrito y la ruta pasa a 26 inscritos\n\nScenario 2: ruta llena\nDado que la ruta 'Sede alterna - Campus central' tiene 40 inscritos\nWhen el estudiante 2290457 se inscribe\nThen queda inscrito en la ruta",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Parcial",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 1,
+    "S": 0,
+    "T": 1,
+    "C": 0,
+    "G": 1,
+    "errores": [
+      26,
+      10,
+      21
+    ],
+    "evidencias": [
+      {
+        "error": 26,
+        "donde": "ca",
+        "fragmento": "Then queda inscrito en la ruta",
+        "sutil": true
+      },
+      {
+        "error": 10,
+        "donde": "hu",
+        "fragmento": "y ademas ver en el mapa donde va el bus en tiempo real",
+        "sutil": false
+      },
+      {
+        "error": 21,
+        "donde": "ca",
+        "fragmento": "When el estudiante 2290456 se inscribe",
+        "sutil": false
+      }
+    ],
+    "trampas": [],
+    "ruido_redaccion": [
+      "tildes omitidas",
+      "spanglish en los CA"
+    ],
+    "perfil_estudiante": "El que mezcla inglés porque copió la sintaxis de Cucumber de un tutorial",
+    "foco_lote": "claridad",
+    "hu_corregida": "Como estudiante de la sede alterna quiero inscribirme en la ruta del bus institucional, sin permitir inscripciones cuando la ruta ya tenga 40 inscritos, para no perder el transporte entre sedes",
+    "motivo_principal": "Contradicción: la HU prohíbe inscribir con 40 inscritos y el escenario 2 acepta la inscripción.",
+    "motivo_secundario": "Dos objetivos (inscripción y ubicación en tiempo real) y Gherkin mezclado en inglés.",
+    "justificacion": "El escenario 2 comprueba lo contrario de lo que pide la HU, así que C = 0 y T = 1 (lo demás se puede comprobar). La ubicación en tiempo real es otra funcionalidad completa (S = 0, E = 1) y las palabras clave 'Scenario/When/Then' mezcladas con 'Dado' dejan G en 1."
+  },
+  {
+    "titulo_hu": "HU-64 Inscripción al examen de suficiencia de inglés",
+    "hu": "Como estudiante de pregrado quiero inscribirme al examen de suficiencia de ingles para acreditar el nivel B1 que exige el Acuerdo 015 del Consejo Academico como requisito de grado, sin tener que cursar los cuatro niveles de ingles",
+    "ca": "1. Si el estudiante 2012345 no ha presentado el examen en el periodo 2026-2, al inscribirse queda en la lista del examen del 5 de diciembre.\n2. Si el estudiante ya presentó el examen 2 veces en el año, el sistema rechaza la inscripción con el mensaje 'Alcanzó el máximo de 2 intentos por año'.\n3. Si el examen del 5 de diciembre tiene 120 inscritos, el sistema rechaza la inscripción por cupo lleno.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "No",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "C": 2,
+    "G": 1,
+    "errores": [
+      62
+    ],
+    "evidencias": [
+      {
+        "error": 62,
+        "donde": "ca",
+        "fragmento": "1. Si el estudiante 2012345 no ha presentado el examen en el periodo 2026-2",
+        "sutil": false
+      }
+    ],
+    "trampas": [
+      "Restricción del negocio que no es decisión técnica: 'el nivel B1 que exige el Acuerdo 015 del Consejo Academico'"
+    ],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "perfil_estudiante": "El que entiende el negocio pero nunca aprendió Gherkin y escribe en lista numerada",
+    "foco_lote": "claridad",
+    "hu_corregida": "",
+    "motivo_principal": "CA en lista numerada, comprobables y con datos, pero sin estructura Gherkin.",
+    "motivo_secundario": "",
+    "justificacion": "Los tres criterios son verificables y traen datos concretos, por eso T = 2, pero no usan Dado/Cuando/Entonces: G = 1. El requisito B1 del Acuerdo es una regla institucional, no una imposición técnica, y la negación 'sin tener que cursar' es simple; N y C quedan en 2."
+  },
+  {
+    "titulo_hu": "HU-65 Registro de objetos perdidos",
+    "hu": "Como vigilante del campus quiero registrar un objeto encontrado con su descripcion, el lugar y la fecha del hallazgo, para que su dueño pueda reclamarlo en la porteria principal",
+    "ca": "Escenario 1: registro de objeto\nDado que el vigilante encuentra una calculadora Casio fx-570 en el salón 301 del bloque D el 3 de marzo\nCuando registra el objeto con esa descripción, lugar y fecha\nEntonces el objeto queda en la lista de objetos perdidos con estado 'Sin reclamar'\n\nEscenario 2: objeto sin reclamar\nDado que un objeto lleva 60 días con estado 'Sin reclamar'\nCuando el vigilante consulta la lista de objetos perdidos\nEntonces el objeto aparece marcado igual que los anteriores",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "C": 1,
+    "G": 2,
+    "errores": [
+      23
+    ],
+    "evidencias": [
+      {
+        "error": 23,
+        "donde": "ca",
+        "fragmento": "Entonces el objeto aparece marcado igual que los anteriores",
+        "sutil": true
+      }
+    ],
+    "trampas": [
+      "'y' legítimo entre sustantivos: 'el lugar y la fecha del hallazgo'",
+      "Pronombre con referente evidente: 'reclamarlo' (el objeto)"
+    ],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "perfil_estudiante": "El que redacta bien la HU pero escribe los escenarios a la carrera",
+    "foco_lote": "claridad",
+    "hu_corregida": "",
+    "motivo_principal": "Referencia sin referente en los CA: 'igual que los anteriores' no dice qué marca ni cuáles anteriores.",
+    "motivo_secundario": "",
+    "justificacion": "La HU es clara y atómica, pero el segundo escenario dice 'igual que los anteriores' sin que se sepa a qué estado o a qué objetos se refiere, por eso C = 1. No baja T porque el primer escenario sí es verificable y el problema es de redacción del referente; las trampas de 'lugar y fecha' y 'reclamarlo' no penalizan."
+  },
+  {
+    "titulo_hu": "HU-66 Todo el trabajo de grado",
+    "hu": "Como estudiante quiero que el sistema haga todo el proceso del trabajo de grado desde que propongo la idea hasta que me entregan el diploma, para poder usar la plataforma",
+    "ca": "",
+    "tiene_ca": "No",
+    "formato_gherkin": "No",
+    "I": 2,
+    "N": 2,
+    "V": 1,
+    "E": 0,
+    "S": 0,
+    "T": 0,
+    "C": 1,
+    "G": 0,
+    "errores": [
+      37,
+      12,
+      6,
+      15
+    ],
+    "evidencias": [
+      {
+        "error": 37,
+        "donde": "hu",
+        "fragmento": "desde que propongo la idea hasta que me entregan el diploma",
+        "sutil": false
+      },
+      {
+        "error": 12,
+        "donde": "hu",
+        "fragmento": "haga todo el proceso del trabajo de grado",
+        "sutil": false
+      },
+      {
+        "error": 6,
+        "donde": "hu",
+        "fragmento": "para poder usar la plataforma",
+        "sutil": false
+      },
+      {
+        "error": 15,
+        "donde": "ca",
+        "fragmento": "",
+        "sutil": false
+      }
+    ],
+    "trampas": [],
+    "ruido_redaccion": [],
+    "perfil_estudiante": "El que quiere meter todo el proyecto en una historia",
+    "foco_lote": "atomicidad",
+    "hu_corregida": "Como estudiante quiero radicar la propuesta de idea de mi trabajo de grado con el titulo y el nombre del director sugerido, para que el comite la revise y pueda empezar el proyecto",
+    "motivo_principal": "Flujo de extremo a extremo que abarca todo el proceso de trabajo de grado.",
+    "motivo_secundario": "Alcance imposible de estimar, beneficio circular y sin CA.",
+    "justificacion": "HU inservible: va desde la idea hasta el diploma (S = 0) y 'todo el proceso' no permite dimensionar nada (E = 0). El beneficio 'para poder usar la plataforma' es circular (V = 1) y no hay CA (T y G en 0); C queda en 1 porque al menos se entiende de qué proceso se habla."
+  },
+  {
+    "titulo_hu": "HU-67 Postulación a semillero de investigación",
+    "hu": "Como estudiante de tercer semestre quiero postularme a un semillero de investigacion de mi facultad desde el portal academico. Para esto necesito ver la convocatoria abierta de cada semillero con el nombre del docente lider, la linea de investigacion, el numero de cupos y la fecha de cierre, elegir uno y enviar mi postulacion adjuntando una carta de motivacion de maximo una pagina. Solo me puedo postular a un semillero por convocatoria y despues del cierre ya no se reciben postulaciones. Esto es para empezar a investigar desde los primeros semestres y sumar experiencia para mi hoja de vida academica",
+    "ca": "Escenario 1: postulación exitosa\nDado que el semillero 'Ingeniería de Software Aplicada' tiene la convocatoria abierta hasta el 15 de marzo con 10 cupos\nCuando el estudiante 2310045 envía su postulación con el archivo 'carta_motivacion.pdf' de 1 página\nEntonces la postulación queda en estado 'Recibida' y aparece en la lista de postulados del docente líder\n\nEscenario 2: segunda postulación en la misma convocatoria\nDado que el estudiante 2310045 ya tiene una postulación en el semillero 'Ingeniería de Software Aplicada'\nCuando intenta postularse al semillero 'Robótica Educativa' en la misma convocatoria\nEntonces el sistema rechaza la postulación con el mensaje 'Ya tiene una postulación activa en esta convocatoria'\n\nEscenario 3: convocatoria cerrada\nDado que la convocatoria del semillero 'Robótica Educativa' cerró el 15 de marzo\nCuando el estudiante 2310078 intenta postularse el 16 de marzo\nEntonces el sistema rechaza la postulación con el mensaje 'La convocatoria está cerrada'",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "C": 2,
+    "G": 2,
+    "errores": [],
+    "evidencias": [],
+    "trampas": [
+      "HU larga y detallada que aun así tiene un solo objetivo (postularse a un semillero)"
+    ],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "perfil_estudiante": "El perfeccionista que escribe mucho pero sin salirse del objetivo",
+    "foco_lote": "atomicidad",
+    "hu_corregida": "",
+    "motivo_principal": "Sin errores de calidad: HU larga pero con un único objetivo y reglas claras.",
+    "motivo_secundario": "",
+    "justificacion": "Ver la convocatoria, elegir y adjuntar la carta son pasos de la misma postulación, no funcionalidades independientes, así que S = 2 pese a la longitud. Las reglas (una postulación por convocatoria, cierre) están probadas en escenarios con datos; todo queda en 2."
+  },
+  {
+    "titulo_hu": "HU-68 Recarga de saldo de impresión",
+    "hu": "Como estudiante de arquitectura quiero recargar saldo de impresion pagando por PSE, para imprimir los planos en el centro de copiado sin hacer fila en caja. El sistema debe soportar 3.000 recargas simultaneas en la semana de entregas finales",
+    "ca": "Escenario 1: recarga exitosa\nDado que el estudiante 2201567 tiene un saldo de impresión de $2.000\nCuando recarga $20.000 por PSE y el banco confirma el pago\nEntonces su saldo de impresión queda en $22.000\n\nEscenario 2: pago rechazado\nDado que el estudiante 2201567 tiene un saldo de $2.000\nCuando el banco rechaza el pago por PSE de $20.000\nEntonces su saldo sigue en $2.000 y se muestra 'Pago rechazado por la entidad financiera'",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 1,
+    "T": 2,
+    "C": 2,
+    "G": 2,
+    "errores": [
+      42
+    ],
+    "evidencias": [
+      {
+        "error": 42,
+        "donde": "hu",
+        "fragmento": "El sistema debe soportar 3.000 recargas simultaneas en la semana de entregas finales",
+        "sutil": false
+      }
+    ],
+    "trampas": [
+      "Tecnología que es parte del negocio: 'pagando por PSE'"
+    ],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "perfil_estudiante": "El que agrega al final lo que le dijo el ingeniero de infraestructura",
+    "foco_lote": "atomicidad",
+    "hu_corregida": "Como estudiante de arquitectura quiero recargar saldo de impresion pagando por PSE, para imprimir los planos en el centro de copiado sin hacer fila en caja",
+    "motivo_principal": "Mezcla un requisito funcional (recargar) con uno no funcional (3.000 recargas simultáneas).",
+    "motivo_secundario": "",
+    "justificacion": "Casi correcta: la recarga está bien definida y probada, pero la carga de 3.000 recargas simultáneas es un requisito de rendimiento que debería ir aparte, por eso S = 1. Está medido, así que no baja T; PSE es el medio de pago del negocio y N se queda en 2."
+  },
+  {
+    "titulo_hu": "HU-69 Reserva del auditorio principal",
+    "hu": "Como representante estudiantil o docente organizador quiero reservar el auditorio principal para un evento academico indicando fecha, hora y numero de asistentes, para asegurar el espacio con anticipacion",
+    "ca": "Escenario: reserva del auditorio\nDado que hago clic en el botón verde 'Reservar auditorio'\nCuando lleno el formulario y le doy 'Enviar'\nEntonces el sistema responde bien y sale el mensaje de que ya quedó",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Parcial",
+    "I": 2,
+    "N": 2,
+    "V": 1,
+    "E": 2,
+    "S": 1,
+    "T": 1,
+    "C": 2,
+    "G": 1,
+    "errores": [
+      39,
+      20
+    ],
+    "evidencias": [
+      {
+        "error": 39,
+        "donde": "hu",
+        "fragmento": "Como representante estudiantil o docente organizador",
+        "sutil": false
+      },
+      {
+        "error": 20,
+        "donde": "ca",
+        "fragmento": "Dado que hago clic en el botón verde 'Reservar auditorio'",
+        "sutil": false
+      },
+      {
+        "error": 20,
+        "donde": "ca",
+        "fragmento": "Entonces el sistema responde bien",
+        "sutil": true
+      }
+    ],
+    "trampas": [],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "perfil_estudiante": "El que intenta complacer a todos los involucrados poniendo dos roles",
+    "foco_lote": "atomicidad",
+    "hu_corregida": "Como representante estudiantil quiero reservar el auditorio principal para un evento academico indicando fecha, hora y numero de asistentes, para asegurar el espacio con anticipacion",
+    "motivo_principal": "Dos roles con necesidades y permisos distintos en la misma HU.",
+    "motivo_secundario": "Gherkin con pasos de interfaz y un resultado no verificable ('responde bien').",
+    "justificacion": "Un representante estudiantil y un docente tienen reglas de reserva distintas, así que la HU mezcla dos historias: S y V en 1 (el objetivo de reservar sí es uno solo). El escenario describe clics en un botón verde y termina en 'responde bien', por eso G y T quedan en 1."
+  },
+  {
+    "titulo_hu": "HU-70 Depósito en repositorio institucional",
+    "hu": "Como graduando quiero depositar mi trabajo de grado en PDF en el repositorio institucional firmandolo con la firma digital del modulo de firmas que se esta construyendo este semestre, y tambien ver las estadisticas de descargas y citas de mi trabajo, para que quede disponible para consulta publica",
+    "ca": "Escenario: depósito del trabajo\nDado que el trabajo 'Modelo de predicción de demanda de cupos' está aprobado por los jurados\nCuando el graduando 1710234 sube el archivo PDF firmado digitalmente\nEntonces el trabajo queda publicado en el repositorio con estado 'Disponible'",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 0,
+    "N": 2,
+    "V": 2,
+    "E": 1,
+    "S": 0,
+    "T": 2,
+    "C": 2,
+    "G": 2,
+    "errores": [
+      10,
+      11
+    ],
+    "evidencias": [
+      {
+        "error": 10,
+        "donde": "hu",
+        "fragmento": "y tambien ver las estadisticas de descargas y citas de mi trabajo",
+        "sutil": false
+      },
+      {
+        "error": 11,
+        "donde": "hu",
+        "fragmento": "con la firma digital del modulo de firmas que se esta construyendo este semestre",
+        "sutil": true
+      }
+    ],
+    "trampas": [
+      "Tecnología que es parte del negocio: 'trabajo de grado en PDF'"
+    ],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "perfil_estudiante": "El que va armando la HU mientras recuerda todo lo que vio en el repositorio de otra universidad",
+    "foco_lote": "atomicidad",
+    "hu_corregida": "Como graduando quiero depositar mi trabajo de grado en PDF en el repositorio institucional, para que quede disponible para consulta publica",
+    "motivo_principal": "Depende de un módulo de firmas que aún se está construyendo.",
+    "motivo_secundario": "Mezcla el depósito con las estadísticas de descargas y citas.",
+    "justificacion": "No se puede entregar mientras no exista el módulo de firmas, así que I = 0. Las estadísticas de descargas y citas son otra funcionalidad unida con 'y tambien' (S = 0, E = 1); el PDF es el formato del negocio y no baja N."
+  },
+  {
+    "titulo_hu": "HU-71 Duplicado de diploma",
+    "hu": "Como egresado quiero solicitar el duplicado de mi diploma por perdida, adjuntando la denuncia, para tener de nuevo el documento que me piden en la empresa donde trabajo",
+    "ca": "Escenario 1: solicitud de duplicado\nDado que el egresado con cédula 1098765432 se graduó en 2019\nCuando solicita el duplicado del diploma adjuntando la denuncia por pérdida\nEntonces la solicitud queda radicada con un número de radicado\n\nEscenario 2: actualización de datos de contacto\nDado que el egresado tiene registrado el correo antiguo@correo.com\nCuando cambia su correo a nuevo@correo.com\nEntonces el sistema guarda el nuevo correo\n\nEscenario 3: carné de egresado\nDado que el egresado no tiene carné de egresado\nCuando lo solicita\nEntonces el sistema genera el carné con su foto",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 0,
+    "T": 2,
+    "C": 2,
+    "G": 1,
+    "errores": [
+      43
+    ],
+    "evidencias": [
+      {
+        "error": 43,
+        "donde": "ca",
+        "fragmento": "Escenario 2: actualización de datos de contacto",
+        "sutil": true
+      },
+      {
+        "error": 43,
+        "donde": "ca",
+        "fragmento": "Escenario 3: carné de egresado",
+        "sutil": true
+      }
+    ],
+    "trampas": [],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "perfil_estudiante": "El que reutiliza escenarios de otras HU del proyecto 'para que no queden cortos'",
+    "foco_lote": "atomicidad",
+    "hu_corregida": "",
+    "motivo_principal": "Los CA prueban funcionalidades que la HU no pide (cambio de correo y carné de egresado).",
+    "motivo_secundario": "",
+    "justificacion": "La HU es atómica, pero dos de los tres escenarios prueban funcionalidades ajenas al duplicado del diploma, así que el alcance real deja de ser uno solo: S = 0 y G = 1. El primer escenario es verificable, por eso T se mantiene en 2."
+  },
+  {
+    "titulo_hu": "HU-72 Tiempo adicional en exámenes por discapacidad visual",
+    "hu": "Como estudiante con discapacidad visual quiero solicitar tiempo adicional del 50 % en los examenes parciales, adjuntando el certificado medico, para presentar las pruebas en igualdad de condiciones, como lo exige la Ley 1618 de 2013",
+    "ca": "Escenario 1: solicitud con certificado\nDado que el estudiante 2245678 tiene registrado un certificado de discapacidad visual vigente\nCuando solicita tiempo adicional para el parcial de 'Estadística I' de 90 minutos\nEntonces el docente de la materia ve asignados 135 minutos para ese estudiante en ese parcial\n\nEscenario 2: sin certificado\nDado que el estudiante 2245679 no tiene certificado registrado\nCuando solicita tiempo adicional\nEntonces el sistema le pide adjuntar el certificado médico antes de enviar la solicitud",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "C": 2,
+    "G": 2,
+    "errores": [],
+    "evidencias": [],
+    "trampas": [
+      "Restricción legal que no es decisión técnica: 'como lo exige la Ley 1618 de 2013'"
+    ],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "perfil_estudiante": "El que conoce la normatividad porque trabajó en la oficina de inclusión",
+    "foco_lote": "atomicidad",
+    "hu_corregida": "",
+    "motivo_principal": "Sin errores de calidad: objetivo único, regla medible (50 %) y referencia legal válida.",
+    "motivo_secundario": "",
+    "justificacion": "La mención a la Ley 1618 es una obligación del negocio, no una imposición técnica, por eso N = 2. El 50 % se comprueba con datos (90 → 135 minutos) y el caso sin certificado está cubierto; todo queda en 2."
+  },
+  {
+    "titulo_hu": "HU-73 Sistema de seguimiento a egresados",
+    "hu": "Como coordinadora de egresados quiero el sistema de seguimiento a egresados, completo y moderno, para saber que pasa con ellos despues de graduarse",
+    "ca": "",
+    "tiene_ca": "No",
+    "formato_gherkin": "No",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 0,
+    "S": 0,
+    "T": 0,
+    "C": 0,
+    "G": 0,
+    "errores": [
+      36,
+      34,
+      15
+    ],
+    "evidencias": [
+      {
+        "error": 36,
+        "donde": "hu",
+        "fragmento": "quiero el sistema de seguimiento a egresados",
+        "sutil": false
+      },
+      {
+        "error": 34,
+        "donde": "hu",
+        "fragmento": "completo y moderno",
+        "sutil": false
+      },
+      {
+        "error": 15,
+        "donde": "ca",
+        "fragmento": "",
+        "sutil": false
+      }
+    ],
+    "trampas": [],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "perfil_estudiante": "El que escribe la HU como el nombre de un módulo del diagrama de arquitectura",
+    "foco_lote": "atomicidad",
+    "hu_corregida": "Como coordinadora de egresados quiero enviar una encuesta de situacion laboral a los egresados de cada cohorte cuando cumplen un año de graduados, para saber que pasa con ellos despues de graduarse",
+    "motivo_principal": "Épica sin conectores: pide un sistema completo en una frase.",
+    "motivo_secundario": "El núcleo se define con dos términos vagos ('completo y moderno') y no hay CA.",
+    "justificacion": "'El sistema de seguimiento' es un módulo entero, así que S y E quedan en 0. Lo único que describe lo pedido son 'completo y moderno', dos términos vagos que dejan C y T en 0, y sin CA G = 0; el rol y el beneficio sí son concretos (V = 2)."
+  },
+  {
+    "titulo_hu": "HU-74 Renovación de beca de excelencia",
+    "hu": "Como estudiante becado quiero solicitar la renovacion de mi beca de excelencia para el siguiente semestre, y que el sistema revise mi promedio y creditos aprobados junto con las horas de voluntariado que llevo en los eventos de la universidad, para no perder el descuento del 50 % en la matricula. Ah, y de paso que le llegue copia de la solicitud a mi acudiente",
+    "ca": "Escenario 1: cumple requisitos\nDado que el estudiante 2101234 tiene promedio 4.3 y 18 créditos aprobados en el semestre\nCuando solicita la renovación de la beca de excelencia\nEntonces la solicitud queda en estado 'Preaprobada'\n\nEscenario 2: promedio insuficiente\nDado que el estudiante 2101234 tiene promedio 3.9\nCuando solicita la renovación\nEntonces la solicitud queda rechazada con el motivo 'Promedio inferior a 4.0'",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 1,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 1,
+    "T": 2,
+    "C": 2,
+    "G": 2,
+    "errores": [
+      41,
+      45
+    ],
+    "evidencias": [
+      {
+        "error": 41,
+        "donde": "hu",
+        "fragmento": "Ah, y de paso que le llegue copia de la solicitud a mi acudiente",
+        "sutil": false
+      },
+      {
+        "error": 45,
+        "donde": "hu",
+        "fragmento": "junto con las horas de voluntariado que llevo en los eventos de la universidad",
+        "sutil": true
+      }
+    ],
+    "trampas": [
+      "'y' legítimo entre sustantivos: 'mi promedio y creditos aprobados'"
+    ],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "perfil_estudiante": "El que conoce bien el negocio y va agregando 'de paso' más cosas",
+    "foco_lote": "atomicidad",
+    "hu_corregida": "Como estudiante becado quiero solicitar la renovacion de mi beca de excelencia para el siguiente semestre, y que el sistema revise mi promedio y creditos aprobados, para no perder el descuento del 50 % en la matricula",
+    "motivo_principal": "Posdata que agrega la copia al acudiente como otro requisito.",
+    "motivo_secundario": "Da por hecho un registro de horas de voluntariado que nadie ha pedido.",
+    "justificacion": "La copia al acudiente llega como posdata y es entregable aparte, por eso S = 1. Revisar 'las horas de voluntariado que llevo' supone un registro de voluntariado que no existe en el backlog: I = 1 y no 0 porque el resto de la renovación sí se puede construir. 'Promedio y creditos' es una 'y' entre datos y no penaliza."
+  },
+  {
+    "titulo_hu": "HU-75 Inscripción a taller cultural",
+    "hu": "Como estudiante de primer semestre quiero inscribirme en un taller cultural de danza o teatro y pagar el kit de materiales de la electiva, con un select de React que cargue los cursos desde Firebase, para cumplir las horas de formacion integral del primer año",
+    "ca": "Escenario: inscripción al taller\nDado que el taller 'Danza folclórica' tiene 12 cupos disponibles\nCuando el estudiante 2610001 se inscribe en el taller 'Danza folclórica'\nEntonces queda inscrito y el taller pasa a 11 cupos disponibles",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 0,
+    "V": 2,
+    "E": 2,
+    "S": 1,
+    "T": 2,
+    "C": 1,
+    "G": 2,
+    "errores": [
+      38,
+      9,
+      28
+    ],
+    "evidencias": [
+      {
+        "error": 38,
+        "donde": "hu",
+        "fragmento": "inscribirme en un taller cultural de danza o teatro y pagar el kit de materiales de la electiva",
+        "sutil": true
+      },
+      {
+        "error": 9,
+        "donde": "hu",
+        "fragmento": "con un select de React que cargue los cursos desde Firebase",
+        "sutil": false
+      },
+      {
+        "error": 28,
+        "donde": "hu",
+        "fragmento": "taller cultural de danza o teatro y pagar el kit de materiales de la electiva",
+        "sutil": true
+      }
+    ],
+    "trampas": [],
+    "ruido_redaccion": [
+      "tildes omitidas",
+      "spanglish ('select')"
+    ],
+    "perfil_estudiante": "El que estudia desarrollo web por su cuenta y mete la tecnología que está aprendiendo",
+    "foco_lote": "atomicidad",
+    "hu_corregida": "Como estudiante de primer semestre quiero inscribirme en un taller cultural de danza o teatro, para cumplir las horas de formacion integral del primer año",
+    "motivo_principal": "Impone la solución técnica (React y Firebase).",
+    "motivo_secundario": "Une inscripción y pago del kit, y llama 'taller', 'electiva' y 'cursos' a lo mismo.",
+    "justificacion": "Dictar React y Firebase deja N en 0. Inscribirse y pagar el kit son pasos del mismo objetivo pero entregables por separado (S = 1), y alternar 'taller', 'electiva' y 'cursos' hace dudar si son cosas distintas, por eso C = 1 y no 0: el contexto permite inferir que es lo mismo."
+  },
+  {
+    "titulo_hu": "HU-76 Préstamo de bicicleta institucional",
+    "hu": "Como estudiante con carne activo quiero que la estacion me entregue una bicicleta institucional rapido, en menos de 10 segundos despues de leer el codigo QR de mi carne, para moverme entre el campus central y la sede de posgrados sin pagar transporte",
+    "ca": "Escenario 1: préstamo exitoso\nDado que el estudiante 2033456 tiene el carné activo y la estación 'Biblioteca' tiene 4 bicicletas disponibles\nCuando lee el código QR de su carné en la estación 'Biblioteca'\nEntonces se libera una bicicleta en menos de 10 segundos y la estación queda con 3 disponibles\n\nEscenario 2: carné inactivo\nDado que el estudiante 1801111 tiene el carné inactivo\nCuando lee el código QR de su carné en la estación 'Biblioteca'\nEntonces no se libera ninguna bicicleta y la estación muestra 'Carné inactivo'\n\nEscenario 3: préstamo vigente\nDado que el estudiante 2033456 tiene una bicicleta prestada sin devolver\nCuando lee el código QR de su carné en otra estación\nEntonces no se libera ninguna bicicleta y se muestra 'Tiene un préstamo activo'",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "C": 2,
+    "G": 2,
+    "errores": [],
+    "evidencias": [],
+    "trampas": [
+      "Tecnología que es parte del negocio: 'leer el codigo QR de mi carne'",
+      "Palabra con cara de vaga pero medida: 'rapido, en menos de 10 segundos'"
+    ],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "perfil_estudiante": "El que usa el servicio todos los días y lo describe con precisión",
+    "foco_lote": "atomicidad",
+    "hu_corregida": "",
+    "motivo_principal": "Sin errores de calidad: 'rapido' está medido y el QR del carné es parte del servicio.",
+    "motivo_secundario": "",
+    "justificacion": "'Rapido' viene acompañado de una medida (menos de 10 segundos) que se comprueba en el escenario 1, así que T y C quedan en 2. Leer el QR del carné es como funciona el servicio, no una imposición técnica (N = 2), y los tres escenarios cubren el mismo objetivo."
+  },
+  {
+    "titulo_hu": "HU-77 Campo de contacto de emergencia",
+    "hu": "Como funcionaria de registro y control quiero el campo 'contacto de emergencia' en el formulario de actualizacion de datos del estudiante, para poder llamar a alguien si un estudiante tiene una emergencia en el campus",
+    "ca": "Escenario: campo de contacto de emergencia\nDado que la funcionaria abre el formulario de actualización de datos del estudiante 2156789\nCuando escribe 'Martha Ruiz - 3001234567' en el campo de contacto de emergencia y guarda\nEntonces el formulario del estudiante 2156789 muestra ese contacto de emergencia",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 1,
+    "E": 1,
+    "S": 2,
+    "T": 2,
+    "C": 2,
+    "G": 2,
+    "errores": [
+      44
+    ],
+    "evidencias": [
+      {
+        "error": 44,
+        "donde": "hu",
+        "fragmento": "quiero el campo 'contacto de emergencia' en el formulario de actualizacion de datos del estudiante",
+        "sutil": true
+      }
+    ],
+    "trampas": [],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "perfil_estudiante": "La que piensa en pantallas y pide campo por campo",
+    "foco_lote": "atomicidad",
+    "hu_corregida": "Como funcionaria de registro y control quiero registrar el contacto de emergencia (nombre y telefono) en la ficha de datos de cada estudiante, para poder llamar a alguien si un estudiante tiene una emergencia en el campus",
+    "motivo_principal": "Demasiado pequeña: pide un campo de formulario, no una capacidad completa.",
+    "motivo_secundario": "",
+    "justificacion": "Casi correcta: el beneficio es real, pero un campo suelto no entrega por sí solo la capacidad de contactar a alguien (falta consultarlo, validarlo), por eso V y E quedan en 1. S se mantiene en 2 porque es un solo objetivo."
+  },
+  {
+    "titulo_hu": "HU-78 Inscripción a jornada de inducción",
+    "hu": "Como aspirante admitido quiero inscribirme en una de las jornadas de induccion eligiendo la fecha y hora que mas me sirva, para conocer el campus antes de empezar clases y tambien para que la universidad cumpla el indicador de acreditacion y que mis papas esten tranquilos",
+    "ca": "Escenario: inscripción a la inducción\nDado que el aspirante está admitido\nCuando se inscribe en una jornada de inducción\nEntonces queda inscrito en esa jornada",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 1,
+    "T": 1,
+    "C": 2,
+    "G": 1,
+    "errores": [
+      40,
+      22
+    ],
+    "evidencias": [
+      {
+        "error": 40,
+        "donde": "hu",
+        "fragmento": "y tambien para que la universidad cumpla el indicador de acreditacion y que mis papas esten tranquilos",
+        "sutil": false
+      },
+      {
+        "error": 22,
+        "donde": "ca",
+        "fragmento": "Cuando se inscribe en una jornada de inducción",
+        "sutil": true
+      }
+    ],
+    "trampas": [
+      "'y' legítimo entre sustantivos: 'la fecha y hora que mas me sirva'"
+    ],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "perfil_estudiante": "El que agrega beneficios para que la HU 'suene más importante'",
+    "foco_lote": "atomicidad",
+    "hu_corregida": "Como aspirante admitido quiero inscribirme en una de las jornadas de induccion eligiendo la fecha y hora que mas me sirva, para conocer el campus antes de empezar clases",
+    "motivo_principal": "Tres beneficios sin relación entre sí (conocer el campus, indicador de acreditación, tranquilidad de los papás).",
+    "motivo_secundario": "El escenario no tiene datos concretos.",
+    "justificacion": "Los beneficios apuntan a actores distintos y no se derivan uno de otro, lo que diluye el foco: S = 1, aunque la funcionalidad sea una sola. El escenario no dice qué jornada, fecha ni cupo, así que T y G quedan en 1; 'fecha y hora' es una 'y' legítima."
+  },
+  {
+    "titulo_hu": "HU-79 Crédito ICETEX desde el portal",
+    "hu": "Como estudiante con credito ICETEX quiero consultar, actualizar, renovar y cancelar mi credito educativo desde el portal de la universidad, conectado al servicio web del ICETEX apenas nos den las credenciales, para no tener que hacer filas en la oficina de apoyo financiero",
+    "ca": "Escenario 1: consulta del crédito\nDado que el estudiante 2078912 tiene un crédito ICETEX activo por $4.500.000 para el periodo 2026-2\nCuando consulta su crédito en el portal\n\nEscenario 2: renovación\nDado que el estudiante 2078912 aprobó el semestre con promedio 3.6\nCuando solicita la renovación del crédito para 2027-1\nEntonces la solicitud queda enviada al ICETEX con estado 'En revisión'",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Parcial",
+    "I": 1,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 0,
+    "T": 1,
+    "C": 2,
+    "G": 1,
+    "errores": [
+      35,
+      46,
+      60
+    ],
+    "evidencias": [
+      {
+        "error": 35,
+        "donde": "hu",
+        "fragmento": "consultar, actualizar, renovar y cancelar mi credito educativo",
+        "sutil": false
+      },
+      {
+        "error": 46,
+        "donde": "hu",
+        "fragmento": "conectado al servicio web del ICETEX apenas nos den las credenciales",
+        "sutil": false
+      },
+      {
+        "error": 60,
+        "donde": "ca",
+        "fragmento": "Cuando consulta su crédito en el portal",
+        "sutil": true
+      }
+    ],
+    "trampas": [],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "perfil_estudiante": "El que lleva tres semestres con crédito y quiere resolver todos sus problemas con el ICETEX en una HU",
+    "foco_lote": "atomicidad",
+    "hu_corregida": "Como estudiante con credito ICETEX quiero consultar el estado de mi credito educativo desde el portal de la universidad, con la informacion que la oficina de apoyo financiero registra de cada credito, para no tener que hacer filas en la oficina de apoyo financiero",
+    "motivo_principal": "Enumeración de cuatro operaciones sobre el crédito.",
+    "motivo_secundario": "Depende de credenciales del ICETEX que no se tienen y un escenario no tiene 'Entonces'.",
+    "justificacion": "Consultar, actualizar, renovar y cancelar son cuatro historias, S = 0. La conexión depende de que el ICETEX entregue credenciales (I = 1: parte se podría hacer con datos internos), y el escenario 1 no tiene resultado esperado, por eso T y G quedan en 1."
+  },
+  {
+    "titulo_hu": "HU-80 Cambio de título del trabajo de grado",
+    "hu": "Como director de trabajo de grado quiero aprobar el cambio de titulo del trabajo de mis dirigidos directamente, sin que tenga que pasar por el comite curricular, para no demorar el proceso; el cambio queda en firme solo cuando el comite curricular lo apruebe en su sesion mensual",
+    "ca": "Escenario: aprobación del director\nDado que el trabajo 'App de reciclaje para el campus' tiene una solicitud de cambio de título a 'Aplicación móvil para la gestión de residuos en el campus'\nCuando el director lo aprueba\nEntonces el título del trabajo queda como 'Aplicación móvil para la gestión de residuos en el campus'",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 1,
+    "C": 0,
+    "G": 2,
+    "errores": [
+      26
+    ],
+    "evidencias": [
+      {
+        "error": 26,
+        "donde": "hu",
+        "fragmento": "sin que tenga que pasar por el comite curricular",
+        "sutil": true
+      },
+      {
+        "error": 26,
+        "donde": "hu",
+        "fragmento": "el cambio queda en firme solo cuando el comite curricular lo apruebe en su sesion mensual",
+        "sutil": true
+      }
+    ],
+    "trampas": [],
+    "ruido_redaccion": [
+      "tildes omitidas",
+      "punto y coma mal usado"
+    ],
+    "perfil_estudiante": "El que conoce el reglamento y lo pega al final sin notar que choca con lo que pidió",
+    "foco_lote": "atomicidad",
+    "hu_corregida": "Como director de trabajo de grado quiero aprobar el cambio de titulo del trabajo de mis dirigidos directamente, sin que tenga que pasar por el comite curricular, para no demorar el proceso",
+    "motivo_principal": "Contradicción interna: pide aprobar sin el comité y luego exige la aprobación del comité.",
+    "motivo_secundario": "",
+    "justificacion": "La primera parte elimina al comité y la última lo vuelve obligatorio, así que la HU admite dos comportamientos opuestos: C = 0. El escenario verifica solo una de las dos versiones, por eso T = 1; lo demás está bien formado."
+  },
+  {
+    "titulo_hu": "HU-81 Endpoint de ofertas de la bolsa de empleo",
+    "hu": "Como desarrollador quiero crear un endpoint REST GET /api/egresados/ofertas que devuelva en JSON las ofertas de la bolsa de empleo, para que el front pueda consumirlas",
+    "ca": "- Crear el controlador OfertasController\n- Crear el DTO OfertaDTO con titulo, empresa y salario\n- Probar el endpoint con Postman y que devuelva 200",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "No",
+    "I": 2,
+    "N": 0,
+    "V": 1,
+    "E": 2,
+    "S": 2,
+    "T": 1,
+    "C": 2,
+    "G": 0,
+    "errores": [
+      2,
+      8,
+      17
+    ],
+    "evidencias": [
+      {
+        "error": 2,
+        "donde": "hu",
+        "fragmento": "Como desarrollador",
+        "sutil": false
+      },
+      {
+        "error": 8,
+        "donde": "hu",
+        "fragmento": "crear un endpoint REST GET /api/egresados/ofertas que devuelva en JSON",
+        "sutil": false
+      },
+      {
+        "error": 17,
+        "donde": "ca",
+        "fragmento": "- Crear el controlador OfertasController",
+        "sutil": false
+      }
+    ],
+    "trampas": [],
+    "ruido_redaccion": [
+      "spanglish ('el front')"
+    ],
+    "perfil_estudiante": "El que piensa como programador y escribe tareas técnicas",
+    "foco_lote": "independencia y negociabilidad",
+    "hu_corregida": "Como egresado quiero consultar las ofertas de la bolsa de empleo de la universidad con el cargo, la empresa y el salario, para postularme a las que se ajusten a mi perfil",
+    "motivo_principal": "Tarea técnica disfrazada de HU (crear un endpoint REST).",
+    "motivo_secundario": "Rol de desarrollador y CA escritos como tareas de desarrollo.",
+    "justificacion": "Crear un endpoint con verbo, ruta y formato es una tarea técnica que fija la solución, N = 0, y el rol 'desarrollador' no es quien recibe el valor (V = 1; la corrección cambia el rol porque el rol era el error). Los CA son tareas de desarrollo: G = 0 y T = 1, porque 'que devuelva 200' sí es comprobable."
+  },
+  {
+    "titulo_hu": "HU-82 Invitados a la ceremonia de grado",
+    "hu": "Como graduando quiero registrar hasta 4 invitados para la ceremonia de grado, cuyas boletas se envian por WhatsApp a cada invitado, una vez este terminada la HU del paz y salvo general, usando un boton flotante en la esquina inferior derecha de la pantalla de inicio que abra un modal con los campos de los invitados, para que mi familia pueda entrar al auditorio",
+    "ca": "Escenario 1: registro de invitados\nDado que el graduando 1610987 tiene paz y salvo general aprobado y 0 invitados registrados\nCuando registra a 'Luz Pérez' con el celular 3104567890\nEntonces la invitada queda registrada y recibe la boleta por WhatsApp en el 3104567890\n\nEscenario 2: tope de invitados\nDado que el graduando 1610987 ya tiene 4 invitados registrados\nCuando intenta registrar un quinto invitado\nEntonces el sistema rechaza el registro con el mensaje 'Máximo 4 invitados por graduando'",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 0,
+    "N": 1,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "C": 2,
+    "G": 2,
+    "errores": [
+      11,
+      48
+    ],
+    "evidencias": [
+      {
+        "error": 11,
+        "donde": "hu",
+        "fragmento": "una vez este terminada la HU del paz y salvo general",
+        "sutil": false
+      },
+      {
+        "error": 48,
+        "donde": "hu",
+        "fragmento": "usando un boton flotante en la esquina inferior derecha de la pantalla de inicio que abra un modal",
+        "sutil": false
+      }
+    ],
+    "trampas": [
+      "Tecnología que es parte del negocio: 'boletas se envian por WhatsApp'"
+    ],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "perfil_estudiante": "El que diseña la pantalla en Figma antes de entender la necesidad",
+    "foco_lote": "independencia y negociabilidad",
+    "hu_corregida": "Como graduando quiero registrar hasta 4 invitados para la ceremonia de grado, cuyas boletas se envian por WhatsApp a cada invitado, para que mi familia pueda entrar al auditorio",
+    "motivo_principal": "Depende explícitamente de otra HU (paz y salvo general) que aún no está terminada.",
+    "motivo_secundario": "Dicta la interfaz: botón flotante, posición y modal.",
+    "justificacion": "La HU dice que solo se puede hacer cuando esté terminada otra historia, así que I = 0. El botón flotante en la esquina inferior derecha con modal es una decisión de interfaz (N = 1, no 0, porque el qué sigue claro); WhatsApp es el canal del negocio y no penaliza."
+  },
+  {
+    "titulo_hu": "HU-83 Reserva de cancha sintética para externos",
+    "hu": "Como usuario externo afiliado al convenio deportivo quiero reservar la cancha sintetica por una hora en las franjas de 6:00 p. m. a 10:00 p. m. de lunes a viernes, que son las habilitadas para externos, para jugar con mi equipo sin cruzarnos con las clases de deporte formativo",
+    "ca": "Escenario 1: reserva en franja habilitada\nDado que el afiliado con documento 91234567 tiene el convenio vigente y la cancha sintética está libre el martes de 7:00 p. m. a 8:00 p. m.\nCuando reserva la cancha para ese martes de 7:00 p. m. a 8:00 p. m.\nEntonces la reserva queda confirmada a su nombre\n\nEscenario 2: franja no habilitada\nDado que el afiliado con documento 91234567 tiene el convenio vigente\nCuando intenta reservar la cancha el martes de 2:00 p. m. a 3:00 p. m.\nEntonces el sistema rechaza la reserva con el mensaje 'Franja no habilitada para usuarios externos'\n\nEscenario 3: convenio vencido\nDado que el convenio del afiliado con documento 80555666 venció el 31 de octubre\nCuando intenta reservar la cancha\nEntonces el sistema rechaza la reserva con el mensaje 'Convenio no vigente'",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "C": 2,
+    "G": 2,
+    "errores": [],
+    "evidencias": [],
+    "trampas": [
+      "Rol que suena genérico pero está acotado: 'usuario externo afiliado al convenio deportivo'"
+    ],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "perfil_estudiante": "El que fue monitor del área de deportes y conoce las reglas del servicio",
+    "foco_lote": "independencia y negociabilidad",
+    "hu_corregida": "",
+    "motivo_principal": "Sin errores de calidad: rol acotado, reglas de franja claras y escenarios con datos.",
+    "motivo_secundario": "",
+    "justificacion": "'Usuario externo' parece genérico, pero queda acotado por el convenio deportivo, así que V = 2. No impone tecnología ni interfaz y los escenarios prueban franja válida, franja no habilitada y convenio vencido; todo queda en 2."
+  },
+  {
+    "titulo_hu": "HU-84 Publicación de horario de atención docente",
+    "hu": "Como docente de planta quiero publicar mis horarios de atencion a estudiantes por semana, guardando cada franja con dia, hora de inicio, hora de fin, salon y un indice por docente, y que la consulta de los estudiantes quede en cache 5 minutos, para que los estudiantes sepan cuando pueden ir a resolver dudas",
+    "ca": "Escenario: publicar franja de atención\nDado que el docente con código D-0456 no tiene franjas publicadas para la semana del 9 de marzo\nCuando publica la franja martes de 2:00 p. m. a 4:00 p. m. en la oficina 305\nEntonces los estudiantes de sus cursos ven esa franja en el horario de atención del docente D-0456",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 1,
+    "N": 1,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "C": 2,
+    "G": 2,
+    "errores": [
+      14,
+      47
+    ],
+    "evidencias": [
+      {
+        "error": 14,
+        "donde": "hu",
+        "fragmento": "un indice por docente, y que la consulta de los estudiantes quede en cache 5 minutos",
+        "sutil": true
+      },
+      {
+        "error": 47,
+        "donde": "hu",
+        "fragmento": "quiero publicar mis horarios de atencion a estudiantes por semana",
+        "sutil": true
+      }
+    ],
+    "trampas": [],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "perfil_estudiante": "El que ya tiene el modelo de datos en la cabeza y lo escribe en la HU",
+    "foco_lote": "independencia y negociabilidad",
+    "hu_corregida": "Como docente de planta quiero publicar mis horarios de atencion a estudiantes por semana, para que los estudiantes sepan cuando pueden ir a resolver dudas",
+    "motivo_principal": "Detalle de implementación (índice por docente, caché de 5 minutos) que vuelve rígida la HU.",
+    "motivo_secundario": "Se solapa con HU-85: ambas piden publicar franjas de atención a estudiantes.",
+    "justificacion": "Índices y caché son decisiones de construcción que no le importan al docente; no nombran una tecnología concreta, por eso N = 1 y no 0. HU-85 pide casi lo mismo para docentes de cátedra, así que I = 1 en ambas: habría que unificarlas."
+  },
+  {
+    "titulo_hu": "HU-85 Franjas de atención a estudiantes",
+    "hu": "Como docente de catedra quiero registrar las franjas en las que atiendo dudas fuera de clase, con dia, hora y salon, para que mis estudiantes sepan cuando pueden buscarme",
+    "ca": "Escenario 1: registrar franja\nDado que el docente de cátedra con código C-1123 no tiene franjas registradas\nCuando registra la franja jueves de 6:00 p. m. a 7:00 p. m. en el salón 204 del bloque B\nEntonces sus estudiantes ven esa franja en su perfil docente\n\nEscenario 2: franja cruzada con clase\nDado que el docente C-1123 dicta clase el jueves de 6:00 p. m. a 8:00 p. m.\nCuando intenta registrar una franja el jueves de 7:00 p. m. a 8:00 p. m.\nEntonces el sistema rechaza la franja con el mensaje 'Se cruza con una clase asignada'",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 1,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "C": 2,
+    "G": 2,
+    "errores": [
+      47
+    ],
+    "evidencias": [
+      {
+        "error": 47,
+        "donde": "hu",
+        "fragmento": "quiero registrar las franjas en las que atiendo dudas fuera de clase",
+        "sutil": true
+      }
+    ],
+    "trampas": [],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "perfil_estudiante": "El que redacta su HU sin revisar lo que escribió su compañero de equipo",
+    "foco_lote": "independencia y negociabilidad",
+    "hu_corregida": "Como docente de catedra quiero registrar las franjas en las que atiendo dudas fuera de clase, con dia, hora y salon, para que mis estudiantes sepan cuando pueden buscarme (unificada con HU-84 en una sola historia para todos los docentes)",
+    "motivo_principal": "Se solapa con HU-84: pide casi lo mismo con otras palabras.",
+    "motivo_secundario": "",
+    "justificacion": "Casi correcta: la HU está bien redactada y probada, pero 'registrar franjas en que atiendo dudas' y 'publicar horarios de atención' son la misma funcionalidad. Por el solapamiento I = 1 en las dos HU; no es 0 porque cada una se podría construir sola, aunque se duplicaría el trabajo."
+  },
+  {
+    "titulo_hu": "HU-86 saber pro",
+    "hu": "Como [rol] quiero inscribirme a las pruebas Saber Pro con la informacion que nos pase el ICFES para [beneficio]. (entregar antes del lunes)",
+    "ca": "[Escribir aquí los criterios en formato Dado que / Cuando / Entonces]",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "No",
+    "I": 1,
+    "N": 1,
+    "V": 0,
+    "E": 0,
+    "S": 2,
+    "T": 0,
+    "C": 0,
+    "G": 0,
+    "errores": [
+      4,
+      46,
+      49,
+      "CA con el texto de la plantilla sin diligenciar"
+    ],
+    "evidencias": [
+      {
+        "error": 4,
+        "donde": "hu",
+        "fragmento": "Como [rol]",
+        "sutil": false
+      },
+      {
+        "error": 4,
+        "donde": "hu",
+        "fragmento": "para [beneficio]",
+        "sutil": false
+      },
+      {
+        "error": 46,
+        "donde": "hu",
+        "fragmento": "con la informacion que nos pase el ICFES",
+        "sutil": true
+      },
+      {
+        "error": 49,
+        "donde": "hu",
+        "fragmento": "(entregar antes del lunes)",
+        "sutil": false
+      },
+      {
+        "error": "CA con el texto de la plantilla sin diligenciar",
+        "donde": "ca",
+        "fragmento": "[Escribir aquí los criterios en formato Dado que / Cuando / Entonces]",
+        "sutil": false
+      }
+    ],
+    "trampas": [],
+    "ruido_redaccion": [
+      "tildes omitidas",
+      "restos de la plantilla"
+    ],
+    "perfil_estudiante": "El que copió la plantilla del docente sin entenderla",
+    "foco_lote": "valor y estimabilidad",
+    "hu_corregida": "Como estudiante de ultimo año quiero inscribirme a las pruebas Saber Pro desde el portal de la universidad con mis datos de matricula, para presentar el examen que es requisito de grado",
+    "motivo_principal": "Plantilla sin terminar: quedan '[rol]' y '[beneficio]'.",
+    "motivo_secundario": "Depende de datos del ICFES, fija plazo y deja los CA de la plantilla sin llenar.",
+    "justificacion": "HU inservible: con '[rol]' y '[beneficio]' sin llenar, V, E y C quedan en 0 por la regla de plantilla. El texto de CA es la instrucción de la plantilla, no un criterio (error fuera del catálogo que deja T y G en 0); depender de lo que 'nos pase el ICFES' baja I a 1 y el plazo del lunes baja N a 1."
+  },
+  {
+    "titulo_hu": "HU-87 Asignación de consejero académico",
+    "hu": "Como estudiante de primer semestre quiero asignarle un consejero academico a cada estudiante nuevo usando una inteligencia artificial que prediga quien va a necesitar mas acompañamiento, para que nadie se sienta solo en su primer semestre",
+    "ca": "Scenario: asignación de consejero\nGiven que hay 120 estudiantes nuevos y 8 consejeros disponibles\nCuando se ejecuta la asignación\nThen cada consejero queda con 15 estudiantes como máximo",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Parcial",
+    "I": 2,
+    "N": 2,
+    "V": 1,
+    "E": 1,
+    "S": 2,
+    "T": 2,
+    "C": 2,
+    "G": 1,
+    "errores": [
+      52,
+      54,
+      21
+    ],
+    "evidencias": [
+      {
+        "error": 52,
+        "donde": "hu",
+        "fragmento": "Como estudiante de primer semestre quiero asignarle un consejero academico a cada estudiante nuevo",
+        "sutil": true
+      },
+      {
+        "error": 54,
+        "donde": "hu",
+        "fragmento": "usando una inteligencia artificial que prediga quien va a necesitar mas acompañamiento",
+        "sutil": false
+      },
+      {
+        "error": 21,
+        "donde": "ca",
+        "fragmento": "Given que hay 120 estudiantes nuevos y 8 consejeros disponibles",
+        "sutil": false
+      }
+    ],
+    "trampas": [],
+    "ruido_redaccion": [
+      "tildes omitidas",
+      "spanglish en los CA"
+    ],
+    "perfil_estudiante": "El que llena la plantilla poniendo el primer rol que se le ocurre",
+    "foco_lote": "valor y estimabilidad",
+    "hu_corregida": "Como estudiante de primer semestre quiero conocer el consejero academico que me fue asignado y sus horarios de atencion, para tener a quien acudir en mi primer semestre",
+    "motivo_principal": "El rol no haría esa acción: un estudiante de primer semestre no asigna consejeros.",
+    "motivo_secundario": "Depende de un modelo de IA que el equipo tendría que investigar y el Gherkin mezcla inglés.",
+    "justificacion": "Quien asigna consejeros es bienestar o la coordinación, no un estudiante nuevo, por eso V = 1 (el beneficio sí tiene sentido para ese rol). Predecir con IA quién necesita acompañamiento exige investigación previa, E = 1; el escenario tiene datos verificables (T = 2), pero mezcla 'Given/Then' con 'Cuando', G = 1."
+  },
+  {
+    "titulo_hu": "HU-88 Consulta del calendario académico",
+    "hu": "Como docente de catedra quiero ver el calendario academico del periodo en el modulo de periodos academicos que se va a construir mas adelante, para poder ver el calendario academico",
+    "ca": "Escenario: consulta del calendario\nDado que el periodo 2027-1 tiene registradas las fechas de inicio de clases (1 de febrero) y de cierre del primer corte (15 de marzo)\nCuando el docente consulta el calendario académico del periodo 2027-1\nEntonces ve las fechas 1 de febrero 'Inicio de clases' y 15 de marzo 'Cierre primer corte'",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 0,
+    "N": 2,
+    "V": 1,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "C": 2,
+    "G": 2,
+    "errores": [
+      7,
+      11
+    ],
+    "evidencias": [
+      {
+        "error": 7,
+        "donde": "hu",
+        "fragmento": "para poder ver el calendario academico",
+        "sutil": false
+      },
+      {
+        "error": 11,
+        "donde": "hu",
+        "fragmento": "en el modulo de periodos academicos que se va a construir mas adelante",
+        "sutil": true
+      }
+    ],
+    "trampas": [],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "perfil_estudiante": "El que copia la funcionalidad en el 'para' porque no sabe qué poner",
+    "foco_lote": "valor y estimabilidad",
+    "hu_corregida": "Como docente de catedra quiero ver el calendario academico del periodo, para programar mis evaluaciones antes del cierre de cada corte",
+    "motivo_principal": "El beneficio repite la funcionalidad ('ver el calendario... para ver el calendario').",
+    "motivo_secundario": "Depende de un módulo que todavía no existe.",
+    "justificacion": "El 'para' repite el 'quiero', así que no se sabe qué gana el docente: V = 1 (el rol es concreto). Además la HU dice que vive en un módulo que se construirá más adelante, por eso I = 0; los CA son correctos."
+  },
+  {
+    "titulo_hu": "HU-89 Calificación del almuerzo de la cafetería",
+    "hu": "Como administrador de la cafeteria central quiero que los estudiantes califiquen de 1 a 5 el almuerzo del dia despues de comprarlo, para que el equipo de desarrollo tenga datos reales con los cuales probar el sistema",
+    "ca": "Escenario 1: calificación registrada\nDado que el estudiante 2245001 compró el almuerzo del 10 de marzo\nCuando lo califica con 4\nEntonces la calificación promedio del almuerzo del 10 de marzo incluye esa nota\n\nEscenario 2: sin compra\nDado que el estudiante 2245002 no compró almuerzo el 10 de marzo\nCuando intenta calificar el almuerzo de ese día\nEntonces el sistema no le permite calificar",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 1,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "C": 2,
+    "G": 2,
+    "errores": [
+      50
+    ],
+    "evidencias": [
+      {
+        "error": 50,
+        "donde": "hu",
+        "fragmento": "para que el equipo de desarrollo tenga datos reales con los cuales probar el sistema",
+        "sutil": false
+      }
+    ],
+    "trampas": [],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "perfil_estudiante": "El que entiende el formato pero se equivoca en el beneficio",
+    "foco_lote": "valor y estimabilidad",
+    "hu_corregida": "Como administrador de la cafeteria central quiero que los estudiantes califiquen de 1 a 5 el almuerzo del dia despues de comprarlo, para saber que platos gustan menos y ajustar el menu de la semana",
+    "motivo_principal": "El beneficio es para el equipo de desarrollo, no para el administrador de la cafetería.",
+    "motivo_secundario": "",
+    "justificacion": "Casi correcta: rol, funcionalidad y CA están bien, pero el beneficio declarado es tener datos de prueba para el equipo, no algo que gane el administrador. V queda en 1 porque el rol es concreto y el valor real se puede intuir; lo demás está en 2."
+  },
+  {
+    "titulo_hu": "HU-90 Aviso de cierre extraordinario de biblioteca",
+    "hu": "Como auxiliar de biblioteca quiero enviar por WhatsApp un aviso de cierre extraordinario de la biblioteca a los usuarios que tienen libros por devolver ese dia, indicando la nueva fecha de devolucion sin multa, para que no les cobren multa por algo que no depende de ellos",
+    "ca": "Escenario 1: aviso enviado\nDado que la biblioteca cierra el 14 de marzo por mantenimiento y 35 usuarios tienen devoluciones ese día\nCuando el auxiliar envía el aviso de cierre con nueva fecha de devolución 16 de marzo\nEntonces los 35 usuarios reciben el mensaje por WhatsApp y sus préstamos quedan con fecha de devolución 16 de marzo\n\nEscenario 2: usuario sin celular registrado\nDado que el usuario 2034567 tiene devolución el 14 de marzo y no tiene celular registrado\nCuando el auxiliar envía el aviso de cierre\nEntonces su préstamo queda con fecha 16 de marzo y aparece en la lista 'Sin notificar'",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "C": 2,
+    "G": 2,
+    "errores": [],
+    "evidencias": [],
+    "trampas": [
+      "Tecnología que es parte del negocio: 'enviar por WhatsApp'"
+    ],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "perfil_estudiante": "El que sí leyó bien la plantilla y la usa como guía, no como relleno",
+    "foco_lote": "valor y estimabilidad",
+    "hu_corregida": "",
+    "motivo_principal": "Sin errores de calidad: rol concreto, beneficio claro y alcance acotado a los préstamos del día de cierre.",
+    "motivo_secundario": "",
+    "justificacion": "WhatsApp es el canal con que la biblioteca contacta a sus usuarios, no una imposición técnica, así que N = 2. El alcance está limitado (préstamos con devolución ese día) y los escenarios cubren el caso normal y el usuario sin celular; todo en 2."
+  },
+  {
+    "titulo_hu": "HU-91 notificacion cupo",
+    "hu": "q me notifiquen lo del cupo",
+    "ca": "",
+    "tiene_ca": "No",
+    "formato_gherkin": "No",
+    "I": 2,
+    "N": 2,
+    "V": 0,
+    "E": 0,
+    "S": 2,
+    "T": 0,
+    "C": 0,
+    "G": 0,
+    "errores": [
+      3,
+      5,
+      55,
+      29,
+      15
+    ],
+    "evidencias": [
+      {
+        "error": 3,
+        "donde": "hu",
+        "fragmento": "q me notifiquen lo del cupo",
+        "sutil": false
+      },
+      {
+        "error": 5,
+        "donde": "hu",
+        "fragmento": "",
+        "sutil": false
+      },
+      {
+        "error": 55,
+        "donde": "hu",
+        "fragmento": "q me notifiquen lo del cupo",
+        "sutil": false
+      },
+      {
+        "error": 29,
+        "donde": "hu",
+        "fragmento": "lo del cupo",
+        "sutil": false
+      },
+      {
+        "error": 15,
+        "donde": "ca",
+        "fragmento": "",
+        "sutil": false
+      }
+    ],
+    "trampas": [],
+    "ruido_redaccion": [
+      "abreviaturas ('q')",
+      "sin mayúscula inicial"
+    ],
+    "perfil_estudiante": "El apurado que entrega a última hora",
+    "foco_lote": "verificabilidad y Gherkin",
+    "hu_corregida": "Como estudiante en lista de espera del curso de ingles nivel 3 quiero q me notifiquen por correo cuando se libere un cupo en ese curso, para inscribirme antes de q lo tome otro",
+    "motivo_principal": "Sin CA y tan corta que no hay contexto: no se sabe de qué cupo ni para qué.",
+    "motivo_secundario": "Sin rol, sin beneficio y objeto omitido ('lo del cupo').",
+    "justificacion": "HU inservible: seis palabras sin rol, sin beneficio (V = 0) ni CA (T y G en 0). Los topes de los errores 29 y 55 permitirían C y E en 1, pero se ponen en 0 porque 'lo del cupo' puede ser de un curso, una ruta, una residencia o un parqueadero y no hay nada que estimar ni entender."
+  },
+  {
+    "titulo_hu": "HU-92 Aprobación de horas de servicio social",
+    "hu": "Como coordinador de servicio social quiero aprobar las horas de servicio social que reporta cada estudiante con la firma del supervisor de la entidad, para certificar las 80 horas que exige el requisito de grado",
+    "ca": "Escenario 1: aprobación de horas\nDado que el estudiante 2120333 reportó 20 horas en la Fundación Manos Unidas con la firma del supervisor\nCuando el coordinador aprueba el reporte\nEntonces el estudiante queda tranquilo con sus horas\n\nEscenario 2: horas sin firma\nCuando el coordinador revisa un reporte de 10 horas sin firma del supervisor\nEntonces el reporte queda devuelto con el motivo 'Falta firma del supervisor'",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Parcial",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 0,
+    "C": 2,
+    "G": 1,
+    "errores": [
+      57,
+      59
+    ],
+    "evidencias": [
+      {
+        "error": 57,
+        "donde": "ca",
+        "fragmento": "Entonces el estudiante queda tranquilo con sus horas",
+        "sutil": false
+      },
+      {
+        "error": 59,
+        "donde": "ca",
+        "fragmento": "Cuando el coordinador revisa un reporte de 10 horas sin firma del supervisor",
+        "sutil": true
+      }
+    ],
+    "trampas": [],
+    "ruido_redaccion": [],
+    "perfil_estudiante": "El que escribe el primer escenario con cuidado y el segundo en cinco minutos",
+    "foco_lote": "verificabilidad y Gherkin",
+    "hu_corregida": "",
+    "motivo_principal": "El resultado del escenario principal no se puede observar ('queda tranquilo').",
+    "motivo_secundario": "El segundo escenario no tiene 'Dado'.",
+    "justificacion": "Que el estudiante 'quede tranquilo' no se puede comprobar, y es justo el resultado de la aprobación, que es lo que pide la HU: T = 0. El segundo escenario arranca sin estado inicial, lo que junto con lo anterior deja G en 1; la HU en sí está bien."
+  },
+  {
+    "titulo_hu": "HU-93 Inscripción a jornada de vacunación",
+    "hu": "Como estudiante de ciencias de la salud quiero inscribirme en la jornada de vacunacion contra la hepatitis B del campus, eligiendo el turno, para tener el esquema completo antes de empezar las practicas clinicas",
+    "ca": "Escenario 1: inscripción\nDado que soy estudiante de ciencias de la salud\nCuando me inscribo en la jornada de vacunación contra la hepatitis B eligiendo el turno\nEntonces quedo inscrito para tener el esquema completo antes de las prácticas\n\nEscenario 2: inscripción en la jornada\nDado que el estudiante es de ciencias de la salud\nCuando hace la inscripción a la vacunación del campus con su turno\nEntonces queda inscrito en la jornada",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 1,
+    "C": 2,
+    "G": 1,
+    "errores": [
+      16,
+      61
+    ],
+    "evidencias": [
+      {
+        "error": 16,
+        "donde": "ca",
+        "fragmento": "Entonces quedo inscrito para tener el esquema completo antes de las prácticas",
+        "sutil": false
+      },
+      {
+        "error": 61,
+        "donde": "ca",
+        "fragmento": "Escenario 2: inscripción en la jornada",
+        "sutil": true
+      }
+    ],
+    "trampas": [],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "perfil_estudiante": "El que rellena los CA repitiendo la HU para que 'no queden vacíos'",
+    "foco_lote": "verificabilidad y Gherkin",
+    "hu_corregida": "",
+    "motivo_principal": "Los CA copian la HU con otras palabras, sin turnos, cupos ni datos.",
+    "motivo_secundario": "Los dos escenarios prueban lo mismo con distinta redacción.",
+    "justificacion": "El escenario 1 es la HU puesta en Gherkin (incluso repite el beneficio) y el 2 vuelve a decir lo mismo, así que no se prueba ningún caso nuevo: G = 1. T queda en 1 y no en 0 porque 'queda inscrito' sí es observable, aunque sin datos de turno."
+  },
+  {
+    "titulo_hu": "HU-94 Reserva de laboratorio para práctica libre",
+    "hu": "Como estudiante de quimica quiero reservar un puesto en el laboratorio de quimica organica para practica libre, maximo 2 veces por semana y solo si el laboratorio no tiene clase programada en esa franja, para repetir los procedimientos que no me salieron en clase",
+    "ca": "Escenario: reserva de puesto\nDado que el laboratorio de química orgánica tiene 6 puestos libres el miércoles de 2:00 p. m. a 4:00 p. m. y no hay clase programada\nCuando el estudiante 2178456 reserva un puesto para ese miércoles de 2:00 p. m. a 4:00 p. m.\nEntonces la reserva queda confirmada y el laboratorio queda con 5 puestos libres en esa franja",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "C": 2,
+    "G": 1,
+    "errores": [
+      58
+    ],
+    "evidencias": [
+      {
+        "error": 58,
+        "donde": "ca",
+        "fragmento": "Entonces la reserva queda confirmada y el laboratorio queda con 5 puestos libres en esa franja",
+        "sutil": true
+      }
+    ],
+    "trampas": [],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "perfil_estudiante": "El apurado que sí redactó bien la HU pero solo alcanzó a escribir un escenario",
+    "foco_lote": "verificabilidad y Gherkin",
+    "hu_corregida": "",
+    "motivo_principal": "Solo prueba el camino feliz; faltan el tope de 2 reservas semanales y el cruce con clase.",
+    "motivo_secundario": "",
+    "justificacion": "Casi correcta: la HU es clara y el escenario es verificable, pero la HU promete dos restricciones (máximo 2 por semana y no reservar si hay clase) que ningún escenario prueba. Por eso G = 1; T se mantiene en 2 porque lo que se prueba tiene datos concretos."
+  },
+  {
+    "titulo_hu": "HU-95 Carta de motivación para movilidad",
+    "hu": "Como postulante a movilidad internacional quiero subir mi carta de motivacion en PDF a la convocatoria de intercambio y descargarla despues, para comprobar que quedo bien cargada antes del cierre",
+    "ca": "Escenario 1: carga válida\nDado que la convocatoria de intercambio 2027-1 está abierta hasta el 30 de abril\nCuando el postulante 2056789 sube el archivo 'carta_motivacion.pdf' de 800 KB\nEntonces el archivo queda asociado a su postulación y lo puede descargar con el mismo nombre y tamaño\n\nEscenario 2: formato no permitido\nDado que la convocatoria de intercambio 2027-1 está abierta\nCuando el postulante 2056789 intenta subir el archivo 'carta_motivacion.docx'\nEntonces el sistema rechaza el archivo con el mensaje 'Solo se permiten archivos PDF'",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "C": 2,
+    "G": 2,
+    "errores": [],
+    "evidencias": [],
+    "trampas": [
+      "Pronombre con referente evidente: 'subir mi carta... y descargarla despues'",
+      "Tecnología que es parte del negocio: 'en PDF'"
+    ],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "perfil_estudiante": "El apurado que, por suerte, copió bien el ejemplo de clase",
+    "foco_lote": "verificabilidad y Gherkin",
+    "hu_corregida": "",
+    "motivo_principal": "Sin errores de calidad: 'descargarla' apunta a la carta y los escenarios tienen datos y caso de rechazo.",
+    "motivo_secundario": "",
+    "justificacion": "'Descargarla' se refiere sin duda a la carta mencionada en la misma frase, y descargarla es la forma de comprobar la carga, no otro objetivo: C y S quedan en 2. El PDF es el formato que pide la convocatoria y los escenarios son verificables."
+  },
+  {
+    "titulo_hu": "HU-96 Consulta de notas por acudiente",
+    "hu": "Como acudiente registrado de un estudiante menor de edad quiero consultar las notas del corte actual de mi acudido, ingresando de forma segura con verificacion en dos pasos (codigo enviado a mi celular), para hacer seguimiento a su rendimiento academico",
+    "ca": "Escenario 1: consulta exitosa\nDado que el acudiente con cédula 63456789 está registrado para el estudiante 2701234, de 17 años\nCuando ingresa con su contraseña y el código de verificación enviado a su celular\nEntonces ve las notas del primer corte del estudiante 2701234 en sus 6 materias\n\nEscenario 2: código incorrecto\nDado que el acudiente con cédula 63456789 ingresó su contraseña correctamente\nCuando digita un código de verificación incorrecto\nEntonces el sistema no muestra las notas y pide un nuevo código\n\nEscenario 3: estudiante mayor de edad\nDado que el estudiante 2709999 cumplió 18 años\nCuando su acudiente intenta consultar sus notas\nEntonces el sistema niega el acceso con el mensaje 'El estudiante es mayor de edad; requiere su autorización'",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "C": 2,
+    "G": 2,
+    "errores": [],
+    "evidencias": [],
+    "trampas": [
+      "Palabra con cara de vaga pero medida: 'de forma segura con verificacion en dos pasos'",
+      "Rol que suena genérico pero está acotado: 'acudiente registrado de un estudiante menor de edad'"
+    ],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "perfil_estudiante": "El que viene de trabajar en un colegio y conoce bien el rol del acudiente",
+    "foco_lote": "general",
+    "hu_corregida": "",
+    "motivo_principal": "Sin errores de calidad: 'segura' está concretada en verificación en dos pasos y el rol está acotado.",
+    "motivo_secundario": "",
+    "justificacion": "'De forma segura' no es vago porque se define en la misma frase (verificación en dos pasos con código al celular), así que T y C quedan en 2. El rol está acotado al acudiente registrado de un menor y los escenarios cubren éxito, código errado y mayoría de edad."
+  },
+  {
+    "titulo_hu": "HU-97 Reporte de daños en salones",
+    "hu": "Como docente de planta quiero reportar un pupitre o un video beam dañado desde una app movil hecha en Flutter, que se integre con el modulo de inventario de activos fijos que todavia esta en desarrollo",
+    "ca": "Escenario: reporte de daño\nDado que el video beam con placa INV-00456 está asignado al salón 402 del bloque C\nCuando el docente reporta el video beam INV-00456 con la descripción 'No enciende'\nEntonces se crea una orden de mantenimiento para el salón 402 del bloque C con estado 'Abierta'",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 0,
+    "N": 0,
+    "V": 0,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "C": 2,
+    "G": 2,
+    "errores": [
+      11,
+      9,
+      5
+    ],
+    "evidencias": [
+      {
+        "error": 11,
+        "donde": "hu",
+        "fragmento": "que se integre con el modulo de inventario de activos fijos que todavia esta en desarrollo",
+        "sutil": false
+      },
+      {
+        "error": 9,
+        "donde": "hu",
+        "fragmento": "desde una app movil hecha en Flutter",
+        "sutil": false
+      },
+      {
+        "error": 5,
+        "donde": "hu",
+        "fragmento": "",
+        "sutil": true
+      }
+    ],
+    "trampas": [],
+    "ruido_redaccion": [
+      "tildes omitidas",
+      "spanglish ('video beam')"
+    ],
+    "perfil_estudiante": "El que ya decidió la tecnología antes de pensar para qué sirve",
+    "foco_lote": "general",
+    "hu_corregida": "Como docente de planta quiero reportar un pupitre o un video beam dañado del salon donde estoy dictando clase, para que mantenimiento lo repare antes de mi siguiente clase",
+    "motivo_principal": "Depende de un módulo de inventario que todavía está en desarrollo.",
+    "motivo_secundario": "Impone Flutter como tecnología y no tiene beneficio.",
+    "justificacion": "Atarla a un módulo en desarrollo impide entregarla sola (I = 0) y fijar Flutter es imponer la solución (N = 0). La frase termina en la integración y nunca dice para qué reporta el docente, así que V = 0; los CA sí son verificables."
+  },
+  {
+    "titulo_hu": "HU-98 Membresía de club estudiantil",
+    "hu": "Como lider de un club estudiantil quiero gestionar la membresia del club aceptando o rechazando las solicitudes de ingreso de los estudiantes, revisando su programa, semestre, intereses, entre otros, para mantener un grupo comprometido con las actividades del club",
+    "ca": "Escenario 1: aceptar solicitud\nDado que el estudiante 2390011 de Ingeniería Ambiental, 4.º semestre, solicitó ingresar al club 'Astronomía UNI'\nCuando el líder acepta la solicitud\nEntonces el estudiante 2390011 aparece en la lista de miembros del club\n\nEscenario 2: rechazar solicitud\nDado que el estudiante 2390022 solicitó ingresar al club 'Astronomía UNI'\nCuando el líder rechaza la solicitud con el motivo 'Cupo lleno'\nEntonces el estudiante 2390022 recibe el motivo del rechazo y no aparece en la lista de miembros",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 1,
+    "S": 2,
+    "T": 2,
+    "C": 1,
+    "G": 2,
+    "errores": [
+      25
+    ],
+    "evidencias": [
+      {
+        "error": 25,
+        "donde": "hu",
+        "fragmento": "revisando su programa, semestre, intereses, entre otros",
+        "sutil": true
+      }
+    ],
+    "trampas": [
+      "'gestionar' acompañado de la operación concreta: 'gestionar la membresia del club aceptando o rechazando las solicitudes'"
+    ],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "perfil_estudiante": "El que termina las enumeraciones con 'entre otros' por costumbre",
+    "foco_lote": "general",
+    "hu_corregida": "Como lider de un club estudiantil quiero gestionar la membresia del club aceptando o rechazando las solicitudes de ingreso de los estudiantes, revisando su programa, semestre e intereses, para mantener un grupo comprometido con las actividades del club",
+    "motivo_principal": "Lista imprecisa: 'entre otros' deja abierto qué datos revisa el líder.",
+    "motivo_secundario": "",
+    "justificacion": "Casi correcta: 'gestionar' viene con la operación concreta (aceptar o rechazar) y no penaliza. Solo el 'entre otros' deja abierto qué información se muestra del solicitante, lo que baja C y E a 1; el resto está bien."
+  },
+  {
+    "titulo_hu": "HU-99 Permiso de parqueadero vehicular",
+    "hu": "Como funcionario administrativo quiero solicitar el permiso de parqueadero vehicular para el semestre registrando la placa y el modelo de mi carro, para poder entrar al campus en mi vehiculo durante mi jornada laboral",
+    "ca": "Escenario 1: solicitud aprobada\nDado que el funcionario con cédula 91345678 tiene contrato vigente y no tiene permiso de parqueadero en 2027-1\nCuando solicita el permiso registrando la placa ABC123 y el modelo 'Chevrolet Spark 2018'\nEntonces el permiso queda aprobado para la placa ABC123 durante el periodo 2027-1\n\nEscenario 2: placa ya registrada\nDado que la placa ABC123 ya tiene un permiso vigente en 2027-1\nCuando otro funcionario intenta registrarla\nEntonces el sistema rechaza la solicitud con el mensaje 'La placa ya tiene un permiso vigente'\n\nEscenario 3: cupos agotados\nDado que los 250 cupos de parqueadero para funcionarios en 2027-1 ya están asignados\nCuando el funcionario con cédula 91345678 solicita el permiso\nEntonces la solicitud queda en lista de espera en la posición 1",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "C": 2,
+    "G": 2,
+    "errores": [],
+    "evidencias": [],
+    "trampas": [
+      "'y' legítimo entre sustantivos: 'la placa y el modelo de mi carro'",
+      "Varios escenarios del mismo objetivo: aprobación, placa repetida y cupos agotados"
+    ],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "perfil_estudiante": "El funcionario que estudia de noche y escribe la HU pensando en su propio trámite",
+    "foco_lote": "general",
+    "hu_corregida": "",
+    "motivo_principal": "Sin errores de calidad: un objetivo, datos concretos y tres casos del mismo trámite.",
+    "motivo_secundario": "",
+    "justificacion": "'Placa y modelo' son datos de la misma solicitud, no dos funcionalidades, así que S = 2. Los tres escenarios cubren éxito, rechazo y límite del mismo objetivo con datos concretos; todo en 2."
+  },
+  {
+    "titulo_hu": "HU-100 Sugerencia de compra de libros",
+    "hu": "Como docente investigador quiero sugerir la compra de un libro para la biblioteca, con titulo, autor, ISBN y el curso donde lo voy a usar, mediante un formulario en Google Forms conectado a una hoja de Excel, para que mis estudiantes tengan bibliografia actualizada",
+    "ca": "Escenario 1: sugerencia registrada\nDado que el libro con ISBN 978-0-262-04630-5 no está en el catálogo\nCuando el docente envía la sugerencia con el curso 'Aprendizaje Automático'\n¿Entonces le llega al docente la confirmación de que la sugerencia quedó registrada?\n\nEscenario 2: libro ya en catálogo\nDado que el libro con ISBN 978-958-48-7731-2 ya está en el catálogo\nCuando el docente intenta sugerirlo\n¿Entonces el sistema le avisa que ya existe?",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Parcial",
+    "I": 2,
+    "N": 0,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 1,
+    "C": 2,
+    "G": 1,
+    "errores": [
+      9,
+      "'Entonces' redactado como pregunta: no afirma el resultado esperado"
+    ],
+    "evidencias": [
+      {
+        "error": 9,
+        "donde": "hu",
+        "fragmento": "mediante un formulario en Google Forms conectado a una hoja de Excel",
+        "sutil": false
+      },
+      {
+        "error": "'Entonces' redactado como pregunta: no afirma el resultado esperado",
+        "donde": "ca",
+        "fragmento": "¿Entonces le llega al docente la confirmación de que la sugerencia quedó registrada?",
+        "sutil": true
+      }
+    ],
+    "trampas": [],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "perfil_estudiante": "El que resuelve todo con las herramientas de Google que ya usa",
+    "foco_lote": "general",
+    "hu_corregida": "Como docente investigador quiero sugerir la compra de un libro para la biblioteca, con titulo, autor, ISBN y el curso donde lo voy a usar, para que mis estudiantes tengan bibliografia actualizada",
+    "motivo_principal": "Impone la solución (Google Forms conectado a Excel).",
+    "motivo_secundario": "Los 'Entonces' están escritos como preguntas en lugar de resultados esperados (error fuera del catálogo).",
+    "justificacion": "Fijar Google Forms y una hoja de Excel es decidir la herramienta por el equipo, N = 0. Los 'Entonces' en forma de pregunta no afirman qué debe pasar, de modo que el probador no sabe si la respuesta esperada es sí o no: G y T quedan en 1 y no en 0 porque la intención del resultado se adivina."
+  }
+]

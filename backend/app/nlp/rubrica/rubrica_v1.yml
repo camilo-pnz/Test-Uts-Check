@@ -1,0 +1,240 @@
+# ============================================================
+# Rúbrica de evaluación de Historias de Usuario — HU-CHECK UTS
+# Versión: 1.0.0 | Sprint 1
+# ============================================================
+#
+# Basada en:
+#   - Plantilla canónica: "Como <ROL>, quiero <ACCIÓN>, para <BENEFICIO>"
+#   - Criterios INVEST (Independent, Negotiable, Valuable, Estimable,
+#     Small, Testable) simplificados para contexto académico
+#   - Revisión de literatura sobre calidad de HUs en proyectos de software
+#
+# Dimensiones y pesos (suman 100 %):
+#   estructura     30 %  — presencia y orden de ROL · ACCIÓN · BENEFICIO
+#   claridad       25 %  — ausencia de términos vagos y ambigüedad
+#   atomicidad     20 %  — una sola funcionalidad por HU
+#   estimabilidad  15 %  — concreción suficiente para poder estimarla
+#   criterios_ac   10 %  — existencia de criterios de aceptación asociados
+#
+# Severidades:
+#   CRÍTICO  — el defecto invalida la HU; puntuación cae a 0 en la dimensión
+#   MAYOR    — defecto grave que reduce significativamente la puntuación
+#   MENOR    — sugerencia de mejora, descuento leve
+#
+# Bandas de puntuación global:
+#   80–100  Aprobada     ✅
+#   60–79   Revisión     🔶
+#   0–59    Rechazada    ❌
+# ============================================================
+
+version: "1.0.0"
+
+bandas:
+  aprobada:
+    min: 80
+    max: 100
+    etiqueta: "Aprobada"
+    icono: "✅"
+  revision:
+    min: 60
+    max: 79
+    etiqueta: "Requiere revisión"
+    icono: "🔶"
+  rechazada:
+    min: 0
+    max: 59
+    etiqueta: "Rechazada"
+    icono: "❌"
+
+dimensiones:
+  estructura:
+    peso: 0.30
+    descripcion: "Presencia y orden correcto de ROL, ACCIÓN y BENEFICIO"
+    reglas:
+      - id: E001
+        nombre: "Falta el ROL"
+        descripcion: "La HU no declara explícitamente quién realiza la acción."
+        severidad: CRÍTICO
+        descuento: 1.0   # porcentaje de la dimensión que se descuenta (0–1)
+        sugerencia: >
+          Inicia la HU con «Como [rol]» para identificar al actor.
+          Ejemplo: «Como estudiante…»
+      - id: E002
+        nombre: "Falta la ACCIÓN"
+        descripcion: "La HU no expresa qué quiere hacer el usuario."
+        severidad: CRÍTICO
+        descuento: 1.0
+        sugerencia: >
+          Incluye un verbo en infinitivo precedido de «quiero» o «necesito».
+          Ejemplo: «…quiero subir mi tarea…»
+      - id: E003
+        nombre: "Falta el BENEFICIO"
+        descripcion: "La HU no justifica para qué se requiere la funcionalidad."
+        severidad: MAYOR
+        descuento: 0.50
+        sugerencia: >
+          Agrega la cláusula «para [beneficio]» al final de la HU.
+          Ejemplo: «…para que el profesor la revise a tiempo.»
+      - id: E004
+        nombre: "Orden incorrecto"
+        descripcion: "Los elementos ROL·ACCIÓN·BENEFICIO no siguen la secuencia canónica."
+        severidad: MENOR
+        descuento: 0.20
+        sugerencia: >
+          Reorganiza la HU en el orden: Como [ROL], quiero [ACCIÓN], para [BENEFICIO].
+
+  claridad:
+    peso: 0.25
+    descripcion: "Ausencia de términos vagos, ambigüedad y lenguaje impreciso"
+    reglas:
+      - id: C001
+        nombre: "Término vago detectado"
+        descripcion: >
+          Se encontraron palabras o frases que no permiten entender exactamente
+          qué se necesita (p. ej. «rápido», «fácil», «adecuado», «mejor»).
+        severidad: MAYOR
+        descuento: 0.30  # por cada término vago encontrado (máx 1.0)
+        sugerencia: >
+          Reemplaza el término vago con un criterio medible.
+          Ejemplo: «rápido» → «en menos de 3 segundos».
+      - id: C002
+        nombre: "Pronombre ambiguo"
+        descripcion: "Uso de «él», «ella», «ellos», «esto», «eso» sin referente claro."
+        severidad: MENOR
+        descuento: 0.20
+        sugerencia: >
+          Sustituye el pronombre por el sustantivo al que se refiere.
+      - id: C003
+        nombre: "Negación doble o condición compleja"
+        descripcion: "La HU incluye negaciones encadenadas o condiciones difíciles de interpretar."
+        severidad: MAYOR
+        descuento: 0.40
+        sugerencia: >
+          Reformula la HU en términos positivos y directos, dividiendo si es necesario.
+
+  atomicidad:
+    peso: 0.20
+    descripcion: "Una sola funcionalidad por historia de usuario"
+    reglas:
+      - id: A001
+        nombre: "Historia compuesta detectada"
+        descripcion: >
+          La HU describe más de una funcionalidad o caso de uso, lo que
+          impide estimarla y priorizarla de forma independiente.
+        severidad: MAYOR
+        descuento: 0.60
+        sugerencia: >
+          Divide la HU en varias historias independientes, una por funcionalidad.
+      - id: A002
+        nombre: "Conector de conjunción sospechoso"
+        descripcion: >
+          Se detectaron conectores («y además», «también», «así como») que
+          pueden indicar más de una funcionalidad.
+        severidad: MENOR
+        descuento: 0.25
+        sugerencia: >
+          Revisa si el conector une dos funcionalidades distintas; de ser así, sepáralas.
+
+  estimabilidad:
+    peso: 0.15
+    descripcion: "Concreción suficiente para estimar el esfuerzo"
+    reglas:
+      - id: EST001
+        nombre: "HU demasiado corta"
+        descripcion: "La HU tiene menos de 10 palabras; probablemente falta contexto."
+        severidad: MENOR
+        descuento: 0.30
+        sugerencia: >
+          Amplía la descripción con el contexto necesario para que el equipo
+          pueda entender y estimar el esfuerzo.
+      - id: EST002
+        nombre: "Sin sustantivos de dominio"
+        descripcion: >
+          La HU carece de sustantivos que identifiquen entidades del sistema
+          (p. ej. «tarea», «calificación», «proyecto», «reporte»).
+        severidad: MENOR
+        descuento: 0.20
+        sugerencia: >
+          Menciona explícitamente las entidades del sistema involucradas.
+
+  criterios_ac:
+    peso: 0.10
+    descripcion: "Existencia de criterios de aceptación"
+    reglas:
+      - id: CA001
+        nombre: "Sin criterios de aceptación"
+        descripcion: "No se detectaron criterios de aceptación en formato Dado/Cuando/Entonces ni en lista."
+        severidad: MAYOR
+        descuento: 1.0
+        sugerencia: >
+          Agrega al menos un criterio de aceptación.
+          Ejemplo:
+            Dado que soy un estudiante autenticado,
+            Cuando subo un archivo de tarea,
+            Entonces el sistema confirma la carga y notifica al profesor.
+
+# ─── Listas de términos ────────────────────────────────────────────────────
+terminos_vagos:
+  - rápido
+  - rápidamente
+  - fácil
+  - fácilmente
+  - eficiente
+  - eficientemente
+  - adecuado
+  - adecuadamente
+  - bueno
+  - mejor
+  - óptimo
+  - óptimamente
+  - apropiado
+  - apropiadamente
+  - suficiente
+  - suficientemente
+  - razonable
+  - razonablemente
+  - intuitivo
+  - amigable
+  - user-friendly
+  - simple
+  - sencillo
+  - robusto
+  - escalable
+  - flexible
+  - algunos
+  - varios
+  - muchos
+  - pocos
+  - "de vez en cuando"
+  - pronto
+  - rápidez
+
+patrones_rol:
+  # Patrones que inician una HU con el rol del usuario
+  - "como [TOKEN]"
+  - "en calidad de"
+  - "siendo [TOKEN]"
+
+conectores_composicion:
+  # Frases que pueden indicar más de una funcionalidad
+  - "y también"
+  - "y además"
+  - "así como"
+  - "al mismo tiempo"
+  - "igualmente"
+  - "de igual manera"
+  - "por otro lado"
+  - "asimismo"
+
+indicadores_criterios_ac:
+  # Patrones que sugieren presencia de criterios de aceptación
+  - "dado que"
+  - "dado"
+  - "cuando"
+  - "entonces"
+  - "criterio"
+  - "criterios"
+  - "se espera"
+  - "debe"
+  - "debería"
+  - "verificar que"

@@ -1,0 +1,44 @@
+# Propuesta de reglas S12 (NO ACTIVA). Ver AVANCE_CORRECCIONES.txt, entrada S12.
+#
+# Detectan HU que engañan al motor: criterios con forma Dado/Cuando/Entonces pero sin
+# contenido verificable y palabras repetidas seguidas. Las señales ya existen en el código
+# (gherkin.criterio_sin_contenido, evaluator.palabras_repetidas_seguidas) y las reglas se
+# emiten solo si la rúbrica activa las define, así que este archivo no cambia nada por sí solo.
+#
+# Medición sobre las 600 HU del Gold Standard (rúbrica v3 frente a v3 + estas reglas):
+#   v1   MAE 4.754 -> 4.714   banda 82.3 % -> 82.3 %   1 HU cambia (más cerca del juicio humano)
+#   v2   MAE 6.641 -> 6.581   banda 83.3 % -> 83.3 %   2 HU cambian (más cerca del juicio humano)
+#   test MAE 6.638 -> 6.588   banda 81.7 % -> 81.7 %   0 falsos positivos
+# Para activarlas: copiar cada regla a su dimensión en la rúbrica activa y seguir el
+# procedimiento de CLAUDE.md (tope de catálogo y reajuste con scripts/calibrar_rubrica.py).
+dimensiones:
+  criterios_ac:
+    reglas:
+    - id: CA016
+      nombre: Criterios Gherkin sin contenido
+      descripcion: Todos los escenarios tienen la forma Dado/Cuando/Entonces pero no dicen qué se comprueba.
+      severidad: CRÍTICO
+      topes:
+        G: 0
+        T: 0
+      descuento: 1.0
+      sugerencia: Escribe en cada cláusula el estado, la acción y el resultado observable concretos.
+    - id: CA017
+      nombre: Escenario Gherkin sin contenido
+      descripcion: Algún escenario tiene la forma Dado/Cuando/Entonces pero no dice qué se comprueba.
+      severidad: MAYOR
+      topes:
+        G: 1
+        T: 1
+      descuento: 0.5
+      sugerencia: Completa o elimina el escenario vacío.
+  claridad:
+    reglas:
+    - id: C017
+      nombre: Palabras repetidas seguidas
+      descripcion: La HU repite palabras seguidas que no aportan contenido.
+      severidad: MENOR
+      topes:
+        C: 1
+      descuento: 0.25
+      sugerencia: Elimina las repeticiones y redacta la HU una sola vez.

@@ -1,0 +1,573 @@
+@import url('https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700;800&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==========================================================================
+   Nombres anteriores de los tokens (--uts-*): hoy son alias de los tokens del
+   tema, así las vistas que todavía los usan respetan claro, oscuro y contraste.
+   ========================================================================== */
+:root {
+  --uts-papel:         var(--papel);
+  --uts-blanco:        var(--hoja);
+  --uts-arena:         var(--linea);
+  --uts-beige:         var(--hueco);
+  --uts-verde-oscuro:  var(--tinta);
+  --uts-verde-escudo:  var(--enlace);
+  --uts-verde-limon:   var(--limon);
+  --uts-tinta:         var(--tinta);
+  --uts-gris:          var(--tinta-suave);
+  --uts-gris-suave:    var(--tinta-suave);
+  --uts-apagado:       var(--tinta-suave);
+  --uts-borde:         var(--linea-fuerte);
+
+  --color-bg:      var(--papel);
+  --color-surface: var(--hoja);
+  --color-card:    var(--hoja);
+  --color-border:  var(--linea);
+  --color-primary: var(--enlace);
+  --color-accent:  var(--limon);
+  --color-text:    var(--tinta);
+  --color-muted:   var(--tinta-suave);
+}
+
+/* ==========================================================================
+   Identidad institucional UTS: tokens de los tres temas
+   Colores tomados de uts.edu.co. Oscuro (verdes UTS) con data-theme="oscuro",
+   que es el tema por defecto; claro sin el atributo; alto contraste con la
+   clase .high-contrast. Las vistas que aún no se migran viven en .legacy-dark.
+   ========================================================================== */
+:root {
+  --papel:              #FBF8F3;
+  --hoja:               #FFFFFF;
+  --hueco:              #EFE7D9;
+  --linea:              #E3D8C3;
+  --linea-fuerte:       #8C816A;
+  --tinta:              #1A1413;
+  --tinta-suave:        #5C5648;
+  --tinta-tenue:        #5C5648;
+  --cabecera:           #FFFFFF;
+  --pie:                #132F20;
+  --bosque:             #132F20;
+  --bosque-hondo:       #34531F;
+  --sobre-bosque:       #FFFFFF;
+  --sobre-bosque-suave: #D9E2BF;
+  --accion:             #34531F;
+  --accion-hover:       #132F20;
+  --sobre-accion:       #FFFFFF;
+  --enlace:             #34531F;
+  --limon:              #C3D730;
+  --sobre-limon:        #132F20;
+  --foco:               #34531F;
+  --terracota:          #6D100A;
+  --terracota-fondo:    #F2C9C6;
+  --oliva:              #34531F;
+  --oliva-fondo:        #EAF0C4;
+  --ocre:               #7A5200;
+  --ocre-fondo:         #F8E9D4;
+  --arcilla:            #6D100A;
+  --arcilla-fondo:      #F2C9C6;
+  --marca-1:            rgba(195,215,48, 0.8);
+  --marca-2:            rgba(246, 194, 107, 0.8);
+  --marca-3:            rgba(150, 205, 160, 0.8);
+  --sobre-marca:        #1A1413;
+  --zona-1:             #F2C9C6;
+  --zona-2:             #F8E9D4;
+  --zona-3:             #EAF0C4;
+  --velo:               rgba(19, 47, 32, 0.5);
+  --sombra-tarjeta:     0 1px 2px rgba(26, 20, 19, 0.05), 0 12px 28px -18px rgba(26, 20, 19, 0.32);
+  --grosor-borde:       1px;
+  --escala:             1;
+  color-scheme: light;
+}
+
+:root[data-theme='oscuro'] {
+  --papel:              #0E1A13;
+  --hoja:               #14251B;
+  --hueco:              #1E3326;
+  --linea:              #27402F;
+  --linea-fuerte:       #6F8574;
+  --tinta:              #F1F4E4;
+  --tinta-suave:        #B7C2A8;
+  --tinta-tenue:        #B7C2A8;
+  --cabecera:           #0A130E;
+  --pie:                #0A130E;
+  --bosque:             #C3D730;
+  --bosque-hondo:       #D8E85A;
+  --sobre-bosque:       #132F20;
+  --sobre-bosque-suave: #D9E2BF;
+  --accion:             #C3D730;
+  --accion-hover:       #D8E85A;
+  --sobre-accion:       #132F20;
+  --enlace:             #C3D730;
+  --foco:               #E3F068;
+  --terracota:          #FF9B90;
+  --terracota-fondo:    #3B1512;
+  --oliva:              #C3D730;
+  --oliva-fondo:        #26380F;
+  --ocre:               #F6C26B;
+  --ocre-fondo:         #3A2C10;
+  --arcilla:            #FF9B90;
+  --arcilla-fondo:      #3B1512;
+  --marca-1:            rgba(195,215,48, 0.9);
+  --marca-2:            rgba(242, 184, 75, 0.9);
+  --marca-3:            rgba(143, 211, 162, 0.9);
+  --zona-1:             #8A3A33;
+  --zona-2:             #8F6A1E;
+  --zona-3:             #6E8A1E;
+  --velo:               rgba(0, 0, 0, 0.65);
+  --sombra-tarjeta:     0 1px 2px rgba(0, 0, 0, 0.3), 0 14px 30px -18px rgba(0, 0, 0, 0.7);
+  color-scheme: dark;
+}
+
+:root.high-contrast {
+  --papel:              #000000;
+  --hoja:               #000000;
+  --hueco:              #1A1A1A;
+  --linea:              #FFFFFF;
+  --linea-fuerte:       #FFFFFF;
+  --tinta:              #FFFFFF;
+  --tinta-suave:        #FFFFFF;
+  --tinta-tenue:        #FFFFFF;
+  --cabecera:           #000000;
+  --pie:                #000000;
+  --bosque:             #FFEB3B;
+  --bosque-hondo:       #FFFFFF;
+  --sobre-bosque:       #000000;
+  --sobre-bosque-suave: #FFFFFF;
+  --accion:             #FFFFFF;
+  --accion-hover:       #FFEB3B;
+  --sobre-accion:       #000000;
+  --enlace:             #FFEB3B;
+  --limon:              #FFEB3B;
+  --sobre-limon:        #000000;
+  --foco:               #FFEB3B;
+  --terracota:          #FFEB3B;
+  --terracota-fondo:    #000000;
+  --oliva:              #FFFFFF;
+  --oliva-fondo:        #000000;
+  --ocre:               #FFFFFF;
+  --ocre-fondo:         #000000;
+  --arcilla:            #FFFFFF;
+  --arcilla-fondo:      #000000;
+  --marca-1:            #FFEB3B;
+  --marca-2:            #FFEB3B;
+  --marca-3:            #FFEB3B;
+  --sobre-marca:        #000000;
+  --zona-1:             #000000;
+  --zona-2:             #000000;
+  --zona-3:             #000000;
+  --velo:               rgba(0, 0, 0, 0.85);
+  --sombra-tarjeta:     none;
+  --grosor-borde:       2px;
+  color-scheme: dark;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* El tamaño del texto se ajusta desde el botón de accesibilidad */
+  font-size: calc(100% * var(--escala));
+  background-color: var(--papel);
+  color: var(--tinta);
+}
+
+body {
+  margin: 0;
+  font-family: 'Source Sans 3', 'Segoe UI', system-ui, sans-serif;
+  font-variant-numeric: lining-nums;
+  /* Raleway trae numerales antiguos por defecto; se fuerzan los alineados
+     también donde una utilidad como tabular-nums pisa font-variant-numeric */
+  font-feature-settings: 'lnum' 1;
+  background-color: var(--papel);
+  color: var(--tinta);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Raleway', 'Trebuchet MS', system-ui, sans-serif;
+  color: var(--tinta);
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+textarea.campo {
+  field-sizing: content;
+}
+
+::selection {
+  background-color: var(--bosque);
+  color: var(--sobre-bosque);
+}
+
+/* Vistas que aún conservan la estructura anterior: ya usan los tokens del tema */
+.legacy-dark {
+  color: var(--tinta);
+}
+
+/* Rótulo pequeño en mayúsculas de las vistas anteriores */
+.uts-cejilla {
+  font-family: 'Raleway', 'Trebuchet MS', system-ui, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--tinta-suave);
+}
+
+@layer components {
+  /* ─── Clases anteriores (card, btn-*, input, badge-*) sobre los tokens ─── */
+  .card,
+  .glass,
+  .glass-card {
+    background-color: var(--hoja);
+    border: var(--grosor-borde) solid var(--linea);
+    color: var(--tinta);
+    border-radius: 16px;
+    box-shadow: var(--sombra-tarjeta);
+  }
+  .glass-card {
+    padding: 1.5rem;
+  }
+  .card-hover {
+    @apply card cursor-pointer;
+    transition: border-color 200ms ease-out;
+  }
+  .card-hover:hover {
+    border-color: var(--enlace);
+  }
+
+  .btn-primary,
+  .btn-limon {
+    @apply inline-flex items-center justify-center gap-2 rounded-[10px] px-5 py-2.5
+           font-heading text-sm font-bold
+           disabled:cursor-not-allowed disabled:opacity-50;
+    background-color: var(--accion);
+    border: var(--grosor-borde) solid var(--accion);
+    color: var(--sobre-accion);
+    transition: background-color 200ms ease-out, border-color 200ms ease-out;
+  }
+  .btn-primary:hover:not(:disabled),
+  .btn-limon:hover:not(:disabled) {
+    background-color: var(--accion-hover);
+    border-color: var(--accion-hover);
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-[10px] px-5 py-2.5
+           font-heading text-sm font-bold
+           disabled:cursor-not-allowed disabled:opacity-50;
+    background-color: transparent;
+    border: var(--grosor-borde) solid var(--linea-fuerte);
+    color: var(--tinta);
+    transition: border-color 200ms ease-out, color 200ms ease-out;
+  }
+  .btn-secondary:hover:not(:disabled) {
+    border-color: var(--enlace);
+    color: var(--enlace);
+  }
+
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-[10px] px-4 py-2
+           font-heading text-sm font-bold;
+    background-color: var(--arcilla-fondo);
+    border: var(--grosor-borde) solid var(--arcilla);
+    color: var(--arcilla);
+  }
+
+  .btn-sm {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-lg px-3 py-1.5
+           font-heading text-[0.8125rem] font-bold;
+    background-color: transparent;
+    border: var(--grosor-borde) solid var(--linea-fuerte);
+    color: var(--tinta);
+    transition: border-color 200ms ease-out, color 200ms ease-out;
+  }
+  .btn-sm:hover {
+    border-color: var(--enlace);
+    color: var(--enlace);
+  }
+
+  .input {
+    @apply w-full rounded-[10px] px-4 py-2.5 text-[0.9375rem];
+    background-color: var(--hoja);
+    border: var(--grosor-borde) solid var(--linea-fuerte);
+    color: var(--tinta);
+    caret-color: var(--enlace);
+    transition: border-color 200ms ease-out;
+  }
+  .input::placeholder {
+    color: var(--tinta-suave);
+  }
+  .input:hover {
+    border-color: var(--enlace);
+  }
+  .input:focus {
+    outline: 2px solid var(--foco);
+    outline-offset: 2px;
+    border-color: var(--enlace);
+  }
+  .textarea {
+    @apply input resize-none leading-relaxed;
+  }
+
+  .label {
+    @apply mb-2 block font-heading text-sm font-bold;
+    color: var(--tinta);
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-heading text-xs font-bold;
+  }
+  .badge-approved { background-color: var(--oliva-fondo); color: var(--oliva); border: var(--grosor-borde) solid currentColor; }
+  .badge-review   { background-color: var(--ocre-fondo); color: var(--ocre); border: var(--grosor-borde) solid currentColor; }
+  .badge-rejected,
+  .badge-critical { background-color: var(--arcilla-fondo); color: var(--arcilla); border: var(--grosor-borde) solid currentColor; }
+  .badge-mayor    { background-color: var(--ocre-fondo); color: var(--ocre); border: var(--grosor-borde) solid currentColor; }
+  .badge-draft,
+  .badge-menor    { background-color: var(--hueco); color: var(--tinta); border: var(--grosor-borde) solid var(--linea-fuerte); }
+  .badge-acreditacion,
+  .uts-badge-acreditacion {
+    @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-heading text-xs font-bold;
+    background-color: var(--hueco);
+    color: var(--tinta);
+    border: var(--grosor-borde) solid var(--linea-fuerte);
+  }
+
+  .score-bar {
+    height: 0.625rem;
+    border-radius: 9999px;
+    background-color: var(--hueco);
+    overflow: hidden;
+  }
+  .score-bar-fill {
+    height: 100%;
+    border-radius: 9999px;
+    background-color: var(--enlace);
+    transition: width 0.7s ease-out;
+  }
+}
+
+@layer components {
+  /* ─── Identidad UTS: controles ─────────────────────────────────────── */
+  .boton {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 whitespace-nowrap
+           rounded-[10px] px-5 py-2.5 font-heading text-[0.9375rem] font-bold leading-none
+           disabled:cursor-not-allowed disabled:opacity-50;
+    border: var(--grosor-borde) solid transparent;
+    transition: background-color 200ms ease-out, border-color 200ms ease-out,
+      color 200ms ease-out, transform 150ms ease-out;
+  }
+  .boton-primario:active:not(:disabled),
+  .boton-secundario:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+  .boton-primario {
+    @apply boton;
+    background-color: var(--accion);
+    border-color: var(--accion);
+    color: var(--sobre-accion);
+  }
+  .boton-primario:hover:not(:disabled) {
+    background-color: var(--accion-hover);
+    border-color: var(--accion-hover);
+  }
+  .boton-secundario {
+    @apply boton;
+    background-color: transparent;
+    border-color: var(--linea-fuerte);
+    color: var(--tinta);
+  }
+  .boton-secundario:hover:not(:disabled) {
+    border-color: var(--enlace);
+    color: var(--enlace);
+  }
+  .boton-quieto {
+    @apply boton;
+    color: var(--tinta-suave);
+  }
+  .boton-quieto:hover:not(:disabled) {
+    color: var(--enlace);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* Superficie de contenido: historia, resultado y paneles */
+  .tarjeta {
+    background-color: var(--hoja);
+    border: var(--grosor-borde) solid var(--linea);
+    border-radius: 16px;
+    box-shadow: var(--sombra-tarjeta);
+  }
+
+  /* Ejemplos de un clic */
+  .ficha {
+    @apply inline-flex min-h-[38px] items-center rounded-full px-4 font-heading text-sm font-semibold;
+    background-color: var(--papel);
+    border: var(--grosor-borde) solid var(--linea-fuerte);
+    color: var(--tinta);
+    transition: border-color 200ms ease-out, color 200ms ease-out;
+  }
+  .ficha:hover {
+    border-color: var(--enlace);
+    color: var(--enlace);
+  }
+  .ficha[aria-pressed='true'] {
+    background-color: var(--bosque);
+    border-color: var(--bosque);
+    color: var(--sobre-bosque);
+  }
+
+  /* Marcatextos sobre la historia: quién, qué y para qué */
+  .marca {
+    padding: 2px 3px;
+    border-radius: 3px;
+    color: var(--sobre-marca);
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+  .marca-1 { background-color: var(--marca-1); }
+  .marca-2 { background-color: var(--marca-2); }
+  .marca-3 { background-color: var(--marca-3); }
+
+  .campo {
+    @apply w-full rounded-[10px] px-4 py-3 text-base;
+    background-color: var(--hoja);
+    border: var(--grosor-borde) solid var(--linea-fuerte);
+    color: var(--tinta);
+    caret-color: var(--enlace);
+    transition: border-color 200ms ease-out, box-shadow 200ms ease-out;
+  }
+  .campo::placeholder {
+    color: var(--tinta-tenue);
+  }
+  .campo:hover {
+    border-color: var(--enlace);
+  }
+  .campo:focus {
+    outline: 2px solid var(--foco);
+    outline-offset: 2px;
+    border-color: var(--enlace);
+  }
+
+  .rotulo {
+    @apply mb-2 block font-heading text-sm font-bold;
+    color: var(--tinta);
+  }
+
+  /* Selector segmentado (grupo de radios) */
+  .segmento {
+    @apply inline-flex overflow-hidden rounded-[10px];
+    border: var(--grosor-borde) solid var(--linea-fuerte);
+  }
+  .segmento-opcion {
+    @apply min-h-[42px] whitespace-nowrap px-3 font-heading text-sm font-semibold sm:px-4;
+    background-color: var(--hoja);
+    color: var(--tinta-suave);
+    transition: background-color 200ms ease-out, color 200ms ease-out;
+  }
+  .segmento-opcion + .segmento-opcion {
+    border-left: var(--grosor-borde) solid var(--linea-fuerte);
+  }
+  .segmento-opcion:hover {
+    color: var(--tinta);
+  }
+  .segmento-opcion[aria-checked='true'] {
+    background-color: var(--bosque);
+    color: var(--sobre-bosque);
+  }
+}
+
+/* El veredicto «se asienta» una sola vez al llegar el resultado */
+@keyframes asentar {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animar-asentar { animation: asentar 400ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+@keyframes leer {
+  from { transform: translateX(-100%); }
+  to   { transform: translateX(350%); }
+}
+.animar-leer { animation: leer 1.6s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .animar-asentar, .animar-leer { animation: none; }
+}
+
+/* Animaciones */
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(195, 215, 48, 0.4); }
+  50%       { box-shadow: 0 0 0 8px rgba(195, 215, 48, 0); }
+}
+@keyframes slide-in {
+  from { transform: translateX(-8px); opacity: 0; }
+  to   { transform: translateX(0);    opacity: 1; }
+}
+
+.animate-fade-in-up { animation: fade-in-up .4s ease-out both; }
+.animate-fade-in    { animation: fade-in    .25s ease-out both; }
+.animate-pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
+.animate-slide-in   { animation: slide-in   .3s ease-out both; }
+
+/* Barra de desplazamiento con los tonos del tema */
+html { scrollbar-color: var(--linea-fuerte) transparent; }
+::-webkit-scrollbar       { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--linea-fuerte); border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: var(--tinta-tenue); }
+
+/* Foco accesible institucional */
+:where( a, button, input, select, textarea, summary ):focus-visible {
+  outline: 2px solid var(--foco);
+  outline-offset: 2px;
+}
+
+/* ─── Modo Alto Contraste: refuerzos sobre los tokens ───────────────────── */
+.high-contrast button,
+.high-contrast input,
+.high-contrast textarea,
+.high-contrast select {
+  border-width: 2px;
+}
+.high-contrast :focus-visible {
+  outline: 3px solid #FFEB3B !important;
+  outline-offset: 2px !important;
+}
+
+/* Alto contraste: lo seleccionado se invierte, para no depender del color */
+.high-contrast .segmento-opcion[aria-checked='true'],
+.high-contrast [aria-pressed='true'] {
+  background-color: #FFEB3B !important;
+  color: #000000 !important;
+}
+.high-contrast .marca,
+.high-contrast .marca span {
+  color: #000000 !important;
+}
+/* El logo institucional es gris sobre transparente: en alto contraste va en blanco */
+.high-contrast .logo-uts {
+  filter: brightness(0) invert(1);
+}
+
+/* Alto contraste: el número del plan va en negro sobre amarillo */
+.high-contrast .bg-limon {
+  color: #000000 !important;
+}

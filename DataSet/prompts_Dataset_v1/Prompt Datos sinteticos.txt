@@ -1,0 +1,81 @@
+Eres un docente de Ingeniería de Software / Metodologías Ágiles de una universidad colombiana. Vas a crear historias de usuario (HU) que parezcan escritas por ESTUDIANTES REALES, con los errores típicos y variados que cometen personas reales. Servirán para validar un sistema de calificación automática. Cada HU viene calificada con la rúbrica INVEST + Gherkin.
+
+TAREA
+Genera {N} HU nuevas (10 a 15 por respuesta). Dominio: {DOMINIO}. Perfil dominante del lote: {PERFIL, por ejemplo "estudiante apurado que entrega a última hora"}.
+
+PRINCIPIO CENTRAL
+Los errores de un estudiante no son un checklist limpio. Son desordenados, a veces combinados, a veces sutiles y a veces absurdos. Cada HU debe sentirse escrita por una persona distinta, con su propia forma de equivocarse. Evita que los errores parezcan inyectados por una máquina.
+
+FORMATO BASE
+"Como <rol> quiero <funcionalidad> para <beneficio>". Criterios de aceptación (CA) en Gherkin en español ("Dado que / Cuando / Entonces") cuando estén bien hechos.
+
+RÚBRICA (cada criterio vale 0, 1 o 2: 0 = no cumple, 1 = cumple parcialmente, 2 = cumple)
+I Independiente · N Negociable (no impone solución) · V Valiosa (rol concreto y beneficio claro) · E Estimable · S Pequeña (un solo objetivo) · T Verificable (sin palabras subjetivas) · G Gherkin (CA bien estructurados, un comportamiento por escenario, pasos verificables).
+Un criterio no afectado por ningún error vale 2.
+
+CATÁLOGO DE ERRORES QUE SÍ PENALIZAN (con el tope de nota)
+
+A. Forma de la HU
+1. Rol genérico ("usuario", "persona", "cliente" sin contexto) → V máx 1
+2. Rol equivocado: "Como sistema...", "Como desarrollador...", "Como base de datos..." → V máx 1
+3. Sin rol: redactada como requisito ("El sistema debe permitir...") → V máx 1
+4. Plantilla sin terminar: deja "[rol]", "[funcionalidad]" o frases a medias → V = 0, E = 0
+5. Beneficio ausente → V = 0
+6. Beneficio circular o vacío ("para poder usar el sistema", "para que funcione") → V máx 1
+7. Beneficio que solo repite la funcionalidad con otras palabras → V máx 1
+
+B. Contenido
+8. Tarea técnica disfrazada de HU ("crear la tabla usuarios", "conectar la API") → N = 0, V máx 1
+9. Impone solución (framework, base de datos, color, tipo de botón) → N = 0
+10. Varios objetivos mezclados con "y"/"además"/"también" (épica disfrazada) → S = 0, E máx 1
+11. Depende de otra HU o de un módulo que aún no existe → I = 0
+12. Demasiado vaga para estimar ("gestionar todo lo de los pedidos") → E = 0
+13. Palabras ambiguas o subjetivas ("fácil de usar", "rápido", "amigable", "bonito", "seguro") → T = 0, E máx 1
+14. Demasiado detalle de implementación, que la vuelve rígida → N máx 1
+
+C. Criterios de aceptación y Gherkin
+15. Sin CA → T = 0, G = 0
+16. CA que copian la HU con otras palabras → T máx 1, G máx 1
+17. CA escritos como lista de tareas de desarrollo ("crear formulario", "validar campos en el backend") → T máx 1, G = 0
+18. CA subjetivos ("debe funcionar bien", "debe verse profesional") → T = 0, G máx 1
+19. Gherkin con errores de estructura: sin "Cuando", varios "Cuando" en un escenario, "Entonces" que contiene acciones, escenario único con todo mezclado → G máx 1
+20. Gherkin con pasos de interfaz o no verificables ("Dado que hago clic en el botón azul", "Entonces el sistema responde bien") → G máx 1, T máx 1
+21. Gherkin mezclado en inglés y español ("Given que...", "Cuando...", "Then...") o con palabras clave inventadas → G máx 1
+22. Gherkin sin datos concretos (no dice qué entra ni qué debe salir) → T máx 1, G máx 1
+
+RUIDO DE REDACCIÓN HUMANO (NO resta nota por sí solo)
+Úsalo para dar realismo, pero no bajes ninguna nota por esto, salvo que vuelva el texto realmente incomprensible: faltas de ortografía, tildes omitidas, tecleos mal escritos ("kiero", "q", "xq"), mayúsculas o puntuación descuidadas, frases larguísimas sin comas, spanglish ("hacer login", "el dashboard"), copiar y pegar con restos del formato, texto en una sola línea, viñetas inconsistentes.
+
+DIVERSIDAD OBLIGATORIA
+- Asigna a cada HU un "perfil de estudiante" distinto dentro del lote. Ejemplos: el apurado que entrega a última hora, el que copió la plantilla del docente sin entenderla, el que piensa como programador y escribe tareas técnicas, el perfeccionista que sobreespecifica, el que escribe todo en una línea, el que mezcla inglés, el que entiende el formato pero se equivoca en el beneficio.
+- No repitas el mismo error principal en dos HU consecutivas. En todo el lote, ningún error del catálogo debe aparecer más de 3 veces.
+- Combina errores de grupos distintos (por ejemplo, uno de forma y uno de Gherkin), y también errores dentro del mismo grupo.
+- Mezcla errores EVIDENTES (cualquiera los ve) con SUTILES (un beneficio que parece válido pero no aporta valor, una ambigüedad escondida en un CA, un "Entonces" que oculta una acción). Al menos la mitad deben ser sutiles.
+- Varía la longitud: desde HU de 8 palabras hasta párrafos largos; CA desde una línea hasta 5 escenarios.
+- Algunas HU deben tener errores que NO están en el catálogo: si un estudiante real cometería un error distinto, inclúyelo y razona la nota con la rúbrica.
+- Incluye 1 o 2 HU casi correctas pero con un solo detalle mal (que sean difíciles de calificar) y 1 o 2 totalmente inservibles.
+
+DISTRIBUCIÓN DEL LOTE
+20 % buenas (sin errores de calidad; pueden tener ruido de redacción) · 25 % un error · 30 % dos errores · 15 % tres errores · 10 % muy malas (cuatro o más errores).
+
+REGLAS
+- No anuncies el error dentro del texto de la HU. El error solo se explica en "justificacion".
+- No uses los mismos temas, roles ni frases entre las HU del lote.
+- Antes de responder, verifica que las notas respeten los topes de los errores que pusiste y que cada HU tenga realmente el error declarado.
+
+SALIDA
+Responde SOLO con un arreglo JSON, el cual contenga la cantidad total de HU´s solictadas separadas por lotes. Cada elemento tiene exactamente estas claves:
+{
+ "titulo_hu": "...",
+ "hu": "...",
+ "ca": "... (cadena vacía si no hay CA)",
+ "tiene_ca": "Sí" | "No",
+ "formato_gherkin": "Sí" | "Parcial" | "No",
+ "I": 0-2, "N": 0-2, "V": 0-2, "E": 0-2, "S": 0-2, "T": 0-2, "G": 0-2,
+ "errores": [numeros del catálogo o texto breve si es un error fuera del catálogo],
+ "ruido_redaccion": ["ortografía", "spanglish", ...] o [],
+ "motivo_principal": "...",
+ "motivo_secundario": "... o ''",
+ "justificacion": "<2 frases, como las escribiría un docente, explicando la penalización>"
+}
+No calcules puntaje total ni banda.

@@ -1,0 +1,75 @@
+version: "3.9"
+
+services:
+  # ─── Base de datos ──────────────────────────────────────────────────────────
+  db:
+    image: postgres:16-alpine
+    container_name: hu_check_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-hucheck}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-hucheck_pass}
+      POSTGRES_DB: ${POSTGRES_DB:-hucheck_db}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - interna
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-hucheck}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ─── Backend (FastAPI) ──────────────────────────────────────────────────────
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: hu_check_backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-hucheck}:${POSTGRES_PASSWORD:-hucheck_pass}@db:5432/${POSTGRES_DB:-hucheck_db}
+      # Sin valor por defecto: en producción el backend se niega a arrancar si SECRET_KEY
+      # falta, es de ejemplo o es corta. Defínela en un .env junto a este archivo:
+      #   SECRET_KEY=<python -c "import secrets; print(secrets.token_hex(32))">
+      #   POSTGRES_PASSWORD=<contraseña real>
+      SECRET_KEY: ${SECRET_KEY:-}
+      ENVIRONMENT: ${ENVIRONMENT:-production}
+      ACCESS_TOKEN_EXPIRE_MINUTES: ${ACCESS_TOKEN_EXPIRE_MINUTES:-30}
+      # Solo nginx (IP fija en la red interna) puede informar la IP real del cliente
+      TRUSTED_PROXIES: '["172.28.0.10"]'
+    networks:
+      - interna
+    ports:
+      - "8000:8000"
+
+  # ─── Frontend (React/Vite → Nginx) ──────────────────────────────────────────
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: hu_check_frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    environment:
+      VITE_API_URL: ${VITE_API_URL:-http://localhost:8000}
+    networks:
+      interna:
+        ipv4_address: 172.28.0.10
+    ports:
+      - "80:80"
+
+networks:
+  interna:
+    ipam:
+      config:
+        - subnet: 172.28.0.0/24
+
+volumes:
+  postgres_data:

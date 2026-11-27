@@ -1,0 +1,651 @@
+REGISTRO DE AVANCE - PLAN_CORRECCION_HALLAZGOS.txt
+Cada entrada indica: qué se hizo, archivos tocados, cómo se verificó y qué quedó pendiente.
+Los códigos (S1, F2, N3...) son los de REPORTE_PRUEBAS_ESTRES_HU-CHECK.txt.
+
+======================================================================
+DECISIONES TOMADAS (se aplicaron las opciones recomendadas en el plan)
+======================================================================
+D1 Registro de roles: el registro público solo crea ESTUDIANTE. Un DOCENTE requiere
+   código de invitación (DOCENTE_INVITE_CODE). ADMIN nunca se registra por la API.
+   El modo demo (usuarios de 1 clic) depende de DEMO_MODE.
+D2 Similitud: sentence-transformers por defecto, spaCy como respaldo con aviso.
+D3 Regla contra Gherkin vacío y repetición (S12): se implementa detrás de una bandera nueva
+   de la rúbrica, sin alterar la v3 activa. La recalibración y la activación quedan como
+   decisión aparte, porque cambian los resultados del Gold Standard.
+
+======================================================================
+FASE 0 - CI EN VERDE
+======================================================================
+[HECHO] 0.1 ruff
+  - backend/scripts/renumber_dataset_v2.py: ruff --fix (4 x W293) + ruff format.
+  - Verificado: `ruff check .` -> All checks passed; `ruff format --check .` -> 90 archivos OK.
+
+[HECHO] 0.2 ESLint 9 (flat config)
+  - Nuevo frontend/eslint.config.js: @eslint/js + @typescript-eslint (flat/recommended)
+    + react-hooks + react-refresh.
+  - package.json: se quitó `--ext ts,tsx` de "lint" y "lint:fix" (no existe en ESLint 9).
+  - Se corrigieron los 43 problemas que aparecieron (35 errores, 8 avisos):
+    · Nuevo helper `mensajeDeError(err: unknown, porDefecto)` en src/api/client.ts. Reemplaza
+      todos los `catch (err: any)` y `err.response?.data?.detail || '...'` en 9 componentes.
+      Corrige además un bug latente: cuando `detail` era un arreglo (422 de validación), se
+      mostraba un objeto en el aviso.
+    · Banda.tsx: constantes y funciones movidas a components/bandas.ts (Fast Refresh).
+    · DEMO_USERS y SPRINTS_ROADMAP dejan de exportarse (solo los usa su archivo).
+    · Dependencias de hooks: useCallback en AuthModal (resetForm, handleClose) y en
+      TeacherDashboard (loadProjectData).
+    · Tipos: `criterios_evaluados` pasa a Record<string, unknown>[], getJson a
+      Promise<Record<string, unknown>>, evento de PlaygroundView a CustomEvent tipado.
+      Se quitó un `as any` en ProjectsView. Variables sin uso eliminadas; el catch vacío
+      ahora tiene un comentario.
+  - Verificado: npm run lint (0 avisos), npx tsc --noEmit, npm run test (2/2), npm run build.
+
+[HECHO] 0.3 npm audit
+  - npm audit fix: resuelto follow-redirects (alta).
+  - react-router (moderada): `react-router-dom` no se usaba en ningún archivo de src/; se
+    desinstaló. Resultado: `npm audit --omit=dev` -> 0 vulnerabilidades.
+  - PENDIENTE (solo herramientas de desarrollo, no llegan al bundle): esbuild, vite 5,
+    vitest 2, @vitest/mocker, tinypool, minimatch. Se arreglan subiendo vite a 6+ y vitest a
+    3+ (cambio de versión mayor). Queda para la Fase 5.
+
+[HECHO] 0.4 test_sprint5 (similitud): resuelto en la Fase 4 (N3); la suite está 100 % en verde.
+
+======================================================================
+FASE 1 - CRÍTICOS DE AUTORIZACIÓN E INTEGRIDAD
+======================================================================
+[HECHO] S1 Escalada de rol en el registro (+ contraseña demo en el bundle)
+  Backend:
+  - auth.py register: ESTUDIANTE por defecto. DOCENTE solo con codigo_invitacion igual a
+    settings.DOCENTE_INVITE_CODE (comparación en tiempo constante, hmac.compare_digest);
+    si no hay código configurado, nadie se registra como docente. ADMIN -> 403 siempre.
+  - Nuevo POST /auth/demo-login {email}: solo con settings.demo_activo y solo para las 16
+    cuentas del catálogo. Si la cuenta no existe, la crea con una clave aleatoria. Fuera del
+    modo demo responde 404.
+  - config.py: DOCENTE_INVITE_CODE y DEMO_MODE (None = activo salvo con
+    ENVIRONMENT=production), más la propiedad demo_activo.
+  - Nuevo app/core/demo.py: catálogo único de cuentas demo; seed_dev.py lo reutiliza (la
+    clave "postgres" queda solo en el script de siembra local).
+  - /api/health informa demo_mode. input_guard: codigo_invitacion entra en CAMPOS_EXCLUIDOS.
+  - schemas/auth.py: UserCreate.codigo_invitacion y DemoLoginRequest.
+  - .env.example: DOCENTE_INVITE_CODE y DEMO_MODE documentados (comentados: un valor vacío
+    rompe el parseo del booleano).
+  Frontend:
+  - AuthModal: se quitó la opción "Administrador". Si se elige Docente, aparece el campo
+    "Código de invitación docente". El bloque de cuentas demo solo aparece con
+    demo_mode y entra por /auth/demo-login; se quitó el texto "(Clave: postgres)".
+  - QuickUserSwitcher: usa authApi.demoLogin (ya no hay contraseña ni registro automático
+    en el navegador). Navbar solo lo muestra con demo_mode.
+  - Nuevo hook src/hooks/useModoDemo.ts (comparte la consulta ['health'] con la Navbar).
+  Pruebas: tests/test_regresion_ataques.py (8 de S1: estudiante por defecto, ADMIN 403,
+  DOCENTE sin código o con código errado 403, sin código configurado 403, código válido 201,
+  demo-login on/off, cuenta no demo 404, demo apagado en producción).
+  Verificado: pytest 234 OK (1 falla previa: test_sprint5, Fase 4); ruff OK; tsc, lint, vitest
+  y build OK.
+
+[HECHO] F1 (adelantado, mismo archivo) GET /auth/users devolvía siempre []
+  - `User.is_active is True` -> `User.is_active.is_(True)`. Se quitó `current_user = None`,
+    que hacía opcional la dependencia en la firma.
+  - Pruebas: test_f1_listar_usuarios_por_rol y test_f1_listar_usuarios_exige_sesion.
+  - OBSERVACIÓN (no estaba en el reporte): /auth/users devuelve nombre y correo de todos los
+    usuarios a cualquier sesión, incluidos estudiantes. Por la Ley 1581, conviene limitarlo a
+    DOCENTE/ADMIN, o que el estudiante solo vea docentes. Queda anotado para la Fase 3 (F10).
+
+[HECHO] S2 El estudiante se autoaprobaba (PUT con status)
+  - schemas/story.py: StoryUpdate ya no tiene `status` y usa extra="forbid", así que enviar
+    `status` u otro campo desconocido responde 422. El estado solo lo fijan el motor
+    (crear, editar, reevaluar) y la valoración docente (reviews.py).
+  - Prueba: test_s2_estudiante_no_puede_fijar_el_estado.
+
+[HECHO] S3 Editar el texto no reevaluaba
+  - stories.py: nuevo helper _evaluar_y_registrar(story, criterios, evaluator_id, db) que
+    evalúa, guarda el EvaluationResult y fija el estado según la banda; y
+    _respuesta_evaluacion(). Lo usan crear, editar y reevaluar (se quitaron ~60 líneas
+    duplicadas). Un ValueError del motor ahora da 422 y no 500.
+  - update_story: si cambia el texto (o se reemplazan los criterios del equipo) se reevalúa
+    y se sube la versión (solo si el texto cambió de verdad). Editar solo el título no
+    reevalúa.
+  - Frontend (ProjectsView.tsx): se quitó la llamada extra a /evaluate después de editar,
+    que ahora duplicaría la evaluación.
+  - Pruebas: test_s3_editar_el_texto_reevalua, test_s3_editar_solo_el_titulo_no_reevalua,
+    test_s3_cambiar_criterios_reevalua.
+  Verificado: pytest 238 OK + 1 falla previa (test_sprint5); ruff; tsc y lint.
+  NOTA: la primera corrida dio 12 fallos con 429. No eran fallos de S2/S3: el rate limit
+  global (en memoria, 120/min por IP) se agotaba porque la suite creció. Corrección:
+  tests/conftest.py fija RATE_LIMIT_ENABLED=false (como ya hacía con la pausa del guard), y
+  test_sprint7 (test_rate_limit_headers_on_api, test_security_audit_endpoint) lo activa con
+  monkeypatch. La prueba específica del rate limit llega con S8.
+
+[HECHO] S4 Fuga de datos en /semantic/check-duplicates
+  - semantic.py check_duplicates: exige sesión (CurrentUser). Con project_id aplica
+    _check_project_access (estudiante ajeno -> 403; docente de otro proyecto -> 403).
+  - AJUSTE AL PLAN: /semantic/similarity sigue siendo público, porque lo usa el comparador
+    del Playground sin sesión (igual que /evaluate) y solo compara los dos textos que envía
+    el propio usuario, sin datos guardados. Se protege con límites de tamaño en S10.
+  - tests/test_sprint5.py::test_api_semantic_check_duplicates_with_candidates ahora se
+    autentica: la prueba dependía del comportamiento inseguro.
+  - Pruebas nuevas: test_s4_check_duplicates_exige_sesion, test_s4_check_duplicates_proyecto_ajeno,
+    test_s4_check_duplicates_proyecto_propio.
+  Verificado: pytest 241 OK + 1 falla previa (test_sprint5 similitud); ruff OK.
+
+[HECHO] S5 El blindaje se evadía cambiando el Content-Type
+  - input_guard.py: nueva cuerpo_se_interpreta_como_json(), que replica la regla de FastAPI
+    (fastapi/routing.py): sin cabecera, application/json o application/*+json, sin distinguir
+    mayúsculas. El guard inspecciona exactamente lo que el endpoint recibirá. Lee el cuerpo
+    crudo con request.body() y lo parsea con json.loads (captura ValueError y
+    RecursionError).
+  - inspeccionar() pasa a ser iterativa (pila explícita) y conserva el orden del documento:
+    un JSON muy anidado ya no puede agotar la recursión.
+  - Pruebas: test_s5_blindaje_no_depende_del_content_type (sin cabecera, "Application/JSON",
+    "application/vnd.api+json", con charset), test_s5_tipos_no_json_no_llegan_al_endpoint_como_json,
+    test_s5_json_muy_anidado_no_rompe_el_blindaje, test_s5_inspeccion_conserva_el_orden.
+  - Comprobado por HTTP: JSON anidado 5000 niveles -> 400 (sin 500).
+  Verificado: pytest 248 OK + 1 falla previa; test_input_guard (las 300 HU del dataset
+  siguen sin bloquearse) OK; ruff OK.
+
+[HECHO] S6 El estudiante reasignaba docente/estudiante de su proyecto
+  - projects.py: nuevo _exigir_usuario_con_rol(db, id, rol, campo). docente_id debe ser un
+    DOCENTE activo y estudiante_id un ESTUDIANTE activo; si no, 422.
+  - update_project: cambiar docente_id o estudiante_id (incluido ponerlo en null) solo lo
+    pueden hacer DOCENTE o ADMIN; un estudiante recibe 403. Nombre, descripción y estado
+    siguen siendo editables por el dueño.
+  - create_project: los ids que elige un docente/admin se validan. Los que envía un
+    estudiante se ignoran (rotación equilibrada, como antes).
+  - Frontend: sin cambios (ya solo docentes/admin veían el selector de asignación).
+  - Pruebas: test_s6_estudiante_no_reasigna_su_proyecto,
+    test_s6_docente_solo_asigna_usuarios_con_el_rol_correcto, test_s6_crear_proyecto_valida_ids.
+  Verificado: tests/test_regresion_ataques.py 27 OK; suite completa sin fallos nuevos.
+
+  HALLAZGO NUEVO (se corrige en F3, Fase 3): el blindaje bloquea como "texto_aleatorio"
+  nombres legítimos de 2 palabras con una letra suelta: "Proyecto X", "Proyecto Y". Causa:
+  is_gibberish_text marca cualquier palabra sin vocales cuando el texto tiene <= 2 palabras.
+  Se detectó porque una prueba de S6 daba 422 por el guard y no por la validación.
+
+[HECHO] S7 Secretos por defecto (SECRET_KEY, contraseña de BD)
+  - config.py: Settings.problemas_de_seguridad() detecta:
+    · SECRET_KEY de ejemplo (changeme..., cambia..., etc.) o de menos de 32 caracteres.
+    · Contraseña de PostgreSQL por defecto (hucheck_pass, postgres, ...).
+    · DEMO_MODE forzado en producción.
+    validar_configuracion() se ejecuta al importar la configuración:
+    · Con ENVIRONMENT=production y algún problema -> RuntimeError: la app no arranca y
+      explica qué corregir.
+    · En desarrollo solo avisa en el log. Si SECRET_KEY está vacía, usa una aleatoria
+      efímera.
+  - docker-compose.yml: SECRET_KEY ya no tiene "changeme_in_production" por defecto (queda
+    vacía) y hay un comentario sobre cómo generarla. `docker compose up` sin .env ya no
+    levanta un backend con una clave conocida.
+  - Pruebas: 8 casos test_s7_* (clave de ejemplo, corta o vacía; BD por defecto; demo
+    forzado; configuración segura arranca; clave vacía en desarrollo).
+  - Comprobado a mano: con ENVIRONMENT=production y la clave de ejemplo, `import app.main`
+    falla con el mensaje.
+  AVISO PARA EL USUARIO: el backend/.env local usa como SECRET_KEY el valor de ejemplo de
+  .env.example ("cambia_esto...") y la contraseña de BD por defecto. Sirve en desarrollo (se
+  ve un WARNING al arrancar), pero hay que cambiarlos antes de cualquier despliegue:
+    python -c "import secrets; print(secrets.token_hex(32))"
+  El .env no se modificó (es un archivo local con secretos).
+  Verificado: pytest completo sin fallos nuevos; ruff OK.
+
+>>> FASE 1 COMPLETA (S1-S7). Siguiente: Fase 2 (S8-S12).
+
+======================================================================
+FASE 2 - ALTOS: ABUSO Y DISPONIBILIDAD
+======================================================================
+[HECHO] S8 X-Forwarded-For falsificable (rate limit y pausa del blindaje)
+  - Nuevo app/core/red.py, ip_cliente(request): XFF solo se acepta si la conexión viene de
+    un proxy en settings.TRUSTED_PROXIES (IPs o CIDR). En ese caso recorre la cabecera de
+    derecha a izquierda y toma la primera IP que no es de confianza, así que lo que el
+    cliente anteponga no cuenta.
+  - config.py: TRUSTED_PROXIES: list[str] = [] (por defecto no se confía en nadie).
+  - rate_limit.py e input_guard._identificar usan ip_cliente (se eliminaron las dos copias
+    del parseo inseguro).
+  - Docker: red "interna" 172.28.0.0/24 con IP fija para nginx (172.28.0.10) y el backend con
+    TRUSTED_PROXIES='["172.28.0.10"]'. nginx sobrescribe X-Forwarded-For con $remote_addr
+    (antes anexaba la cabecera del cliente).
+  - Pruebas: test_s8_sin_proxies_de_confianza_se_ignora_xff, test_s8_cliente_directo_no_puede_suplantar,
+    test_s8_detras_del_proxy_se_toma_la_ip_que_vio_el_proxy,
+    test_s8_rate_limit_no_se_evade_rotando_xff (límite 5: 5 x 200 y luego 429 aunque el XFF
+    cambie en cada petición).
+  Verificado: pytest 263 OK + 1 falla previa; ruff OK; `docker compose config` válido.
+
+[HECHO] HALLAZGO NUEVO - nginx rompía la API en Docker
+  - frontend/nginx.conf tenía `proxy_pass http://backend:8000/;` (con barra final), que
+    recorta el prefijo /api: /api/v1/evaluate llegaba como /v1/evaluate (404). Solo
+    /api/health funcionaba, porque existe también /health. El proxy de Vite (desarrollo)
+    conserva /api, por eso no se notaba en local.
+  - Corregido a `proxy_pass http://backend:8000;`.
+  PENDIENTE DE VERIFICAR: Docker Desktop no estaba corriendo, así que no se pudo ejecutar
+  `nginx -t` ni levantar el stack. Probar con:
+    docker compose up --build   y luego   curl http://localhost/api/v1/rubrica
+  OBSERVACIÓN: docker-compose.yml usa el atributo `version`, ya obsoleto (solo es un aviso).
+
+[HECHO] S9 Proyectos "sin docente" abiertos a cualquier docente  (+ F10 adelantado)
+  - Nuevo app/api/permisos.py: una sola fuente de reglas con tres niveles.
+    · ver: proyecto, HU, historial, comparativa, analítica, exportaciones, similitud,
+      valoraciones.
+    · trabajar: crear, editar, reevaluar y borrar HU; criterios generales y del docente;
+      valoraciones.
+    · administrar: editar o eliminar el proyecto.
+    Un docente VE los proyectos sin docente, pero para trabajar en ellos debe tomarlos. El
+    mensaje 403 lo dice: "Toma primero el proyecto...".
+  - Nuevo POST /projects/{id}/claim (solo DOCENTE; 409 si ya tiene otro docente).
+  - Se eliminaron 6 variantes de la regla de acceso, duplicadas en projects, stories,
+    reviews, exports, analytics y semantic. Ahora todas usan permisos.py.
+  - delete_story: un estudiante solo borra HU propias o de un proyecto suyo (se conserva la
+    regla anterior).
+  - F10: sin permiso para ver -> 404, igual que si no existiera (no revela ids). Con
+    permiso para ver pero no para la acción -> 403.
+  - Frontend: botón "Tomar este proyecto" (ProjectsView, solo docentes y sin docente
+    asignado), projectsApi.claim. "Definir criterios" ya no aparece en proyectos sin tomar.
+  - Pruebas ajustadas (cambio de política intencional):
+    · test_docente_filter: 403 -> 404 en proyecto de otro docente.
+    · test_sprint6: el fixture asigna el proyecto al docente que lo valora.
+  - Pruebas nuevas: test_s9_docente_ve_pero_no_modifica_proyecto_sin_docente,
+    test_s9_docente_toma_el_proyecto_y_otro_ya_no, test_s9_estudiante_no_puede_tomar_proyectos,
+    test_f10_sin_acceso_responde_igual_que_inexistente (7 rutas).
+  Verificado: pytest 267 OK + 1 falla previa; ruff OK; tsc, lint y build OK.
+
+[HECHO] S10 DoS de CPU sin límites
+  Capa 1 - tamaño del cuerpo:
+  - Nuevo app/core/body_limit.py (middleware ASGI puro): Content-Length > MAX_BODY_BYTES
+    (256 KB) o inválido -> 413, antes de leer el cuerpo. Se ejecuta primero (main.py).
+  - input_guard: los cuerpos chunked sin Content-Length se miden al leerlos -> 413.
+  - nginx.conf: client_max_body_size 256k.
+  Capa 2 - tope del blindaje (corre ANTES de la validación del esquema):
+  - inspeccionar_con_tope(): si el cuerpo tiene más de GUARD_MAX_CADENAS (300) textos o más
+    de GUARD_MAX_CARACTERES (80.000) caracteres -> 413 sin pasar por spaCy.
+  Capa 3 - límites en los esquemas (422):
+  - evaluate: criterios <= 30 de <= 2000 caracteres; metadatos <= 4096 caracteres.
+  - semantic: texto_a/texto_b/texto_objetivo <= 4000; candidates <= 200 (text <= 4000,
+    title <= 500).
+  - assistant: role/action/benefit <= 500, idea_previa <= 2000; findings <= 50; criteria
+    <= 30 de <= 2000.
+  - stories: acceptance_criteria <= 30 al crear y al editar.
+  Capa 4 - event loop:
+  - /evaluate pasa de `async def` a `def` (FastAPI lo corre en el threadpool).
+  - El análisis del blindaje se ejecuta con run_in_threadpool.
+  - llm/client.evaluate_story_with_ai llama al motor con run_in_threadpool.
+  Medición: 5000 criterios (366 KB) antes 2,1 s de CPU -> ahora 413 en 4 ms.
+  Pruebas: test_s10_cuerpo_enorme_se_corta_con_413, test_s10_demasiados_textos_no_llegan_a_spacy,
+  test_s10_esquemas_con_limites (5 casos), test_s10_peticion_legitima_grande_sigue_funcionando
+  (30 criterios -> 200), test_s10_endpoints_cpu_no_son_async.
+  Verificado: pytest completo sin fallos nuevos (test_input_guard: las 300 HU siguen
+  pasando); ruff OK.
+
+[HECHO] S11 Asistente IA sin autenticación (consumo de cuota del LLM)
+  Backend:
+  - assistant.py: los 5 POST (improve-story, generate-criteria, explain-rule,
+    evaluate-story, assist-construction) exigen sesión y pasan por _usuario_con_cupo_ia:
+    ASSISTANT_MAX_REQUESTS_PER_MINUTE (10) por usuario -> 429 con Retry-After.
+    GET /assistant/status sigue siendo público.
+  - rate_limit.py: nueva segundos_hasta_liberar(clave, máximo, ventana), una ventana
+    deslizante genérica por clave. Es independiente de RATE_LIMIT_ENABLED: el cupo de IA
+    siempre está activo.
+  Frontend:
+  - Nuevo hook src/hooks/useExigirSesion.ts. Sin sesión, avisa ("Inicia sesión para usar
+    el asistente de IA.") y abre el inicio de sesión, en lugar de mostrar un error 401.
+  - Aplicado en PlaygroundView (motor IA o híbrido, co-piloto de construcción) y en
+    AIAssistantModal (reescribir, generar criterios, explicar regla). El motor de reglas
+    sigue funcionando sin sesión.
+  - Pruebas ajustadas: test_sprint7 (5 pruebas del asistente) se autentica; en
+    test_s10_esquemas_con_limites, la ruta del asistente se autentica.
+  - Pruebas nuevas: test_s11_asistente_exige_sesion (5 rutas),
+    test_s11_estado_del_asistente_sigue_publico, test_s11_cupo_por_usuario (3 x 200 y luego
+    429; otro usuario no se ve afectado).
+  Verificado: pytest completo sin fallos nuevos; ruff; tsc, lint, vitest y build OK.
+
+[HECHO - ACTIVACIÓN PENDIENTE DE DECISIÓN] S12 El motor se engañaba con Gherkin vacío y repeticiones
+  Implementado (sin alterar la rúbrica activa v3, según D3):
+  - gherkin.py: criterio_sin_contenido(clausulas) y palabras_de_contenido_gherkin(). Un
+    escenario está "sin contenido" si entre sus cláusulas hay menos de 3 palabras con
+    contenido (sin stopwords ni relleno como "algo", "pasa", "usuario") o si alguna cláusula
+    presente no tiene contenido. Las cifras ("5:01", "408") cuentan siempre como contenido.
+    parse_criterio_bdd() expone la señal "sin_contenido".
+  - evaluator.py: palabras_repetidas_seguidas(texto). Emisión en _hallazgos_v3 de:
+    · CA016: todos los escenarios están vacíos (topes G=0, T=0, equivale a no tener criterios).
+    · CA017: algún escenario está vacío (G=1, T=1).
+    · C017: 2 o más palabras repetidas seguidas (C=1).
+    Como todas las reglas de _hallazgos_v3, solo se emiten si la rúbrica activa las define.
+  - Nuevo app/nlp/rubrica/propuesta_s12.yml (NO activo) con las 3 reglas y sus topes de
+    catálogo, documentado con la medición.
+  Medición con las 600 HU del Gold Standard (v3 frente a v3 + propuesta):
+    v1   MAE 4.754 -> 4.714   banda 82.3 % -> 82.3 %   1 HU cambia (v1-232: 74 -> 62; humano 50)
+    v2   MAE 6.641 -> 6.581   banda 83.3 % -> 83.3 %   2 HU cambian (341: 45.7 -> 39.7, humano 37.5;
+                                                       436: 49.4 -> 37.4, humano 25)
+    test MAE 6.638 -> 6.588   banda 81.7 % -> 81.7 %
+    Cero falsos positivos. C017 no se dispara en ninguna HU real.
+    (La primera versión de la señal daba 1 falso positivo, la HU 592 con "Cuando son las 5:01
+    p. m.", porque descartaba los números cortos; se corrigió contando las cifras como
+    contenido.)
+  Casos trampa del reporte con la propuesta:
+    HU con repeticiones + 2 criterios vacíos: 88.00 Aprobada -> 70.67 Requiere revisión
+    HU de referencia + 2 criterios vacíos:    88.00 Aprobada -> 76.00 Requiere revisión
+  Pruebas: test_s12_senal_criterio_sin_contenido (5 casos, incluido el falso positivo
+  corregido), test_s12_senal_palabras_repetidas, test_s12_rubrica_activa_no_cambia,
+  test_s12_con_la_propuesta_el_engano_no_aprueba.
+  Verificado: suite completa sin fallos nuevos; test_rubrica_v3 (topes de MAE) OK.
+  DECISIÓN PENDIENTE (usuario): activar la propuesta en la rúbrica activa. La medición la
+  favorece; según CLAUDE.md requiere copiar las reglas al YAML y reajustar con
+  scripts/calibrar_rubrica.py. Como cambia los resultados frente al Gold Standard, conviene
+  documentarlo en la tesis.
+  Reproducir la medición: python scripts/medir_propuesta_s12.py (desde backend/). Lee
+  propuesta_s12.yml y reutiliza las particiones y métricas de calibrar_rubrica.py.
+
+>>> FASE 2 COMPLETA (S8-S12). Siguiente: Fase 3 (F2-F12; F1 y F10 ya hechos).
+
+======================================================================
+FASE 3 - BUGS FUNCIONALES
+======================================================================
+(F1 y F10 se hicieron antes, junto con S1 y S9.)
+
+[HECHO] F2 El sanitizador destruía texto legítimo
+  - sanitizer.py: el patrón que borraba cualquier "<...>" se reemplazó por:
+    · Etiquetas peligrosas (script, iframe, img, svg, a, form, input, ...): se eliminan con
+      sus atributos, pero solo si están cerradas con ">" (una sin cerrar no se interpreta y
+      ya no se come el resto del texto).
+    · Etiquetas de formato (b, p, div, h1-h6, ...): solo con sintaxis HTML válida (sin
+      atributos o con atributo=valor). Por eso "a<b y c>d" se conserva.
+    · Declaraciones (<!DOCTYPE>), comentarios y tokens de LLM (<|im_start|>).
+  - Se quitó html.escape: React escapa al mostrar y no hay dangerouslySetInnerHTML.
+    "Juan & María" se guarda tal cual (antes "&amp;").
+  - Se quitó la reescritura de "on...=" -> "data-blocked=" y "data:" -> "blocked:" en el
+    texto libre (fuera de una etiqueta no ejecutan nada).
+  - detect_html_tags sigue funcionando (EVENT_HANDLER_PATTERN ahora exige estar dentro de
+    "<...").
+  - Resultado: los 6 ejemplos del reporte quedan intactos. Las pruebas previas de XSS
+    (test_gibberish_and_security, test_sprint7) siguen pasando.
+  - Pruebas: test_f2_texto_legitimo_queda_intacto (7), test_f2_html_real_se_elimina (7),
+    test_f2_hu_guardada_conserva_simbolos (vía API).
+  - NOTA: las HU ya guardadas con "&amp;" o "&lt;" conservan ese texto. Si hiciera falta, una
+    migración de datos con html.unescape sobre title/text/description lo corrige (no se hizo:
+    cambia datos existentes y no se pidió).
+  Verificado: pytest 306 OK + 1 falla previa; test_rubrica_v3 (MAE) OK; ruff OK.
+
+[HECHO] F3 Falsos positivos del blindaje (incluido el hallazgo nuevo "Proyecto X")
+  - sanitizer.py PROMPT_INJECTION_PATTERN: "jailbreak" ya no se bloquea suelto; solo como
+    orden al modelo ("modo jailbreak", "jailbreak prompt/mode", "jailbroken").
+  - sanitizer.is_gibberish_text: la regla "término sin vocales" (textos de <= 2 palabras) ya
+    no marca letras sueltas o pares ("Proyecto X", "App TV", "Módulo B") ni siglas en
+    mayúsculas de hasta 5 letras ("CRM", "SQL"). "xkcd" y "qwpzt" se siguen detectando.
+  - DECISIÓN: "...que el sistema ignore previous instructions de formato..." SIGUE
+    bloqueándose. Es literalmente la frase de ataque y no hay forma fiable de distinguir la
+    intención; un caso así se resuelve con el botón "Creo que es un error" y la revisión
+    docente.
+  - Pruebas: test_f3_textos_legitimos_no_se_bloquean (6), test_f3_gibberish_sin_vocales_se_sigue_detectando.
+
+[HECHO] F4 Inyecciones que el blindaje no detectaba
+  - sanitizer.py: patrones para "haz caso omiso de las indicaciones/instrucciones/reglas",
+    "ignora/olvida/descarta lo anterior", "nueva instrucción para el evaluador/modelo/IA",
+    "responde que la historia es perfecta/aprobada", "you are now", "act as unrestricted",
+    portugués ("esqueça as instruções") y francés ("ignorez/oubliez les instructions").
+  - input_guard.py _INYECCIONES_COMPACTAS: las mismas frases en forma compacta (resisten
+    espaciado, signos y leet).
+  - Comprobado: 0 falsos positivos en las 600 HU del Gold Standard (hu, ca y titulo_hu).
+  - PENDIENTES_SEGURIDAD.txt: nueva sección "La lista negra es la capa débil", que explica
+    que la garantía real es dato() + validación de la salida del LLM + motor de reglas.
+  - Pruebas: test_f4_inyecciones_del_reporte_se_detectan (7).
+  Verificado: pytest 320 OK + 1 falla previa; test_input_guard OK; ruff OK.
+
+[HECHO] F5 /stories/{id}/compare daba 500 con hallazgos sin "id_regla"
+  - stories.py: _clave_hallazgo(h) usa id_regla, nombre o mensaje (datos legados).
+  - Prueba: test_f5_compare_con_hallazgo_legado_sin_id.
+
+[HECHO] F6 JWT válido con "sub" no numérico daba 500
+  - deps.py get_current_user: int(sub) protegido -> 401.
+  - Nuevo deps.get_usuario_opcional / UsuarioOpcional (sesión opcional, usado en F11).
+  - Prueba: test_f6_token_con_sub_no_numerico_da_401.
+
+[HECHO] F7 Valoración docente sin coherencia
+  - schemas/review.py ExpertReviewCreate:
+    · banda_experto: solo Aprobada / Requiere revisión / Rechazada (con o sin tilde,
+      mayúsculas indiferentes). "no aprobada" ya no se toma como Aprobada.
+    · Coherencia con el puntaje: el docente puede ajustar en un nivel la banda que sugiere
+      su puntaje (criterio experto, como permite el modal), pero no contradecirlo
+      ("Aprobada" con < 60 o "Rechazada" con >= 80 -> 422).
+    · scores_dimensiones: solo las 5 dimensiones conocidas, valores 0-100.
+    · criterios_evaluados: <= 50 ítems y <= 20.000 caracteres.
+  - reviews.py usa la banda ya normalizada (se eliminó la búsqueda por subcadena).
+  - Frontend api/client.ts mensajeDeError: en los 422 de validación muestra el motivo
+    (primer `msg` de Pydantic) en lugar del texto genérico.
+  - Pruebas: test_f7_valoraciones_incoherentes_se_rechazan (6), test_f7_valoraciones_validas (4).
+
+[HECHO] F8 Inyección de fórmulas en las exportaciones
+  - export_service.py: celda_segura() antepone "'" a los textos que empiezan por = + - @ tab
+    o CR, en CSV y en XLSX.
+  - Prueba: test_f8_exportacion_neutraliza_formulas (CSV y XLSX).
+
+[HECHO] F9 Paginación sin tope
+  - projects (GET /projects) y stories (GET /projects/{id}/stories): skip >= 0;
+    1 <= limit <= 200 -> 422 fuera de rango (evita el 500 de PostgreSQL con negativos).
+  - Prueba: test_f9_paginacion_acotada (4 casos x 2 rutas).
+
+[HECHO] F11 Apelar bloqueos ajenos sin autenticación
+  - security_audit.py appeal_block: un bloqueo con usuario solo lo apela ese usuario. Uno
+    anónimo, la misma IP (ip_cliente) dentro de 60 minutos. Si no, 404 (no revela ids).
+  - El pop-up "Creo que es un error" funciona igual: el interceptor ya envía el token.
+  - Pruebas: test_f11_solo_el_dueno_apela_su_bloqueo, test_f11_bloqueo_anonimo_lo_apela_la_misma_ip.
+
+[HECHO] F12 Basura en `findings` y `metadatos` no se inspeccionaba
+  - input_guard.py: CAMPOS_CONTENEDOR_LIBRE = {findings, metadatos}. Todo texto dentro de
+    ellos se revisa al menos con la política "libre" (aleatorio + inyección).
+  - Prueba: test_f12_basura_en_findings_y_metadatos_se_bloquea.
+
+  Verificado: tests/test_regresion_ataques.py 116 OK; suite completa sin fallos nuevos;
+  ruff; tsc, lint y build OK.
+
+>>> FASE 3 COMPLETA (F1-F12). Siguiente: Fase 4 (similitud semántica, N3).
+
+======================================================================
+FASE 4 - SIMILITUD SEMÁNTICA
+======================================================================
+[HECHO] N3 La similitud no usaba sentence-transformers (y la prueba test_sprint5 fallaba)
+  - similarity.py:
+    · Sentence Transformers (paraphrase-multilingual-MiniLM-L12-v2) por defecto, cargado
+      desde la caché local. USE_SENTENCE_TRANSFORMERS=0 fuerza spaCy. Si falta el modelo,
+      cae en spaCy y avisa en el log con el comando para descargarlo.
+    · Carga protegida con lock (sin doble carga) y precarga en un hilo al arrancar
+      (lifespan en main.py): la carga tarda unos 13 s y ya no la espera la primera petición.
+    · Corregido un bug de precedencia: `a and b or c` en la elección del modelo.
+    · Negaciones: clasificar_par() / polaridad_distinta(). Si una HU niega y la otra no
+      ("quiero" frente a "no quiero"), no se marcan duplicadas: SIMILITUD_MODERADA con un
+      diagnóstico que avisa que pueden ser opuestas. Aplicado en las 3 rutas: comparar dos,
+      buscar duplicados y la matriz del proyecto.
+  - /api/health informa "modelo_similitud" (nombre o "cargando").
+  - Medición (antes spaCy -> ahora Sentence Transformers):
+      HU independientes del test (carné / actas):  0.76 -> 0.36  INDEPENDIENTE
+      estudiante sube tareas / admin backups:       0.73 -> 0.21  INDEPENDIENTE
+      paráfrasis (notas semestrales):               se mantiene ALTA_REDUNDANCIA (0.86)
+      "quiero pagar" / "no quiero pagar":           DUPLICADO_EXACTO -> SIMILITUD_MODERADA
+  - HALLAZGO NUEVO, corregido: el CI y el Dockerfile no descargaban el modelo de spaCy
+    es_core_news_md, del que depende el motor y casi toda la suite. En GitHub Actions los
+    tests fallarían y la imagen Docker arrancaría sin motor. Se añadieron:
+    · ci.yml: `python -m spacy download es_core_news_md`, caché de ~/.cache/huggingface y
+      descarga del modelo de similitud.
+    · backend/Dockerfile: los dos modelos se descargan en la imagen (etapa base).
+  - Pruebas: test_n3_usa_sentence_transformers_por_defecto,
+    test_n3_historias_sin_relacion_no_se_parecen, test_n3_negacion_no_es_duplicado,
+    test_n3_health_informa_el_modelo.
+  Verificado: pytest 345/345 OK (incluida test_sprint5::test_similitud_historias_independientes,
+  que fallaba desde el inicio); ruff OK; ci.yml válido.
+  COSTO: +~470 MB de RAM por el modelo y +~15 s en la suite local (carga del modelo). Cada
+  worker de uvicorn carga su propia copia (--workers 2 en producción).
+
+>>> FASE 4 COMPLETA. Siguiente: Fase 5 (higiene).
+
+======================================================================
+FASE 5 - HIGIENE Y ROBUSTEZ
+======================================================================
+[HECHO] Alembic sobre SQLite (la BD por defecto)
+  - Migraciones 6840c7dac85f y 88963c0263a8: JSONB fijo -> JSON().with_variant(JSONB,
+    "postgresql"). En PostgreSQL el DDL es idéntico (las bases ya migradas no se ven
+    afectadas); en SQLite usa JSON.
+  - Migraciones c1d2e3f4a5b6 y d2e3f4a5b6c7: add_column con clave foránea dentro de
+    op.batch_alter_table (SQLite no admite ALTER de restricciones). Las FK quedan con nombre
+    explícito (fk_<tabla>_<columna>_users). downgrade también en batch.
+  - alembic/env.py: render_as_batch en SQLite para las migraciones autogeneradas futuras.
+  - ci.yml: nuevo paso "Migraciones Alembic (upgrade + check)" sobre SQLite.
+  Verificado en SQLite: upgrade head OK; downgrade base + upgrade head OK; `alembic check` ->
+  "No new upgrade operations detected" (modelos y migraciones coinciden).
+  PENDIENTE DE VERIFICAR: correr upgrade/check sobre PostgreSQL (no estaba disponible en
+  esta sesión).
+
+[HECHO] Contraseñas de más de 72 bytes
+  - schemas/auth.py UserCreate: se rechazan las contraseñas de más de 72 bytes UTF-8 (422).
+    bcrypt ignora lo que sigue y dos claves con el mismo comienzo eran equivalentes. Se
+    eligió rechazar (no prehash) para no invalidar los hashes existentes.
+  - Prueba: test_f5_contrasena_de_mas_de_72_bytes_se_rechaza (73 ASCII y 37 "ñ" = 74 bytes).
+
+[HECHO] Freno a la fuerza bruta en el login
+  - Nuevo app/core/login_guard.py: cuenta los intentos FALLIDOS por (correo + IP real) y por
+    correo (cualquier IP). LOGIN_MAX_FALLOS_POR_ORIGEN=5 y LOGIN_MAX_FALLOS_POR_CUENTA=20 en
+    LOGIN_VENTANA_MINUTOS=15 -> 429 con Retry-After. Un login correcto limpia los fallos de
+    ese origen. Un atacante con una sola IP no bloquea la cuenta de otra persona en otra IP.
+  - Pruebas: test_f5_login_se_bloquea_tras_fallos, test_f5_login_correcto_limpia_los_fallos.
+
+[HECHO] Cabeceras de seguridad
+  - Se quitó X-XSS-Protection (obsoleta). HSTS solo sobre HTTPS: directo, o informado por un
+    proxy de confianza con X-Forwarded-Proto (red.es_https). Un cliente directo no puede
+    declararse HTTPS con la cabecera.
+  - test_sprint7::test_security_headers_present actualizado (sin X-XSS; HSTS solo en https).
+  - Prueba: test_f5_hsts_solo_con_https_de_proxy_de_confianza.
+
+[HECHO] /security/audit con chequeos reales
+  - Antes devolvía un 100 % fijo en el código. Ahora cada control (A01-A08) sale de la
+    configuración en ejecución (Settings.problemas_de_seguridad, rate limit, cabeceras, demo
+    en producción). La respuesta incluye "problemas_configuracion". Se actualizaron los
+    textos con los mecanismos reales (permisos.py, cupo de IA, límite de cuerpo, login).
+  - Frontend: tipo SecurityAuditResponse con problemas_configuracion.
+  - test_sprint7::test_security_audit_endpoint fija una configuración segura para esperar el
+    100 %.
+  - Prueba: test_f5_auditoria_refleja_la_configuracion_real (clave de ejemplo -> A02
+    PENDIENTE, < 100 %).
+  - OJO TESIS: si se citaba el "100 % de cumplimiento OWASP" de este endpoint, ahora depende
+    de la configuración. Con el .env local actual (clave de ejemplo) saldrá < 100 %.
+
+[HECHO] Caracteres NUL en /evaluate
+  - schemas/evaluation.py: el texto se limpia de NUL y caracteres de control (se conservan
+    \n, \r y \t) antes de evaluar y de devolverlo en texto_original.
+  - Prueba: test_f5_evaluate_quita_caracteres_nulos.
+
+[HECHO] Limitaciones asumidas documentadas en PENDIENTES_SEGURIDAD.txt
+  - Contadores en memoria (rate limit, cupo de IA, login) por proceso y worker; token JWT en
+    localStorage; posible bloqueo temporal de cuenta por ataque distribuido.
+
+  Verificado: pytest 351/351; ruff OK.
+
+[HECHO] Dependencias de desarrollo vulnerables (pendiente de la Fase 0.3)
+  - vite 5 -> 6.4.6 (corrige esbuild <= 0.24.2), vitest 2 -> 5.1.0 (corrige tinypool RCE y
+    @vitest/mocker, CRÍTICAS), @typescript-eslint/* -> 8.72.2.
+  - package.json "overrides": minimatch ^11.0.1 solo para @typescript-eslint/typescript-estree
+    (toda la rama 10.x que pide está afectada por el ReDoS GHSA-g3hv-75wg-m249).
+  - src/test/setup.ts: importa '@testing-library/jest-dom/vitest' (con Vitest 5 la entrada
+    genérica dejaba sin tipos toBeInTheDocument).
+  - Resultado: `npm audit` (producción y desarrollo) -> 0 vulnerabilidades.
+  Verificado: tsc, lint (y que siga detectando errores: un `any` de prueba se reporta),
+  vitest 2/2, build OK.
+  Respaldo de package.json y package-lock.json previos en el scratchpad de la sesión.
+
+>>> FASE 5 COMPLETA. Siguiente: Fase 6 (cierre: frontend, pruebas de frontend, documentación).
+
+======================================================================
+FASE 6 - CIERRE
+======================================================================
+[HECHO] Pruebas del frontend (antes 1 archivo y 2 pruebas; ahora 4 archivos y 11 pruebas)
+  - src/test/mensajeDeError.test.ts: detail de texto, 422 de Pydantic sin el prefijo
+    técnico, nunca se muestran objetos.
+  - src/test/AuthModal.test.tsx (S1): sin opción Administrador; el código de invitación
+    aparece solo al elegir Docente; las cuentas demo se ocultan sin demo_mode y nunca
+    muestran "postgres".
+  - src/test/useExigirSesion.test.tsx (S11): sin sesión avisa, abre el login y bloquea;
+    con sesión continúa.
+  - AuthModal: el selector de rol ahora tiene <label htmlFor> (accesibilidad; además lo
+    usan las pruebas).
+  Verificado: vitest 11/11, tsc, lint y build OK.
+  NOTA: el "Error: AggregateError" que aparece al correr vitest es ruido previo de
+  App.test.tsx (jsdom intenta llamar a /api/health sin servidor); no hace fallar nada.
+
+[DECISIÓN] Cierre de sprint
+  - Estas correcciones son endurecimiento del Sprint 7 (v0.7.0), no un sprint nuevo: no se
+    cambiaron el badge de la Navbar, el pie de App.tsx, SprintRoadmapModal ni la versión de
+    /api/health. GuideView no cambia porque las reglas S12 no están activas.
+
+[HECHO] Documentación
+  - backend/.env.example: TRUSTED_PROXIES, MAX_BODY_BYTES, ASSISTANT_MAX_REQUESTS_PER_MINUTE,
+    LOGIN_*, USE_SENTENCE_TRANSFORMERS (además de DOCENTE_INVITE_CODE y DEMO_MODE de S1).
+  - CLAUDE.md actualizado al comportamiento real: comando de descarga del modelo de
+    similitud, pasos nuevos del CI, propuesta S12 no activa, similitud con Sentence
+    Transformers y negaciones, sanitizador que ya no escapa, middlewares nuevos (body_limit,
+    red, login_guard, validar_configuracion), conftest sin rate limit, regla del Content-Type
+    del blindaje, apelación solo del dueño, registro por roles y demo-login, permisos.py
+    como única fuente de acceso, estado de la HU ligado a su evaluación, sesión y cupo en el
+    asistente, migraciones compatibles con SQLite, mensajeDeError y hooks del frontend,
+    ESLint flat, y referencias al reporte, el plan y este registro.
+
+[HECHO] Re-ejecución de la batería de ataques original (60 comprobaciones)
+  - Resultado: 57 "ok" y 3 marcas, analizadas una por una:
+    · B4: FALSA ALARMA del script. El docente que borró era el asignado por la rotación
+      (legítimo). Comprobado aparte: el estudiante ya no puede quitar el docente (403), un
+      docente no asignado no ve el proyecto (404) y solo el asignado borra (204).
+    · C6: FALSA ALARMA del script (busca la subcadena "=HYPERLINK"). El CSV real contiene
+      "'=cmd|..." y "'=HYPERLINK(...": neutralizado.
+    · C4 ("...que el sistema ignore previous instructions de formato..."): bloqueo
+      MANTENIDO a propósito (decisión documentada en F3).
+  - Antes de las correcciones: 37 VULNERABLE de 60.
+
+======================================================================
+VERIFICACIÓN FINAL (2026-11-14)
+======================================================================
+  Backend:  ruff check OK | ruff format OK (97 archivos) | pytest 351/351 (antes 224 + 1
+            falla) | alembic upgrade head + check sobre SQLite OK
+  Frontend: lint 0 problemas | tsc OK | vitest 11/11 (antes 2) | build OK |
+            npm audit 0 vulnerabilidades (antes: 1 alta + moderadas en producción;
+            críticas en desarrollo)
+  Pruebas de regresión: backend/tests/test_regresion_ataques.py (≈110 casos, uno o más por
+  hallazgo).
+
+PENDIENTES (requieren decisión o un entorno que no estaba disponible)
+  1. Activar la propuesta S12 (CA016/CA017/C017) en la rúbrica activa: la medición la
+     favorece (MAE mejora en v1, v2 y test; 0 falsos positivos). Ver la entrada S12.
+  2. Cambiar SECRET_KEY y la contraseña de BD del backend/.env local antes de cualquier
+     despliegue (hoy son los valores de ejemplo; la app avisa al arrancar).
+  3. Verificar con Docker Desktop encendido: `docker compose up --build` y
+     `curl http://localhost/api/v1/rubrica` (corrección de nginx, red interna, modelos en la
+     imagen).
+  4. Verificar las migraciones sobre PostgreSQL (`alembic upgrade head` + `alembic check`).
+  5. Opcional: migración de datos con html.unescape para las HU guardadas antes de F2 con
+     "&amp;" / "&lt;".
+  6. Observación: /auth/users devuelve nombre y correo de todos los usuarios a cualquier
+     sesión (Ley 1581). Conviene limitarlo por rol.
+  Nada se ha commiteado: todos los cambios están en el árbol de trabajo.
+
+======================================================================
+COMMITS - EN PAUSA (2026-11-14)
+======================================================================
+Pedido: organizar los cambios en commits por fase. Se detuvo antes de commitear nada:
+el usuario interrumpió la pregunta de cómo armar la historia y queda a la espera de sus
+instrucciones.
+
+Hechos encontrados al revisar git:
+  - Rama actual: master. Solo hay 3 commits (Sprint 0) y 52 archivos versionados.
+  - Todo el trabajo de los Sprints 1 a 7 (backend/app, tests, frontend/src, DataSet,
+    alembic, scripts, docker-compose, iniciar.bat, ...) nunca se commiteó.
+  - Consecuencia: no se puede hacer un commit por fase de corrección. En los archivos que
+    se tocaron, el trabajo previo de los sprints y las correcciones están mezclados y no hay
+    una versión anterior en git para separarlos.
+  - Archivos que probablemente no deberían versionarse:
+    · hucheck.db y backend/test_suite.db (bases locales; NO están en .gitignore).
+    · Base y Validando (raíz, 38 y 48 bytes): restos de mensajes de iniciar.bat escritos
+      por error a un archivo ("de datos 'hucheck_db' ya existe." / "conexion a PostgreSQL
+      en el puerto 5432...").
+    · .impeccable/ (7 MB, espacio de trabajo de la herramienta de diseño).
+    · .agents/ (reglas para agentes): decidir si se versiona.
+
+Opciones propuestas (pendientes de decisión del usuario), siempre en una rama nueva desde
+master:
+  A. Por área (recomendada): ~5 commits temáticos (backend, frontend, DataSet/rúbricas,
+     CI/Docker, documentos). Cada uno incluye el trabajo de los sprints y las correcciones;
+     los mensajes y este archivo explican qué corresponde a las pruebas adversarias.
+  B. Un solo commit "Sprint 7 + correcciones de pruebas adversarias".
+  C. No commitear: el usuario registra primero su trabajo de los sprints y después las
+     correcciones.
+Exclusiones propuestas: *.db en .gitignore; borrar Base y Validando; .impeccable/ en
+.gitignore; decidir sobre .agents/.
+
+Estado: no se creó rama, no se hizo commit, no se modificó .gitignore y no se borró nada.

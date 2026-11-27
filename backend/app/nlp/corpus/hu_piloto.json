@@ -1,0 +1,152 @@
+[
+  {
+    "id": "HU-OK-001",
+    "texto": "Como estudiante, quiero subir mis tareas en formato PDF para que el profesor las revise antes de la fecha límite.",
+    "categoria": "correcta",
+    "notas": "Plantilla ROL-ACCIÓN-BENEFICIO completa. Concreto y atómico."
+  },
+  {
+    "id": "HU-OK-002",
+    "texto": "Como docente, quiero ver el historial de entregas de cada estudiante para hacer un seguimiento del progreso durante el semestre.",
+    "categoria": "correcta",
+    "notas": "ROL-ACCIÓN-BENEFICIO claros. Sin términos vagos. Atómico."
+  },
+  {
+    "id": "HU-OK-003",
+    "texto": "Como administrador del sistema, quiero crear nuevos proyectos académicos con nombre, descripción y fecha de inicio para organizar el trabajo de los equipos.",
+    "categoria": "correcta",
+    "notas": "Acción concreta con parámetros explícitos. Beneficio claro."
+  },
+  {
+    "id": "HU-OK-004",
+    "texto": "Como estudiante, quiero recibir una notificación por correo electrónico cuando el profesor califique mi historia de usuario para saber si necesito hacer correcciones.",
+    "categoria": "correcta",
+    "notas": "Canal concreto (correo), disparador claro, beneficio explícito."
+  },
+  {
+    "id": "HU-OK-005",
+    "texto": "Como evaluador, quiero exportar los resultados de evaluación en formato CSV para analizarlos en una hoja de cálculo.",
+    "categoria": "correcta",
+    "notas": "Formato concreto (CSV), herramienta destino mencionada."
+  },
+  {
+    "id": "HU-OK-006",
+    "texto": "Como estudiante, quiero ver el puntaje obtenido en cada dimensión de la rúbrica para entender mis áreas de mejora.",
+    "categoria": "correcta",
+    "notas": "Especifica el nivel de detalle del puntaje. Beneficio orientado al aprendizaje."
+  },
+  {
+    "id": "HU-OK-007",
+    "texto": "Como docente, quiero configurar los pesos de cada dimensión de la rúbrica antes de iniciar la evaluación para adaptar los criterios al contexto del curso.",
+    "categoria": "correcta",
+    "notas": "Acción con condición de temporalidad clara. Beneficio justificado."
+  },
+  {
+    "id": "HU-EST-001",
+    "texto": "Como estudiante, quiero que el sistema funcione rápido para poder usarlo fácilmente.",
+    "categoria": "terminos_vagos",
+    "notas": "Contiene 'rápido' y 'fácilmente'. Ni la acción ni el beneficio son medibles."
+  },
+  {
+    "id": "HU-EST-002",
+    "texto": "Como usuario, quiero una interfaz amigable y sencilla para que sea intuitiva.",
+    "categoria": "terminos_vagos",
+    "notas": "Múltiples términos vagos: amigable, sencilla, intuitiva. ROL genérico."
+  },
+  {
+    "id": "HU-EST-003",
+    "texto": "Como docente, quiero que la herramienta sea eficiente para ahorrar tiempo en las evaluaciones.",
+    "categoria": "terminos_vagos",
+    "notas": "'Eficiente' sin métrica concreta. 'Ahorrar tiempo' vago sin cantidad."
+  },
+  {
+    "id": "HU-EST-004",
+    "texto": "Como administrador, quiero que el sistema sea robusto y escalable para manejar muchos usuarios.",
+    "categoria": "terminos_vagos",
+    "notas": "Requisito no funcional con términos vagos. Sin cifra concreta de usuarios."
+  },
+  {
+    "id": "HU-SRO-001",
+    "texto": "Quiero subir mis tareas en PDF para que el profesor las revise.",
+    "categoria": "sin_rol",
+    "notas": "Falta el ROL. No se sabe quién realiza la acción."
+  },
+  {
+    "id": "HU-SRO-002",
+    "texto": "Necesito poder ver el historial de calificaciones.",
+    "categoria": "sin_rol",
+    "notas": "Sin ROL explícito. Sin beneficio."
+  },
+  {
+    "id": "HU-SBN-001",
+    "texto": "Como estudiante, quiero subir mis tareas en formato PDF.",
+    "categoria": "sin_beneficio",
+    "notas": "ROL y ACCIÓN presentes, pero falta el BENEFICIO ('para qué')."
+  },
+  {
+    "id": "HU-SBN-002",
+    "texto": "Como docente, quiero exportar los resultados de evaluación en CSV.",
+    "categoria": "sin_beneficio",
+    "notas": "Falta la justificación del valor de la funcionalidad."
+  },
+  {
+    "id": "HU-SBN-003",
+    "texto": "Como administrador, quiero crear proyectos con nombre y descripción.",
+    "categoria": "sin_beneficio",
+    "notas": "La HU describe la acción pero no el valor que aporta."
+  },
+  {
+    "id": "HU-ATM-001",
+    "texto": "Como estudiante, quiero subir mis tareas y también ver las calificaciones del profesor, así como recibir notificaciones por correo, para estar al día con mi progreso.",
+    "categoria": "no_atomica",
+    "notas": "Tres funcionalidades distintas: subir, ver calificaciones, recibir notificaciones."
+  },
+  {
+    "id": "HU-ATM-002",
+    "texto": "Como docente, quiero crear rúbricas de evaluación y asignarlas a los proyectos y además ver estadísticas globales para tener control total del proceso.",
+    "categoria": "no_atomica",
+    "notas": "Contiene 'y además'. Deben ser al menos dos HUs separadas."
+  },
+  {
+    "id": "HU-ATM-003",
+    "texto": "Como administrador, quiero gestionar usuarios, proyectos y reportes del sistema para mantener todo organizado.",
+    "categoria": "no_atomica",
+    "notas": "Tres objetos de gestión distintos. Cada uno merece su propia HU."
+  },
+  {
+    "id": "HU-MIX-001",
+    "texto": "Como usuario, quiero subir mis archivos rápidamente y también ver reportes bonitos para usarlo bien.",
+    "categoria": "multiple_defectos",
+    "notas": "ROL genérico, términos vagos (rápidamente, bonitos, bien), no atómica."
+  },
+  {
+    "id": "HU-MIX-002",
+    "texto": "Necesito que el sistema sea bueno y eficiente.",
+    "categoria": "multiple_defectos",
+    "notas": "Sin ROL, sin ACCIÓN clara, sin BENEFICIO, múltiples términos vagos."
+  },
+  {
+    "id": "HU-MIX-003",
+    "texto": "Como docente, quiero que mis estudiantes puedan subir sus trabajos y revisarlos fácilmente para que todo sea mejor.",
+    "categoria": "multiple_defectos",
+    "notas": "ROL inverso (docente hablando de lo que hace el estudiante), términos vagos, beneficio vago."
+  },
+  {
+    "id": "HU-OK-008",
+    "texto": "Como estudiante, quiero filtrar mis historias de usuario por estado (pendiente, aprobada, rechazada) para identificar cuáles necesitan corrección.",
+    "categoria": "correcta",
+    "notas": "Estados concretos enumerados. Acción y beneficio claros."
+  },
+  {
+    "id": "HU-OK-009",
+    "texto": "Como docente, quiero asignar un comentario textual a cada hallazgo de la evaluación automática para contextualizar la retroalimentación al estudiante.",
+    "categoria": "correcta",
+    "notas": "Entidades claras: hallazgo, evaluación, comentario. Beneficio orientado al destinatario."
+  },
+  {
+    "id": "HU-OK-010",
+    "texto": "Como estudiante, quiero ver una lista de las sugerencias de mejora para cada dimensión evaluada para saber exactamente cómo corregir mi historia de usuario.",
+    "categoria": "correcta",
+    "notas": "Granularidad correcta. El beneficio es específico y orientado a la acción."
+  }
+]

@@ -1,0 +1,154 @@
+PROMPTS DE DATOS SINTETICOS v3 - GUIA DE USO
+=============================================
+
+Esta guia NO se envia al modelo generador. Es para quien genera los datos y
+para la recalibracion del motor de evaluacion.
+
+
+1. QUE HAY EN ESTA CARPETA
+--------------------------
+
+Seis prompts, uno por dominio. Cada uno pide 50 historias NUEVAS en una sola
+respuesta (HU-51 a HU-100), separadas en 8 lotes con comentarios.
+
+  Prompt v3 - Dominio 1 - Gestion academica universitaria.txt
+  Prompt v3 - Dominio 2 - Salud y clinica hospitalaria.txt
+  Prompt v3 - Dominio 3 - Plataforma financiera.txt
+  Prompt v3 - Dominio 4 - Logistica WMS y ultima milla.txt
+  Prompt v3 - Dominio 5 - Gestion agricola cacao y cafe.txt
+  Prompt v3 - Dominio 6 - Hoteleria y turismo.txt
+
+Los seis son identicos salvo dos cosas: el dominio y la lista final de
+"TEMAS YA USADOS", que contiene los 50 titulos que ese dominio ya tiene en
+dominio-N-dataset.json. Esa lista es lo que obliga al modelo a no repetir.
+
+El prompt original (Prompt Datos sinteticos.txt) se conserva sin cambios.
+
+
+2. COMO USARLOS
+---------------
+
+  1. Abrir un chat nuevo por cada dominio (no reutilizar el mismo chat).
+  2. Pegar el prompt completo, sin modificarlo.
+  3. Si la respuesta se corta antes de HU-100, escribir: continua
+     El prompt le indica al modelo que siga desde donde quedo.
+  4. Guardar la respuesta en un archivo nuevo, por ejemplo
+     dominio-1-dataset-v3.json. No mezclarla con los archivos actuales hasta
+     validarla.
+
+Resultado esperado: 6 x 50 = 300 historias nuevas.
+
+Aviso: 50 historias con criterios y todas las claves es una respuesta muy
+larga. Es probable que el modelo necesite uno o dos "continua". Si ademas
+empieza a acortar las historias o a repetir temas hacia el final, conviene
+pedir menos por tanda.
+
+
+3. PLAN DE LOTES DENTRO DE CADA PROMPT
+--------------------------------------
+
+  Lote 1   HU-51 a HU-58    8 HU   claridad
+  Lote 2   HU-59 a HU-65    7 HU   claridad
+  Lote 3   HU-66 a HU-73    8 HU   atomicidad
+  Lote 4   HU-74 a HU-80    7 HU   atomicidad
+  Lote 5   HU-81 a HU-85    5 HU   independencia y negociabilidad
+  Lote 6   HU-86 a HU-90    5 HU   valor y estimabilidad
+  Lote 7   HU-91 a HU-95    5 HU   verificabilidad y Gherkin
+  Lote 8   HU-96 a HU-100   5 HU   general
+
+Proporcion: 30 % claridad, 30 % atomicidad y 10 % cada uno de los demas.
+
+Calidad de las 50: 10 buenas, 12 con un error, 15 con dos, 8 con tres y
+5 muy malas.
+
+
+4. QUE CAMBIO RESPECTO AL PROMPT ORIGINAL
+-----------------------------------------
+
+  - Criterio nuevo C (Clara) en la rubrica y en la salida. El dataset de
+    300 HU no tiene etiqueta de claridad.
+  - Grupo D (errores 23 a 34): claridad.
+  - Grupo E (errores 35 a 44): atomicidad, con S = 1 para casos intermedios.
+    En el dataset actual S solo vale 0 o 2.
+  - Grupos F, G y H (errores 45 a 62): independencia, negociabilidad, valor,
+    estimabilidad, verificabilidad y Gherkin.
+  - Trampas: casos validos que parecen error ("usuario y contrasena").
+    Miden cuando el motor castiga de mas.
+  - Claves nuevas en la salida: C, evidencias, trampas, perfil_estudiante,
+    foco_lote, hu_corregida.
+  - Los errores 1 a 22 conservan su numero, asi que las 300 HU existentes
+    siguen siendo compatibles. Los errores 4 y 12 ahora tambien topan C.
+  - La salida lleva comentarios // entre lotes, igual que los archivos
+    dominio-2 a dominio-6 actuales. Para leerla como JSON hay que quitar
+    primero las lineas que empiezan por //.
+
+
+5. VALIDACION DE CADA ARCHIVO ANTES DE USARLO
+---------------------------------------------
+
+  1. Estan las 50 historias, de HU-51 a HU-100, sin saltos ni repetidas.
+  2. Al quitar los comentarios //, el archivo es un arreglo JSON valido y
+     cada elemento tiene todas las claves.
+  3. Cada "fragmento" no vacio aparece literalmente en "hu" o en "ca".
+  4. Las notas respetan los topes de los errores declarados.
+  5. En los lotes 1 a 4, C y S toman los valores 0, 1 y 2.
+  6. Ninguna historia con trampa tiene baja la nota del criterio que la
+     trampa pone a prueba.
+  7. Ningun tema repite uno de la lista "TEMAS YA USADOS".
+  8. Revision humana de una muestra (por ejemplo, 5 historias por dominio):
+     el modelo generador tambien se equivoca al calificar.
+
+Los puntos 1 a 5 se pueden automatizar con un script. Todavia no existe.
+
+
+6. RUBRICA DEL DATASET Y DIMENSIONES DEL MOTOR
+----------------------------------------------
+
+  Dimension del motor     Criterios del dataset que la respaldan
+  ---------------------   ---------------------------------------------
+  estructura              V (y C cuando el error es el 4)
+  claridad                C, T (terminos vagos), N (imposicion tecnica)
+  atomicidad              S
+  estimabilidad           E, I
+  criterios_ac            G, T
+
+
+7. ERRORES DEL CATALOGO Y REGLAS DEL MOTOR
+------------------------------------------
+
+Es la correspondencia esperada, armada a partir de las descripciones de
+rubrica_v2.yml. Hay que verificarla contra evaluator.py al recalibrar.
+
+  Regla del motor                              Errores del catalogo
+  ------------------------------------------   --------------------
+  E001 Falta el rol / E009 requisito            3
+  E003 Falta el beneficio                       5
+  E005 Rol generico                             1
+  E006 Rol tecnico                              2, 8
+  E007 Beneficio tautologico                    6, 7
+  E008 Plantilla sin diligenciar                4
+  C001 Termino vago                             13, 25, 34, 56
+  C002 Pronombre ambiguo                        23, 29
+  C003 Negacion doble o condicion compleja      24, 33
+  C004 Imposicion de tecnologia                 9, 14, 48
+  C005 Contradiccion HU-CA                      26
+  C006 Criterios visuales o subjetivos          18, 20
+  A001 Historia compuesta                       10, 35, 37
+  A002 Conector sospechoso                      38, 41
+  A003 Scope creep en criterios                 43
+  EST001 HU demasiado corta                     55
+  EST003 Alcance masivo                         12, 36, 53
+  EST004 Dependencia bloqueante                 11, 45, 46
+  CA001 Sin criterios                           15
+  CA002 Sin formato Gherkin                     17, 62
+  CA003 Falta "Entonces"                        60
+  CA004 Ambiguedad en criterios                 18, 57
+  CA005 Falta "Dado"                            59
+  CA006 Mezcla de idiomas                       21
+  CA007 Varios "Cuando"                         19
+  CA008 Acoplado a interfaz                     20
+  CA009 Tautologico o sin datos                 16, 22
+  CA010 Cobertura incompleta                    58
+
+  Sin regla en el motor (candidatos a reglas nuevas):
+  27, 28, 30, 31, 32, 39, 40, 42, 44, 47, 49, 50, 51, 52, 54, 61

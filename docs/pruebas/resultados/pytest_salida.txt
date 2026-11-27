@@ -1,0 +1,33 @@
+........................................................................ [ 19%]
+........................................................................ [ 39%]
+........................................................................ [ 58%]
+........................................................................ [ 78%]
+........................................................................ [ 98%]
+.......                                                                  [100%]
+============================== warnings summary ===============================
+.venv\Lib\site-packages\starlette\testclient.py:40
+  C:\Users\camil\OneDrive\Desktop\U\TG\HU-CHECK-UTS\backend\.venv\Lib\site-packages\starlette\testclient.py:40: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+
+.venv\Lib\site-packages\spacy\cli\_util.py:23
+  C:\Users\camil\OneDrive\Desktop\U\TG\HU-CHECK-UTS\backend\.venv\Lib\site-packages\spacy\cli\_util.py:23: DeprecationWarning: Importing 'parser.split_arg_string' is deprecated, it will only be available in 'shell_completion' in Click 9.0.
+    from click.parser import split_arg_string
+
+tests/test_asignacion_docentes.py: 12 warnings
+tests/test_coexistence_and_reviews.py: 14 warnings
+tests/test_criterios_docente.py: 16 warnings
+tests/test_deletion_and_criteria.py: 27 warnings
+tests/test_docente_filter.py: 4 warnings
+tests/test_regresion_ataques.py: 209 warnings
+tests/test_security_blocks.py: 23 warnings
+tests/test_sprint5.py: 2 warnings
+tests/test_sprint6.py: 9 warnings
+tests/test_sprint7.py: 10 warnings
+tests/test_sprint8.py: 73 warnings
+  C:\Users\camil\OneDrive\Desktop\U\TG\HU-CHECK-UTS\backend\.venv\Lib\site-packages\jose\jwt.py:311: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    now = timegm(datetime.utcnow().utctimetuple())
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: C:\Users\camil\OneDrive\Desktop\U\TG\HU-CHECK-UTS\docs\pruebas\resultados\pytest_junit.xml -
+367 passed, 401 warnings in 108.26s (0:01:48)
+exit=0

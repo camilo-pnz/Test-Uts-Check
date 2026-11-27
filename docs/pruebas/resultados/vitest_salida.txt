@@ -1,0 +1,54 @@
+
+ RUN  v5.1.0 C:/Users/camil/OneDrive/Desktop/U/TG/HU-CHECK-UTS/frontend
+
+Error: AggregateError
+    at Object.dispatchError (C:\Users\camil\OneDrive\Desktop\U\TG\HU-CHECK-UTS\frontend\node_modules\jsdom\lib\jsdom\living\xhr\xhr-utils.js:63:19)
+    at Request.<anonymous> (C:\Users\camil\OneDrive\Desktop\U\TG\HU-CHECK-UTS\frontend\node_modules\jsdom\lib\jsdom\living\xhr\XMLHttpRequest-impl.js:655:18)
+    at Request.emit (node:events:521:24)
+    at ClientRequest.<anonymous> (C:\Users\camil\OneDrive\Desktop\U\TG\HU-CHECK-UTS\frontend\node_modules\jsdom\lib\jsdom\living\helpers\http-request.js:127:14)
+    at ClientRequest.emit (node:events:509:28)
+    at emitErrorEvent (node:_http_client:112:11)
+    at Socket.socketErrorListener (node:_http_client:745:5)
+    at Socket.emit (node:events:509:28)
+    at emitErrorNT (node:internal/streams/destroy:170:8)
+    at emitErrorCloseNT (node:internal/streams/destroy:129:3) undefined
+Error: AggregateError
+    at Object.dispatchError (C:\Users\camil\OneDrive\Desktop\U\TG\HU-CHECK-UTS\frontend\node_modules\jsdom\lib\jsdom\living\xhr\xhr-utils.js:63:19)
+    at Request.<anonymous> (C:\Users\camil\OneDrive\Desktop\U\TG\HU-CHECK-UTS\frontend\node_modules\jsdom\lib\jsdom\living\xhr\XMLHttpRequest-impl.js:655:18)
+    at Request.emit (node:events:521:24)
+    at ClientRequest.<anonymous> (C:\Users\camil\OneDrive\Desktop\U\TG\HU-CHECK-UTS\frontend\node_modules\jsdom\lib\jsdom\living\helpers\http-request.js:127:14)
+    at ClientRequest.emit (node:events:509:28)
+    at emitErrorEvent (node:_http_client:112:11)
+    at Socket.socketErrorListener (node:_http_client:745:5)
+    at Socket.emit (node:events:509:28)
+    at emitErrorNT (node:internal/streams/destroy:170:8)
+    at emitErrorCloseNT (node:internal/streams/destroy:129:3) undefined
+Error: AggregateError
+    at Object.dispatchError (C:\Users\camil\OneDrive\Desktop\U\TG\HU-CHECK-UTS\frontend\node_modules\jsdom\lib\jsdom\living\xhr\xhr-utils.js:63:19)
+    at Request.<anonymous> (C:\Users\camil\OneDrive\Desktop\U\TG\HU-CHECK-UTS\frontend\node_modules\jsdom\lib\jsdom\living\xhr\XMLHttpRequest-impl.js:655:18)
+    at Request.emit (node:events:521:24)
+    at ClientRequest.<anonymous> (C:\Users\camil\OneDrive\Desktop\U\TG\HU-CHECK-UTS\frontend\node_modules\jsdom\lib\jsdom\living\helpers\http-request.js:127:14)
+    at ClientRequest.emit (node:events:509:28)
+    at emitErrorEvent (node:_http_client:112:11)
+    at Socket.socketErrorListener (node:_http_client:745:5)
+    at Socket.emit (node:events:509:28)
+    at emitErrorNT (node:internal/streams/destroy:170:8)
+    at emitErrorCloseNT (node:internal/streams/destroy:129:3) undefined
+Error: AggregateError
+    at Object.dispatchError (C:\Users\camil\OneDrive\Desktop\U\TG\HU-CHECK-UTS\frontend\node_modules\jsdom\lib\jsdom\living\xhr\xhr-utils.js:63:19)
+    at Request.<anonymous> (C:\Users\camil\OneDrive\Desktop\U\TG\HU-CHECK-UTS\frontend\node_modules\jsdom\lib\jsdom\living\xhr\XMLHttpRequest-impl.js:655:18)
+    at Request.emit (node:events:521:24)
+    at ClientRequest.<anonymous> (C:\Users\camil\OneDrive\Desktop\U\TG\HU-CHECK-UTS\frontend\node_modules\jsdom\lib\jsdom\living\helpers\http-request.js:127:14)
+    at ClientRequest.emit (node:events:509:28)
+    at emitErrorEvent (node:_http_client:112:11)
+    at Socket.socketErrorListener (node:_http_client:745:5)
+    at Socket.emit (node:events:509:28)
+    at emitErrorNT (node:internal/streams/destroy:170:8)
+    at emitErrorCloseNT (node:internal/streams/destroy:129:3) undefined
+
+ Test Files  6 passed (6)
+      Tests  18 passed (18)
+   Start at  16:05:17
+   Duration  4.31s (environment 62%, import 18%, setup 11%, tests 7%, transform 2%, worker 1%)
+
+exit=0

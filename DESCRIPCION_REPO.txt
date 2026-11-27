@@ -1,0 +1,27 @@
+HU-CHECK UTS - DESCRIPCION DEL REPOSITORIO (EN INGLES)
+=======================================================
+
+ABOUT (campo "About" de GitHub, max. 350 caracteres)
+-----------------------------------------------------
+Automated quality assessment of software user stories using NLP (spaCy) and a calibrated INVEST-based rubric. FastAPI + React platform with Gherkin analysis, semantic duplicate detection, optional generative-AI feedback, and built-in input security. Undergraduate thesis project, UTS 2026-2.
+
+
+TOPICS SUGERIDOS
+----------------
+nlp spacy user-stories invest requirements-engineering fastapi react typescript gherkin software-quality agile thesis
+
+
+INTRO LARGA PARA EL README
+--------------------------
+HU-CHECK UTS is an academic tool that evaluates the quality of user stories in software projects. It was developed as an undergraduate thesis (Trabajo de Grado) at Unidades Tecnologicas de Santander (UTS), 2026-2.
+
+Key features
+- Rule-based NLP engine (spaCy Spanish model) scoring each story across five dimensions: structure, clarity, atomicity, estimability, and acceptance criteria, grounded in the INVEST principles.
+- Calibrated rubric using a cap-based scoring model validated against a hand-labeled Gold Standard dataset of 600 user stories. Results fall into approved (>=80), needs review (60-79), or rejected (<60).
+- Gherkin analysis of acceptance criteria, with actionable improvement suggestions.
+- Semantic similarity (sentence-transformers) to detect duplicate or overlapping stories.
+- Optional generative AI (Ollama or Gemini) with an offline heuristic fallback, so the core flow never depends on an external LLM.
+- Security hardening (OWASP-aligned): input sanitization, prompt-injection and gibberish blocking, rate limiting, security headers, and a teacher-reviewed appeal process.
+- Project and role management for students and instructors, with analytics, expert reviews, and exports.
+
+Tech stack: Python 3.12, FastAPI, SQLAlchemy/Alembic (PostgreSQL or SQLite), spaCy, sentence-transformers, React 18, TypeScript, Vite, Zustand, React Query, Tailwind, Docker.

@@ -1,0 +1,14 @@
+# Contexto mínimo para la imagen única (Dockerfile de la raíz)
+.git
+**/node_modules
+**/.venv
+**/__pycache__
+**/.pytest_cache
+**/.ruff_cache
+**/*.db
+**/.env
+frontend/dist
+docs
+DataSet
+.impeccable
+HU_Prueba

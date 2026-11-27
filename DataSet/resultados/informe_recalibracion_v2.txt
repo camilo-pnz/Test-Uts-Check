@@ -1,0 +1,137 @@
+INFORME DE RECALIBRACION - RUBRICA v3 (2.0.0) CON EL DATASET v2
+================================================================
+
+Rubrica anterior: rubrica_v2.yml (1.3.0)   Rubrica nueva: rubrica_v3.yml (2.0.0)
+Etiqueta humana: suma de criterios INVEST (0-2) llevada a 0-100.
+Escala de salida: 0-100; bandas: aprobada >= 80, revision 60-79, rechazada < 60.
+
+Dataset v2 — 20 % de PRUEBA (60 HU que el ajuste nunca vio)
+-----------------------------------------------------------
+  rubrica anterior       MAE= 11.69  RMSE= 15.11  sesgo= +5.18  Pearson=0.759  Spearman=0.486  acierto de banda=73.3 %
+  rubrica nueva          MAE=  7.60  RMSE=  9.31  sesgo= +2.25  Pearson=0.916  Spearman=0.684  acierto de banda=85.0 %
+
+  característica media ant media nue desv ant desv nue HU cambian  MAE ant  MAE nue  r ant  r nue
+  estructura          79.8      86.7     37.4     31.4         12    16.42     3.33  0.545  0.924
+  claridad            89.2      83.1     23.6     24.8         27    19.83     8.89  0.428  0.854
+  atomicidad          88.4      72.5     31.9     39.2         17    23.42    10.83  0.337  0.697
+  estimabilidad       85.1      87.9     24.7     18.5         27    15.50     7.50  0.466  0.646
+  criterios_ac        83.8      79.2     32.0     34.8         13     8.92     8.33  0.872  0.862
+  GLOBAL              84.9      81.9     20.7     22.5         49    11.69     7.60  0.759  0.916
+
+Dataset v2 — 80 % de entrenamiento (240 HU, usadas para ajustar)
+----------------------------------------------------------------
+  rubrica anterior       MAE= 11.35  RMSE= 14.43  sesgo= +3.91  Pearson=0.749  Spearman=0.554  acierto de banda=75.8 %
+  rubrica nueva          MAE=  6.40  RMSE=  8.84  sesgo= +1.73  Pearson=0.900  Spearman=0.802  acierto de banda=82.9 %
+
+  característica media ant media nue desv ant desv nue HU cambian  MAE ant  MAE nue  r ant  r nue
+  estructura          76.0      86.0     39.0     30.7         61    17.65     2.71  0.551  0.930
+  claridad            86.7      84.1     26.8     21.9        116    18.53     8.68  0.440  0.779
+  atomicidad          92.1      77.3     26.8     35.9         65    18.19     6.25  0.475  0.830
+  estimabilidad       89.2      86.9     23.2     20.9         99    15.00     7.08  0.400  0.760
+  criterios_ac        83.1      78.3     30.9     32.7         64     9.29     5.73  0.836  0.901
+  GLOBAL              84.7      82.5     20.1     19.6        199    11.35     6.40  0.749  0.900
+
+Dataset v1 — 300 HU (control; no se usó para ajustar)
+-----------------------------------------------------
+  rubrica anterior       MAE=  5.00  RMSE=  8.24  sesgo= -2.01  Pearson=0.941  Spearman=0.905  acierto de banda=86.0 %
+  rubrica nueva          MAE=  5.87  RMSE=  9.12  sesgo= +0.81  Pearson=0.910  Spearman=0.855  acierto de banda=78.3 %
+
+  característica media ant media nue desv ant desv nue HU cambian  MAE ant  MAE nue  r ant  r nue
+  estructura          77.7      83.0     37.2     34.6         60    13.95     8.33  0.668  0.788
+  claridad            78.2      85.4     37.7     25.2         94    12.73    11.75  0.811  0.728
+  atomicidad          87.7      85.3     32.9     33.2         19     0.00     3.33  1.000  0.919
+  estimabilidad       83.2      91.7     31.7     17.6         74     6.77     4.33  0.917  0.840
+  criterios_ac        75.9      70.8     28.9     33.8        128     7.08     3.58  0.931  0.930
+  GLOBAL              79.8      82.7     23.5     21.6        213     5.00     5.87  0.941  0.910
+
+HU CON MAYOR CAMBIO DE CALIFICACION (v2, 300 HU)
+------------------------------------------------
+  HU-499 lo del combustible  [train]
+     anterior 73.1 -> nuevo 16.7 (cambio -56.4); humano 25.0
+     dimensiones: estructura 35->0, claridad 100->33, atomicidad 100->0, estimabilidad 100->0, criterios_ac 55->25
+     reglas nuevas: A005 Épica en una frase corta; A007 Varios roles; C001 Término vago detectado; C007 Varios términos vagos o vaguedad en el núcleo; C016 Tema completo sin precisar; CA014 La HU pide algo que no se puede comprobar; E010 Varios roles en una misma historia; EST003 Alcance masivo no estimable (Épica); EST004 Dependencia de otra historia (No Independiente)
+     reglas que ya no aplican: ninguna
+
+  HU-371 Daños y mantenimientos de equipos biomédicos  [test]
+     anterior 88.8 -> nuevo 48.4 (cambio -40.4); humano 43.8
+     dimensiones: claridad 65->33, atomicidad 100->0, estimabilidad 65->75, criterios_ac 100->50
+     reglas nuevas: A001 Historia compuesta / Épica detectada; C007 Varios términos vagos o vaguedad en el núcleo; CA014 La HU pide algo que no se puede comprobar
+     reglas que ya no aplican: ninguna
+
+  HU-362 Resumen semanal de telemonitoreo de presión arterial  [train]
+     anterior 100.0 -> nuevo 62.4 (cambio -37.6); humano 75.0
+     dimensiones: claridad 100->33, estimabilidad 100->75, criterios_ac 100->50
+     reglas nuevas: C001 Término vago detectado; C007 Varios términos vagos o vaguedad en el núcleo; CA014 La HU pide algo que no se puede comprobar; EST006 Incertidumbre por ambigüedad o contradicción
+     reglas que ya no aplican: ninguna
+
+  HU-328 Recarga de celular a terceros  [train]
+     anterior 56.1 -> nuevo 93.0 (cambio +36.9); humano 75.0
+     dimensiones: estructura 30->100, atomicidad 0->50, estimabilidad 25->100
+     reglas nuevas: A008 Varios beneficios sin relación
+     reglas que ya no aplican: E005, EST003
+
+  HU-530 Vaciado del tanque de aguas mieles  [train]
+     anterior 56.1 -> nuevo 93.0 (cambio +36.9); humano 81.2
+     dimensiones: estructura 30->100, atomicidad 0->50, estimabilidad 25->100
+     reglas nuevas: A008 Varios beneficios sin relación
+     reglas que ya no aplican: E005, EST003
+
+  HU-478 Turnos de montacarguistas  [train]
+     anterior 100.0 -> nuevo 63.3 (cambio -36.7); humano 56.2
+     dimensiones: claridad 100->67, atomicidad 100->0, criterios_ac 100->50
+     reglas nuevas: A001 Historia compuesta / Épica detectada; C001 Término vago detectado; CA014 La HU pide algo que no se puede comprobar
+     reglas que ya no aplican: ninguna
+
+  HU-376 Revisión mensual del carro de paro  [train]
+     anterior 100.0 -> nuevo 64.3 (cambio -35.7); humano 62.5
+     dimensiones: claridad 100->67, atomicidad 100->50, criterios_ac 100->25
+     reglas nuevas: A002 Conector o posdata que añade otro requisito; A008 Varios beneficios sin relación; C006 Criterios acoplados a interfaz visual o subjetivos; CA004 Resultado ambiguo o no observable
+     reglas que ya no aplican: ninguna
+
+  HU-398 Liquidación de paquetes quirúrgicos  [train]
+     anterior 100.0 -> nuevo 64.6 (cambio -35.4); humano 75.0
+     dimensiones: claridad 100->67, estimabilidad 100->25, criterios_ac 100->50
+     reglas nuevas: C001 Término vago detectado; CA014 La HU pide algo que no se puede comprobar; EST004 Dependencia de otra historia (No Independiente); EST006 Incertidumbre por ambigüedad o contradicción
+     reglas que ya no aplican: ninguna
+
+  HU-469 Jaula de zona de reparto al escanear la guia  [train]
+     anterior 66.8 -> nuevo 100.0 (cambio +33.2); humano 100.0
+     dimensiones: estructura 0->100, claridad 65->100, estimabilidad 65->100
+     reglas nuevas: ninguna
+     reglas que ya no aplican: C001, E001, E003, EST006
+
+  HU-477 Torre y apartamento en la guia  [train]
+     anterior 50.7 -> nuevo 83.2 (cambio +32.5); humano 68.8
+     dimensiones: estructura 0->50, claridad 65->100, estimabilidad 100->75, criterios_ac 25->75
+     reglas nuevas: CA011 Lista comprobable sin formato Gherkin; E011 Tarea demasiado pequeña; EST010 Tarea demasiado pequeña
+     reglas que ya no aplican: C006, CA002, E001
+
+  HU-462 Franja horaria de entrega elegida por el cliente  [train]
+     anterior 57.3 -> nuevo 89.8 (cambio +32.5); humano 75.0
+     dimensiones: estructura 30->100, claridad 65->100, estimabilidad 100->75, criterios_ac 25->75
+     reglas nuevas: CA011 Lista comprobable sin formato Gherkin; EST007 Depende de un tercero no disponible
+     reglas que ya no aplican: C006, CA002, E005
+
+  HU-474 Registro de peajes del viaje  [train]
+     anterior 100.0 -> nuevo 68.5 (cambio -31.5); humano 93.8
+     dimensiones: claridad 100->50, atomicidad 100->50, estimabilidad 100->50
+     reglas nuevas: A002 Conector o posdata que añade otro requisito; C016 Tema completo sin precisar; EST003 Alcance masivo no estimable (Épica)
+     reglas que ya no aplican: ninguna
+
+  HU-432 Invitados a la ceremonia de grado  [test]
+     anterior 55.8 -> nuevo 86.2 (cambio +30.4); humano 81.2
+     dimensiones: estructura 0->100, claridad 35->83, estimabilidad 25->50
+     reglas nuevas: C012 Dicta la interfaz
+     reglas que ya no aplican: C004, E001
+
+  HU-526 Certificado de origen y fletes de exportación  [train]
+     anterior 56.0 -> nuevo 86.0 (cambio +30.0); humano 81.2
+     dimensiones: estructura 0->100, atomicidad 5->0, estimabilidad 65->100
+     reglas nuevas: ninguna
+     reglas que ya no aplican: E001, EST003
+
+  HU-518 Árboles de sombrío por lote  [test]
+     anterior 56.1 -> nuevo 86.0 (cambio +29.9); humano 87.5
+     dimensiones: estructura 30->100, estimabilidad 25->100
+     reglas nuevas: ninguna
+     reglas que ya no aplican: E005, EST003

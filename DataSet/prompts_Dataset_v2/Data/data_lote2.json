@@ -1,0 +1,2092 @@
+[
+  {
+    "titulo_hu": "HU-51 Activación de código azul desde la estación de enfermería",
+    "hu": "Como enfermera jefe de urgencias quiero activar el codigo azul desde la estacion de enfermeria indicando el cubiculo del paciente para que el equipo de reanimacion llegue sin perder tiempo buscando donde es la emergencia",
+    "ca": "Escenario 1: Activación con cubículo indicado\nDado que hay un paciente en paro cardiorrespiratorio en el cubículo 4 de urgencias\nCuando la enfermera jefe activa el código azul indicando el cubículo 4\nEntonces los 5 integrantes del equipo de reanimación de turno reciben una alerta con el cubículo 4 y la fecha y hora de activación\n\nEscenario 2: Activación sin cubículo\nDado que la enfermera jefe inició la activación del código azul\nCuando intenta confirmarla sin indicar el cubículo\nEntonces el sistema no envía la alerta y muestra el mensaje \"Indique el cubículo del paciente\"",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "C": 2,
+    "G": 2,
+    "errores": [],
+    "evidencias": [],
+    "trampas": [
+      "'y' legítimo entre sustantivos: 'la fecha y hora de activación'"
+    ],
+    "ruido_redaccion": [
+      "tildes omitidas",
+      "frase larga sin comas"
+    ],
+    "perfil_estudiante": "La enfermera que estudia de noche y escribe tal cual lo vive en el turno",
+    "foco_lote": "claridad",
+    "hu_corregida": "",
+    "motivo_principal": "HU correcta: rol concreto, una sola acción, beneficio claro y escenarios de éxito y rechazo con datos.",
+    "motivo_secundario": "",
+    "justificacion": "Rol, acción y beneficio son concretos y la historia tiene un solo objetivo. Los dos escenarios cubren el éxito y el rechazo con datos observables (cubículo, número de integrantes, mensaje). La falta de tildes es ruido y no resta."
+  },
+  {
+    "titulo_hu": "HU-52 Registro de paciente no identificado (NN) en urgencias",
+    "hu": "Como medico de urgencias quiero registrar al paciente que llega inconsciente y sin documento con un identificador temporal como lo que se hizo con el de la moto, para poder ordenarle examenes y medicamentos sin esperar a que lo identifiquen",
+    "ca": "Dado que llega a urgencias un paciente inconsciente, sin documento de identidad y sin acompañante\nCuando el médico lo registra como paciente no identificado\nEntonces el sistema le asigna un identificador temporal con el formato NN-AAAAMMDD-consecutivo, por ejemplo NN-20261110-003\nY el identificador queda disponible para crear órdenes de laboratorio y de medicamentos",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "C": 1,
+    "G": 2,
+    "errores": [
+      23
+    ],
+    "evidencias": [
+      {
+        "error": 23,
+        "donde": "hu",
+        "fragmento": "como lo que se hizo con el de la moto",
+        "sutil": true
+      }
+    ],
+    "trampas": [],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "perfil_estudiante": "El que cuenta la anécdota del turno en vez de definir la regla",
+    "foco_lote": "claridad",
+    "hu_corregida": "Como medico de urgencias quiero registrar al paciente que llega inconsciente y sin documento con un identificador temporal NN con fecha y consecutivo, para poder ordenarle examenes y medicamentos sin esperar a que lo identifiquen",
+    "motivo_principal": "Referencia sin referente: 'como lo que se hizo con el de la moto' remite a un caso que solo conoce quien lo vivió.",
+    "motivo_secundario": "",
+    "justificacion": "La intención se entiende (registrar al paciente sin identificar), por eso C es 1 y no 0; lo que no se sabe es qué formato o procedimiento es 'lo de la moto'. Los CA fijan el formato con un ejemplo concreto, así que T y G quedan en 2."
+  },
+  {
+    "titulo_hu": "HU-53 Prioridad en el llamado de turnos de toma de muestras",
+    "hu": "Como auxiliar de toma de muestras quiero que el llamado de turnos no deje de pasar primero a las embarazadas y adultos mayores a menos que no tengan el turno prioritario asignado, para atender primero a quienes la norma les da prioridad",
+    "ca": "Dado que hay pacientes en la sala de espera\nCuando llamo el siguiente turno\nEntonces sale el que corresponde",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 1,
+    "C": 0,
+    "G": 1,
+    "errores": [
+      24,
+      22
+    ],
+    "evidencias": [
+      {
+        "error": 24,
+        "donde": "hu",
+        "fragmento": "no deje de pasar primero a las embarazadas y adultos mayores a menos que no tengan el turno prioritario asignado",
+        "sutil": false
+      },
+      {
+        "error": 22,
+        "donde": "ca",
+        "fragmento": "Entonces sale el que corresponde",
+        "sutil": true
+      }
+    ],
+    "trampas": [],
+    "ruido_redaccion": [],
+    "perfil_estudiante": "El que piensa en voz alta y se enreda con las negaciones al dictar la regla",
+    "foco_lote": "claridad",
+    "hu_corregida": "Como auxiliar de toma de muestras quiero que el llamado de turnos pase primero a las embarazadas y adultos mayores que tengan el turno prioritario asignado, para atender primero a quienes la norma les da prioridad",
+    "motivo_principal": "Negación doble y enredada: 'no deje de pasar... a menos que no tengan'.",
+    "motivo_secundario": "Gherkin sin datos: no dice quiénes esperan ni quién debe ser llamado.",
+    "justificacion": "La doble negación admite lecturas opuestas sobre a quién se llama primero, por eso C es 0. El escenario tiene estructura Gherkin pero no dice cuántos pacientes hay ni quién debe salir: T y G bajan a 1, porque algo se comprueba, pero no qué es 'el que corresponde'."
+  },
+  {
+    "titulo_hu": "HU-54 lo de la video",
+    "hu": "Como usuario kiero q lo de la video ande bien antes de entrar, q sea facil y rapido xq la otra vez no se escuchaba nada",
+    "ca": "",
+    "tiene_ca": "No",
+    "formato_gherkin": "No",
+    "I": 2,
+    "N": 2,
+    "V": 1,
+    "E": 0,
+    "S": 2,
+    "T": 0,
+    "C": 0,
+    "G": 0,
+    "errores": [
+      1,
+      34,
+      15,
+      12
+    ],
+    "evidencias": [
+      {
+        "error": 1,
+        "donde": "hu",
+        "fragmento": "Como usuario",
+        "sutil": false
+      },
+      {
+        "error": 34,
+        "donde": "hu",
+        "fragmento": "q lo de la video ande bien antes de entrar, q sea facil y rapido",
+        "sutil": false
+      },
+      {
+        "error": 15,
+        "donde": "ca",
+        "fragmento": "",
+        "sutil": false
+      },
+      {
+        "error": 12,
+        "donde": "hu",
+        "fragmento": "lo de la video ande bien",
+        "sutil": false
+      }
+    ],
+    "trampas": [],
+    "ruido_redaccion": [
+      "tecleos abreviados (kiero, q, xq)",
+      "tildes omitidas",
+      "puntuación descuidada"
+    ],
+    "perfil_estudiante": "El que escribe la HU como un mensaje al grupo de WhatsApp",
+    "foco_lote": "claridad",
+    "hu_corregida": "Como usuario paciente con teleconsulta agendada kiero comprobar q el sistema detecta mi camara y mi microfono antes de entrar a la teleconsulta xq la otra vez no se escuchaba nada",
+    "motivo_principal": "Inservible: dos o más términos vagos ('lo de la video', 'ande bien', 'fácil', 'rápido') son todo lo que pide.",
+    "motivo_secundario": "Rol genérico, sin CA y sin nada que dimensionar.",
+    "justificacion": "'Usuario' no dice quién es (V 1; hay un beneficio, aunque pobre, por eso no es 0). 'Lo de la video', 'ande bien', 'fácil' y 'rápido' son el núcleo de lo pedido: C 0, T 0, y no hay nada que estimar (E 0). Sin CA, G es 0."
+  },
+  {
+    "titulo_hu": "HU-55 Radicación de facturas ante la EPS",
+    "hu": "Como facturador quiero gestionar la radicacion de las cuentas ante la EPS para que no se nos venza el plazo de los 22 dias habiles. Las facturas que ya tienen soportes completos son las que se mandan, los documentos sin soportes se quedan. Esto lo necesitamos listo antes del cierre de diciembre.",
+    "ca": "Escenario 1: Factura con soportes completos\nDado que la factura FE-10234 de la EPS Salud Andina tiene cargados todos sus soportes\nCuando el facturador la radica\nEntonces la factura queda en estado \"Radicada\" con la fecha de radicación\n\nEscenario 2: Factura sin epicrisis\nDado que la factura FE-10235 no tiene la epicrisis cargada\nCuando el facturador intenta radicarla\nEntonces el sistema no la radica y muestra \"Faltan soportes: epicrisis\"",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 1,
+    "V": 2,
+    "E": 1,
+    "S": 2,
+    "T": 2,
+    "C": 1,
+    "G": 2,
+    "errores": [
+      28,
+      32,
+      49
+    ],
+    "evidencias": [
+      {
+        "error": 28,
+        "donde": "hu",
+        "fragmento": "los documentos sin soportes se quedan",
+        "sutil": true
+      },
+      {
+        "error": 32,
+        "donde": "hu",
+        "fragmento": "gestionar la radicacion de las cuentas",
+        "sutil": true
+      },
+      {
+        "error": 49,
+        "donde": "hu",
+        "fragmento": "Esto lo necesitamos listo antes del cierre de diciembre.",
+        "sutil": false
+      }
+    ],
+    "trampas": [],
+    "ruido_redaccion": [
+      "tildes omitidas",
+      "lenguaje coloquial de oficina ('se mandan', 'se quedan')"
+    ],
+    "perfil_estudiante": "El que habla con la jerga de la oficina de facturación donde trabaja",
+    "foco_lote": "claridad",
+    "hu_corregida": "Como facturador quiero radicar ante la EPS las facturas que tienen soportes completos para que no se nos venza el plazo de los 22 dias habiles. Las facturas sin soportes no se radican.",
+    "motivo_principal": "Vocabulario inconsistente: 'cuentas', 'facturas' y 'documentos' para lo mismo.",
+    "motivo_secundario": "Verbo comodín ('gestionar la radicación') y plazo de entrega dentro de la HU.",
+    "justificacion": "Llama 'cuentas', 'facturas' y 'documentos' a lo mismo y usa 'gestionar' sin decir la operación, por eso C y E bajan a 1; no a 0, porque la regla de soportes deja entender el núcleo. Fijar 'antes del cierre de diciembre' es planeación, no requisito: N 1. Los CA son concretos."
+  },
+  {
+    "titulo_hu": "HU-56 Facturas vencidas de EPS intervenidas",
+    "hu": "Como coordinadora de cartera quiero consultar, filtrar, exportar a Excel y anotar observaciones sobre las facturas vencidas de las EPS intervenidas el año pasado para priorizar los cobros",
+    "ca": "Dado que existen 12 facturas vencidas de la EPS Salud Andina\nCuando la coordinadora filtra por EPS \"Salud Andina\" y estado \"Vencida\"\nEntonces ve las 12 facturas con número, valor y días de vencimiento",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 0,
+    "T": 2,
+    "C": 1,
+    "G": 2,
+    "errores": [
+      27,
+      35
+    ],
+    "evidencias": [
+      {
+        "error": 27,
+        "donde": "hu",
+        "fragmento": "las facturas vencidas de las EPS intervenidas el año pasado",
+        "sutil": true
+      },
+      {
+        "error": 35,
+        "donde": "hu",
+        "fragmento": "consultar, filtrar, exportar a Excel y anotar observaciones",
+        "sutil": false
+      }
+    ],
+    "trampas": [
+      "Tecnología del negocio: 'exportar a Excel' no es una imposición técnica"
+    ],
+    "ruido_redaccion": [],
+    "perfil_estudiante": "La que enumera todo lo que hace en su jornada",
+    "foco_lote": "claridad",
+    "hu_corregida": "Como coordinadora de cartera quiero filtrar las facturas que se vencieron durante el año pasado de las EPS que hoy están intervenidas para priorizar los cobros",
+    "motivo_principal": "Enumeración de cuatro operaciones independientes.",
+    "motivo_secundario": "Frase con dos lecturas: ¿facturas del año pasado o EPS intervenidas el año pasado?",
+    "justificacion": "Consultar, filtrar, exportar y anotar son cuatro entregables distintos: S 0. 'Del año pasado' puede referirse a las facturas o a cuándo intervinieron las EPS, por eso C es 1. Exportar a Excel es una necesidad del negocio, así que N se mantiene en 2."
+  },
+  {
+    "titulo_hu": "HU-57 Alerta de valor crítico de laboratorio",
+    "hu": "Como bacterióloga quiero que cuando un resultado tenga un valor crítico se avise para que el paciente reciba atención a tiempo",
+    "ca": "Escenario 1: Potasio en valor crítico\nDado que el límite crítico superior de potasio está configurado en 6.0 mEq/L\nCuando la bacterióloga valida un potasio de 6.8 mEq/L del paciente de la cama 312\nEntonces el médico tratante del paciente de la cama 312 recibe una alerta con el valor 6.8 mEq/L y la hora de validación\n\nEscenario 2: Potasio en rango normal\nDado que el límite crítico superior de potasio está configurado en 6.0 mEq/L\nCuando la bacterióloga valida un potasio de 4.2 mEq/L\nEntonces no se envía ninguna alerta",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "C": 1,
+    "G": 2,
+    "errores": [
+      31
+    ],
+    "evidencias": [
+      {
+        "error": 31,
+        "donde": "hu",
+        "fragmento": "se avise",
+        "sutil": true
+      }
+    ],
+    "trampas": [],
+    "ruido_redaccion": [],
+    "perfil_estudiante": "La que da por hecho que todos saben a quién se le avisa en el laboratorio",
+    "foco_lote": "claridad",
+    "hu_corregida": "Como bacterióloga quiero que cuando valide un resultado con valor crítico el sistema le envíe una alerta al médico tratante del paciente para que el paciente reciba atención a tiempo",
+    "motivo_principal": "Casi correcta: el impersonal 'se avise' oculta quién avisa y a quién.",
+    "motivo_secundario": "",
+    "justificacion": "Casi correcta: 'se avise' no dice quién avisa ni a quién, y eso solo se descubre en los CA; C es 1 y no 0 porque todo lo demás es claro. Los escenarios fijan destinatario, umbral y datos, así que T y G quedan en 2."
+  },
+  {
+    "titulo_hu": "HU-58 Familiar responsable del paciente hospitalizado",
+    "hu": "Como trabajadora social quiero registrar el familiar responsable de cada paciente hospitalizado con su telefono y parentesco para poder llamarlo cuando haya que coordinar la salida. Y que se pueda cambiar despues, ah y de paso que le llegue un mensaje cuando lo registren",
+    "ca": "Dado que el paciente de la cama 208 no tiene familiar responsable registrado\nCuando la trabajadora social registra a Marta Rojas, hija, teléfono 3157778899\nEntonces la ficha del paciente de la cama 208 muestra a Marta Rojas como familiar responsable con su teléfono y parentesco",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 1,
+    "S": 1,
+    "T": 2,
+    "C": 1,
+    "G": 2,
+    "errores": [
+      29,
+      41
+    ],
+    "evidencias": [
+      {
+        "error": 29,
+        "donde": "hu",
+        "fragmento": "Y que se pueda cambiar despues",
+        "sutil": true
+      },
+      {
+        "error": 41,
+        "donde": "hu",
+        "fragmento": "ah y de paso que le llegue un mensaje cuando lo registren",
+        "sutil": false
+      }
+    ],
+    "trampas": [
+      "'y' legítimo entre sustantivos: 'con su telefono y parentesco'"
+    ],
+    "ruido_redaccion": [
+      "tildes omitidas",
+      "muletillas ('ah y de paso')"
+    ],
+    "perfil_estudiante": "La que dicta la HU como si estuviera contándole a una compañera",
+    "foco_lote": "claridad",
+    "hu_corregida": "Como trabajadora social quiero registrar el familiar responsable de cada paciente hospitalizado con su telefono y parentesco para poder llamarlo cuando haya que coordinar la salida",
+    "motivo_principal": "Objeto omitido: 'que se pueda cambiar después' no dice qué se cambia.",
+    "motivo_secundario": "Requisito añadido como posdata (el mensaje 'de paso').",
+    "justificacion": "'Que se pueda cambiar después' no dice si se cambia el familiar, el teléfono o el parentesco: C y E bajan a 1. El mensaje 'de paso' es otro requisito pegado al final, por eso S es 1; no es 0 porque el objetivo principal sigue siendo uno y está bien probado."
+  },
+  {
+    "titulo_hu": "HU-59 Lista de espera para cita con especialista",
+    "hu": "Como agente del call center de citas quiero inscribir en lista de espera al paciente que pide cita con Dermatología cuando no hay agenda disponible, para llamarlo en orden de inscripción apenas se libere un cupo. No se debe permitir inscribir dos veces al mismo paciente en la misma especialidad.",
+    "ca": "Escenario 1: Inscripción sin agenda disponible\nDado que Dermatología no tiene cupos disponibles en los próximos 30 días\nCuando el agente inscribe al paciente con CC 1098765432 en la lista de espera de Dermatología\nEntonces el paciente aparece en la lista con su posición y la fecha y hora de inscripción\n\nEscenario 2: Inscripción duplicada\nDado que el paciente con CC 1098765432 ya está en la lista de espera de Dermatología\nCuando el agente intenta inscribirlo de nuevo en Dermatología\nEntonces el sistema rechaza la inscripción con el mensaje \"El paciente ya está en lista de espera de Dermatología\"",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "C": 2,
+    "G": 2,
+    "errores": [],
+    "evidencias": [],
+    "trampas": [
+      "Negación simple y clara: 'No se debe permitir inscribir dos veces al mismo paciente en la misma especialidad'"
+    ],
+    "ruido_redaccion": [],
+    "perfil_estudiante": "El que redacta en negativo, pero esta vez con una sola negación bien puesta",
+    "foco_lote": "claridad",
+    "hu_corregida": "",
+    "motivo_principal": "HU correcta con una regla negativa simple y escenarios de éxito y rechazo.",
+    "motivo_secundario": "",
+    "justificacion": "Tiene un solo objetivo, rol y beneficio claros, y la negación es simple y sin ambigüedad. Los escenarios cubren la inscripción y el duplicado con datos concretos. Todo en 2."
+  },
+  {
+    "titulo_hu": "HU-60 Anticipo de pacientes particulares en hospitalización",
+    "hu": "Como cajera de admisiones quiero que al ingreso de un paciente particular a hospitalizacion se le cobre un anticipo del 50 % del valor estimado, pero si es reingreso dentro de 15 dias no, excepto cuando la cuenta anterior quedo con saldo, caso en el que ese saldo se suma al anticipo, para no tener cuentas sin respaldo al momento del egreso",
+    "ca": "Escenario 1: Ingreso nuevo\nDado que un paciente particular ingresa a hospitalización con un valor estimado de $2.000.000\nCuando la cajera registra el ingreso\nEntonces el sistema calcula un anticipo de $1.000.000\n\nEscenario 2: Reingreso con saldo pendiente\nDado que un paciente particular reingresa a los 10 días y su cuenta anterior quedó con saldo de $300.000\nCuando la cajera registra el reingreso\nEntonces el sistema calcula un anticipo de $300.000",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 1,
+    "T": 2,
+    "C": 1,
+    "G": 2,
+    "errores": [
+      33
+    ],
+    "evidencias": [
+      {
+        "error": 33,
+        "donde": "hu",
+        "fragmento": "pero si es reingreso dentro de 15 dias no, excepto cuando la cuenta anterior quedo con saldo, caso en el que ese saldo se suma al anticipo",
+        "sutil": true
+      }
+    ],
+    "trampas": [],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "perfil_estudiante": "La que va encadenando excepciones a medida que se acuerda de ellas",
+    "foco_lote": "claridad",
+    "hu_corregida": "Como cajera de admisiones quiero que al ingreso de un paciente particular a hospitalizacion se le calcule el anticipo con estas reglas, para no tener cuentas sin respaldo al momento del egreso: 1) ingreso nuevo: 50 % del valor estimado; 2) reingreso dentro de 15 dias: solo el saldo que haya quedado de la cuenta anterior, o cero si no quedo saldo.",
+    "motivo_principal": "Casi correcta: condiciones encadenadas en una sola frase.",
+    "motivo_secundario": "",
+    "justificacion": "Casi correcta, pero las condiciones encadenadas obligan a releer para saber qué pasa en un reingreso sin saldo: C 1. Las reglas viajan en una sola oración y mezclan dos casos, por eso S es 1; no es 0 porque todo apunta a un único cálculo, el del anticipo."
+  },
+  {
+    "titulo_hu": "HU-61 Como [rol] aislamiento",
+    "hu": "Como [rol] quiero que no se pueda dejar de marcar el aislamiento de contacto de los pacientes con KPC, guardandolo en una coleccion de MongoDB, para [beneficio]",
+    "ca": "",
+    "tiene_ca": "No",
+    "formato_gherkin": "No",
+    "I": 2,
+    "N": 0,
+    "V": 0,
+    "E": 0,
+    "S": 2,
+    "T": 0,
+    "C": 0,
+    "G": 0,
+    "errores": [
+      4,
+      24,
+      9,
+      15
+    ],
+    "evidencias": [
+      {
+        "error": 4,
+        "donde": "hu",
+        "fragmento": "Como [rol]",
+        "sutil": false
+      },
+      {
+        "error": 24,
+        "donde": "hu",
+        "fragmento": "que no se pueda dejar de marcar",
+        "sutil": true
+      },
+      {
+        "error": 9,
+        "donde": "hu",
+        "fragmento": "guardandolo en una coleccion de MongoDB",
+        "sutil": false
+      },
+      {
+        "error": 15,
+        "donde": "ca",
+        "fragmento": "",
+        "sutil": false
+      }
+    ],
+    "trampas": [],
+    "ruido_redaccion": [
+      "tildes omitidas",
+      "restos de la plantilla"
+    ],
+    "perfil_estudiante": "El que copió la plantilla a las 2 a. m. y la subió sin llenar",
+    "foco_lote": "claridad",
+    "hu_corregida": "Como enfermera de control de infecciones quiero que sea obligatorio marcar el aislamiento de contacto de los pacientes con KPC, para que todo el personal que los atienda sepa que debe usar bata y guantes",
+    "motivo_principal": "Inservible: plantilla sin terminar ([rol], [beneficio]).",
+    "motivo_secundario": "Doble negación, MongoDB impuesto y sin CA.",
+    "justificacion": "Rol y beneficio quedaron como marcadores de plantilla: V, E y C en 0, y la doble negación 'no se pueda dejar de marcar' tampoco ayuda. Imponer MongoDB es una decisión técnica (N 0) y sin CA, T y G son 0."
+  },
+  {
+    "titulo_hu": "HU-62 Resumen semanal de telemonitoreo de presión arterial",
+    "hu": "Como medico internista quiero recibir de mis pacientes hipertensos en telemonitoreo solo un resumen semanal de la presion arterial con el promedio, maximos, minimos y demas datos, y no una alerta por cada toma, para no llenarme de notificaciones",
+    "ca": "Dado que el paciente Jorge Méndez está en telemonitoreo de presión arterial\nCuando registra desde su casa una toma de 170/100 mmHg\nEntonces el médico internista recibe de inmediato una alerta con el valor 170/100 mmHg",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 1,
+    "S": 2,
+    "T": 1,
+    "C": 0,
+    "G": 2,
+    "errores": [
+      26,
+      25
+    ],
+    "evidencias": [
+      {
+        "error": 26,
+        "donde": "ca",
+        "fragmento": "Entonces el médico internista recibe de inmediato una alerta con el valor 170/100 mmHg",
+        "sutil": true
+      },
+      {
+        "error": 25,
+        "donde": "hu",
+        "fragmento": "y demas datos",
+        "sutil": true
+      }
+    ],
+    "trampas": [
+      "Negación simple y clara: 'y no una alerta por cada toma'"
+    ],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "perfil_estudiante": "El que explica primero lo que no quiere y deja el resto en 'y demás'",
+    "foco_lote": "claridad",
+    "hu_corregida": "Como medico internista quiero recibir de mis pacientes hipertensos en telemonitoreo solo un resumen semanal de la presion arterial con el promedio, el maximo, el minimo y el numero de tomas, y no una alerta por cada toma, para no llenarme de notificaciones",
+    "motivo_principal": "Contradicción: la HU rechaza las alertas por toma y el CA comprueba una alerta por toma.",
+    "motivo_secundario": "Lista imprecisa: 'y demás datos'.",
+    "justificacion": "La HU pide no recibir alertas por toma y el único CA comprueba justo una alerta inmediata: contradicción, C 0 y T 1. 'Y demás datos' deja abierto el contenido del resumen, por eso E baja a 1. La negación 'y no una alerta por cada toma' es simple y no se penaliza."
+  },
+  {
+    "titulo_hu": "HU-63 Envío de fichas al SIVIGILA",
+    "hu": "Como epidemiologa quiero que las fichas de ENOS de pac. con dx confirmado por LCR se pasen al SIVIGILA desde el modulo sin volver a digitarlas, para cumplir con la notificacion semanal",
+    "ca": "Dado que hay fichas confirmadas\nCuando se pasan\nEntonces quedan en el SIVIGILA",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 1,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 1,
+    "C": 1,
+    "G": 1,
+    "errores": [
+      30,
+      46,
+      22
+    ],
+    "evidencias": [
+      {
+        "error": 30,
+        "donde": "hu",
+        "fragmento": "fichas de ENOS de pac. con dx confirmado por LCR",
+        "sutil": false
+      },
+      {
+        "error": 46,
+        "donde": "hu",
+        "fragmento": "se pasen al SIVIGILA desde el modulo",
+        "sutil": true
+      },
+      {
+        "error": 22,
+        "donde": "ca",
+        "fragmento": "Dado que hay fichas confirmadas",
+        "sutil": true
+      }
+    ],
+    "trampas": [],
+    "ruido_redaccion": [
+      "tildes omitidas",
+      "abreviaturas clínicas"
+    ],
+    "perfil_estudiante": "La que escribe con las abreviaturas de la historia clínica",
+    "foco_lote": "claridad",
+    "hu_corregida": "Como epidemiologa quiero que las fichas de eventos de notificacion obligatoria de pacientes con diagnostico confirmado por liquido cefalorraquideo se generen en el archivo de cargue del SIVIGILA desde el modulo, sin volver a digitarlas, para cumplir con la notificacion semanal",
+    "motivo_principal": "Siglas que impiden entender qué fichas son (ENOS, dx, LCR).",
+    "motivo_secundario": "Depende de la plataforma externa del SIVIGILA y los CA no tienen datos.",
+    "justificacion": "Las siglas hacen que alguien fuera del servicio no sepa qué fichas son: C 1, no 0, porque la acción de pasar fichas al SIVIGILA sí se entiende. Depende de una plataforma externa que el equipo no controla: I 1. Los CA tienen estructura pero no dicen qué fichas ni qué debe quedar: T y G en 1."
+  },
+  {
+    "titulo_hu": "HU-64 Dietas ordenadas por cama",
+    "hu": "Como nutricionista clinica quiero ver las dietas ordenadas por los medicos para cada cama del piso y ademas llevar el control de las calorias que consume cada paciente, para ajustar los aportes de los pacientes desnutridos",
+    "ca": "Dado que el médico ordenó dieta hiposódica para el paciente de la cama 405\nCuando la nutricionista consulta las dietas del piso 4\nEntonces ve la cama 405 con dieta \"Hiposódica\" y la fecha de la orden",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 1,
+    "S": 0,
+    "T": 2,
+    "C": 2,
+    "G": 2,
+    "errores": [
+      10
+    ],
+    "evidencias": [
+      {
+        "error": 10,
+        "donde": "hu",
+        "fragmento": "y ademas llevar el control de las calorias que consume cada paciente",
+        "sutil": true
+      }
+    ],
+    "trampas": [],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "perfil_estudiante": "La que une dos pedidos del servicio en una sola frase con 'además'",
+    "foco_lote": "claridad",
+    "hu_corregida": "Como nutricionista clinica quiero ver las dietas ordenadas por los medicos para cada cama del piso, para ajustar los aportes de los pacientes desnutridos",
+    "motivo_principal": "Épica disfrazada: consultar dietas y llevar el control de calorías.",
+    "motivo_secundario": "",
+    "justificacion": "Son dos objetivos independientes, consultar las dietas ordenadas y registrar el consumo de calorías, cada uno con su propio esfuerzo: S 0 y E 1. El texto es claro y el CA, que solo prueba la consulta, está bien escrito."
+  },
+  {
+    "titulo_hu": "HU-65 Pago previo de teleconsulta particular",
+    "hu": "Como paciente particular quiero gestionar mi teleconsulta pagandola con PSE antes de la hora de la cita, para que no me la cancelen. Si no se paga no la deben dejar abrir, salvo que ellos la hayan autorizado sin pago.",
+    "ca": "Dado que tengo una teleconsulta el 15/11/2026 a las 3:00 p. m. con valor de $85.000\nCuando hago clic en el botón verde \"Pagar\" y elijo PSE\nEntonces el sistema responde bien y la cita queda pagada",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 1,
+    "C": 1,
+    "G": 1,
+    "errores": [
+      23,
+      20
+    ],
+    "evidencias": [
+      {
+        "error": 23,
+        "donde": "hu",
+        "fragmento": "salvo que ellos la hayan autorizado sin pago",
+        "sutil": true
+      },
+      {
+        "error": 20,
+        "donde": "ca",
+        "fragmento": "Cuando hago clic en el botón verde \"Pagar\" y elijo PSE",
+        "sutil": false
+      }
+    ],
+    "trampas": [
+      "'Gestionar' con operación concreta: 'gestionar mi teleconsulta pagandola con PSE'",
+      "Tecnología del negocio: pagar con PSE"
+    ],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "perfil_estudiante": "El que deja la excepción al final como letra pequeña de contrato",
+    "foco_lote": "claridad",
+    "hu_corregida": "Como paciente particular quiero gestionar mi teleconsulta pagandola con PSE antes de la hora de la cita, para que no me la cancelen. Si no se paga no la deben dejar abrir, salvo que la clinica la haya autorizado sin pago.",
+    "motivo_principal": "Referencia sin referente: 'ellos' no dice quién autoriza.",
+    "motivo_secundario": "Gherkin con pasos de interfaz y resultado no verificable ('responde bien').",
+    "justificacion": "'Ellos' no tiene referente: no se sabe si autoriza la clínica, la EPS o el médico, por eso C es 1. El escenario se apoya en la interfaz ('botón verde') y cierra con 'el sistema responde bien': G y T bajan a 1. Pagar con PSE y 'gestionar... pagándola' son trampas válidas."
+  },
+  {
+    "titulo_hu": "HU-66 Programación de cirugía electiva en quirófano",
+    "hu": "Como programadora de quirófanos quiero asignar una cirugía electiva a un quirófano en una fecha y hora específicas, indicando el cirujano, el anestesiólogo, el procedimiento y la duración estimada en minutos, sin que el sistema permita cruzar dos cirugías en el mismo quirófano ni asignar al mismo cirujano en dos salas a la vez, para aprovechar las salas sin generar cancelaciones de último minuto por choques de horario.",
+    "ca": "Escenario 1: Asignación sin conflictos\nDado que el quirófano 3 está libre el 18/11/2026 de 7:00 a 10:00 a. m.\nCuando la programadora asigna una colecistectomía de 120 minutos al quirófano 3 el 18/11/2026 a las 7:00 a. m. con el Dr. Ruiz como cirujano\nEntonces la cirugía queda programada en el quirófano 3 de 7:00 a 9:00 a. m.\n\nEscenario 2: Cruce de quirófano\nDado que el quirófano 3 tiene una cirugía programada el 18/11/2026 de 7:00 a 9:00 a. m.\nCuando la programadora intenta asignar otra cirugía al quirófano 3 a las 8:00 a. m. del mismo día\nEntonces el sistema rechaza la asignación con el mensaje \"Quirófano 3 ocupado de 7:00 a 9:00\"\n\nEscenario 3: Cirujano en dos salas\nDado que el Dr. Ruiz tiene una cirugía en el quirófano 3 el 18/11/2026 de 7:00 a 9:00 a. m.\nCuando la programadora intenta asignarlo a una cirugía en el quirófano 5 a las 8:30 a. m. del mismo día\nEntonces el sistema rechaza la asignación con el mensaje \"El Dr. Ruiz ya tiene cirugía en ese horario\"",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "C": 2,
+    "G": 2,
+    "errores": [],
+    "evidencias": [],
+    "trampas": [
+      "HU larga y detallada con un solo objetivo (asignar la cirugía con sus restricciones)",
+      "Varios escenarios del mismo objetivo: éxito y dos rechazos"
+    ],
+    "ruido_redaccion": [],
+    "perfil_estudiante": "La perfeccionista que sobreespecifica pero sabe exactamente lo que pide",
+    "foco_lote": "atomicidad",
+    "hu_corregida": "",
+    "motivo_principal": "HU correcta: larga, pero con un solo objetivo y reglas de negocio claras.",
+    "motivo_secundario": "",
+    "justificacion": "Aunque es larga, todo el detalle describe una sola acción (asignar la cirugía) y sus restricciones de negocio, no cómo construirla. Los tres escenarios prueban el mismo objetivo desde el éxito y dos rechazos, con datos exactos. Todo en 2."
+  },
+  {
+    "titulo_hu": "HU-67 Módulo de esterilización",
+    "hu": "Como sistema quiero el modulo de central de esterilizacion",
+    "ca": "",
+    "tiene_ca": "No",
+    "formato_gherkin": "No",
+    "I": 2,
+    "N": 2,
+    "V": 0,
+    "E": 0,
+    "S": 0,
+    "T": 0,
+    "C": 2,
+    "G": 0,
+    "errores": [
+      2,
+      36,
+      5,
+      15
+    ],
+    "evidencias": [
+      {
+        "error": 2,
+        "donde": "hu",
+        "fragmento": "Como sistema",
+        "sutil": false
+      },
+      {
+        "error": 36,
+        "donde": "hu",
+        "fragmento": "quiero el modulo de central de esterilizacion",
+        "sutil": false
+      },
+      {
+        "error": 5,
+        "donde": "hu",
+        "fragmento": "",
+        "sutil": false
+      },
+      {
+        "error": 15,
+        "donde": "ca",
+        "fragmento": "",
+        "sutil": false
+      }
+    ],
+    "trampas": [],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "perfil_estudiante": "El que entregó solo el título del módulo y creyó que era una HU",
+    "foco_lote": "atomicidad",
+    "hu_corregida": "Como instrumentadora de la central de esterilizacion quiero registrar el ciclo de esterilizacion de cada paquete de instrumental con su numero de lote para saber que paquetes estan listos para cirugia",
+    "motivo_principal": "Inservible: épica sin conectores, un módulo entero en una frase.",
+    "motivo_secundario": "Rol equivocado ('sistema'), sin beneficio y sin CA.",
+    "justificacion": "El rol es el propio sistema y no hay beneficio: V 0. 'El módulo de central de esterilización' es una épica completa, imposible de estimar: S 0 y E 0. Sin CA, T y G son 0; es corta pero no ambigua sobre lo que pide, por eso C queda en 2."
+  },
+  {
+    "titulo_hu": "HU-68 Toma de muestras a domicilio",
+    "hu": "Como paciente adulto mayor quiero pedir la toma de muestras a domicilio, desde que solicito el servicio y lo pago, pasando por la visita del auxiliar, hasta que me llegan los resultados al correo, todo de manera facil, para no tener que desplazarme al laboratorio",
+    "ca": "Dado que el paciente vive en la zona urbana cubierta por el servicio\nCuando solicita la toma de muestras a domicilio para el 12/11/2026\nEntonces recibe la confirmación con la franja de 6:00 a 8:00 a. m.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 1,
+    "S": 0,
+    "T": 0,
+    "C": 2,
+    "G": 2,
+    "errores": [
+      37,
+      13
+    ],
+    "evidencias": [
+      {
+        "error": 37,
+        "donde": "hu",
+        "fragmento": "desde que solicito el servicio y lo pago, pasando por la visita del auxiliar, hasta que me llegan los resultados al correo",
+        "sutil": false
+      },
+      {
+        "error": 13,
+        "donde": "hu",
+        "fragmento": "todo de manera facil",
+        "sutil": true
+      }
+    ],
+    "trampas": [],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "perfil_estudiante": "El que narra el proceso completo como si contara un cuento",
+    "foco_lote": "atomicidad",
+    "hu_corregida": "Como paciente adulto mayor quiero solicitar la toma de muestras a domicilio eligiendo la fecha y la franja horaria, para no tener que desplazarme al laboratorio",
+    "motivo_principal": "Flujo de extremo a extremo: solicitud, pago, visita y entrega de resultados.",
+    "motivo_secundario": "Palabra subjetiva: 'de manera fácil'.",
+    "justificacion": "Describe el flujo de punta a punta (solicitud, pago, visita y entrega de resultados): S 0 y E 1. 'De manera fácil' es subjetivo y no se puede comprobar, por eso T es 0 aunque el único CA tenga datos. Rol y beneficio son claros."
+  },
+  {
+    "titulo_hu": "HU-69 Solicitud de camillero para traslado interno",
+    "hu": "Como medico o enfermera de hospitalizacion quiero solicitar un camillero indicando la cama de origen, el destino (por ejemplo Rayos X) y si el paciente va en silla de ruedas o en camilla, para que el traslado no dependa de llamar por telefono a la central",
+    "ca": "Dado que el paciente de la cama 512 tiene orden de radiografía de tórax\nCuando se solicita un camillero desde la cama 512 hacia Rayos X en camilla\nEntonces la solicitud aparece en la bandeja de la central de camilleros con estado \"Pendiente\" y la hora de solicitud",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 1,
+    "E": 2,
+    "S": 1,
+    "T": 2,
+    "C": 2,
+    "G": 2,
+    "errores": [
+      39
+    ],
+    "evidencias": [
+      {
+        "error": 39,
+        "donde": "hu",
+        "fragmento": "Como medico o enfermera de hospitalizacion",
+        "sutil": false
+      }
+    ],
+    "trampas": [],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "perfil_estudiante": "El que escribe para que le sirva a todo el mundo y no elige un rol",
+    "foco_lote": "atomicidad",
+    "hu_corregida": "Como enfermera de hospitalizacion quiero solicitar un camillero indicando la cama de origen, el destino (por ejemplo Rayos X) y si el paciente va en silla de ruedas o en camilla, para que el traslado no dependa de llamar por telefono a la central",
+    "motivo_principal": "Varios roles en una sola HU ('médico o enfermera').",
+    "motivo_secundario": "",
+    "justificacion": "Mezcla dos roles; aunque ambos harían lo mismo, no se sabe para quién se diseña ni con qué permisos, así que S y V bajan a 1. La acción es una sola y el CA es concreto, por eso el resto queda en 2."
+  },
+  {
+    "titulo_hu": "HU-70 Fotos de la lesión para teledermatología",
+    "hu": "Como paciente de teledermatologia quiero adjuntar hasta 5 fotos de mi lesion al agendar la teleconsulta, con un boton de camara en la esquina inferior derecha, para que el dermatologo llegue a la cita con una primera impresion, y que el sistema aguante imagenes de hasta 20 MB sin caerse con 300 pacientes subiendo a la vez",
+    "ca": "Escenario 1: Fotos dentro del límite\nDado que el paciente está agendando una teleconsulta de Dermatología para el 20/11/2026\nCuando adjunta 3 fotos JPG de 4 MB cada una\nEntonces la cita queda creada con las 3 fotos adjuntas\n\nEscenario 2: Más fotos de las permitidas\nDado que el paciente ya adjuntó 5 fotos a la teleconsulta\nCuando intenta adjuntar una sexta foto\nEntonces el sistema la rechaza con el mensaje \"Máximo 5 fotos por cita\"",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 1,
+    "V": 2,
+    "E": 2,
+    "S": 1,
+    "T": 2,
+    "C": 2,
+    "G": 2,
+    "errores": [
+      42,
+      48
+    ],
+    "evidencias": [
+      {
+        "error": 42,
+        "donde": "hu",
+        "fragmento": "y que el sistema aguante imagenes de hasta 20 MB sin caerse con 300 pacientes subiendo a la vez",
+        "sutil": true
+      },
+      {
+        "error": 48,
+        "donde": "hu",
+        "fragmento": "con un boton de camara en la esquina inferior derecha",
+        "sutil": true
+      }
+    ],
+    "trampas": [],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "perfil_estudiante": "El que mezcla en una frase lo que pide el paciente con lo que pide infraestructura",
+    "foco_lote": "atomicidad",
+    "hu_corregida": "Como paciente de teledermatologia quiero adjuntar hasta 5 fotos de mi lesion al agendar la teleconsulta, para que el dermatologo llegue a la cita con una primera impresion",
+    "motivo_principal": "Funcional y no funcional en la misma HU.",
+    "motivo_secundario": "Dicta la interfaz (posición del botón).",
+    "justificacion": "Junta adjuntar fotos con un requisito de carga (300 pacientes simultáneos) que podría ir en otra historia: S 1. Fijar la posición del botón dicta la interfaz: N 1. Los escenarios prueban el éxito y el límite con datos."
+  },
+  {
+    "titulo_hu": "HU-71 Daños y mantenimientos de equipos biomédicos",
+    "hu": "Como ingeniero biomedico quiero que el reporte de daños de equipos sea algo agil y moderno y tambien programar los mantenimientos preventivos de los equipos usando un calendario hecho con FullCalendar.js, para que el hospital no se quede sin equipos",
+    "ca": "Dado que el monitor MON-045 de la UCI está registrado en el inventario\nCuando un técnico reporta la falla \"pantalla no enciende\" para MON-045\nEntonces se crea una orden de trabajo con prioridad Alta para MON-045",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 0,
+    "V": 2,
+    "E": 1,
+    "S": 0,
+    "T": 0,
+    "C": 0,
+    "G": 2,
+    "errores": [
+      10,
+      34,
+      9
+    ],
+    "evidencias": [
+      {
+        "error": 10,
+        "donde": "hu",
+        "fragmento": "y tambien programar los mantenimientos preventivos de los equipos",
+        "sutil": false
+      },
+      {
+        "error": 34,
+        "donde": "hu",
+        "fragmento": "sea algo agil y moderno",
+        "sutil": false
+      },
+      {
+        "error": 9,
+        "donde": "hu",
+        "fragmento": "usando un calendario hecho con FullCalendar.js",
+        "sutil": false
+      }
+    ],
+    "trampas": [],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "perfil_estudiante": "El que piensa en la librería antes que en el problema",
+    "foco_lote": "atomicidad",
+    "hu_corregida": "Como ingeniero biomedico quiero que el personal asistencial reporte el daño de un equipo indicando su codigo y la falla, para generar la orden de mantenimiento correctivo y que el hospital no se quede sin equipos",
+    "motivo_principal": "Dos objetivos independientes: reporte de daños y programación de preventivos.",
+    "motivo_secundario": "Términos vagos en el núcleo ('ágil y moderno') y librería impuesta.",
+    "justificacion": "Mezcla dos objetivos sin relación directa (reportar daños y programar preventivos): S 0, E 1. 'Ágil y moderno' son dos términos vagos y son el núcleo del primer pedido: C 0 y T 0. Impone FullCalendar.js: N 0."
+  },
+  {
+    "titulo_hu": "HU-72 Solicitud de glóbulos rojos al banco de sangre",
+    "hu": "Como médico de UCI quiero solicitar al banco de sangre unidades de glóbulos rojos para un paciente indicando el número de unidades y la urgencia, para que el banco prepare las pruebas cruzadas a tiempo",
+    "ca": "Escenario 1: Solicitud inmediata\nDado que el paciente de la cama UCI-7 tiene hemoclasificación O+ registrada\nCuando el médico solicita 2 unidades de glóbulos rojos con urgencia \"Inmediata\"\nEntonces la solicitud llega al banco de sangre con 2 unidades, urgencia \"Inmediata\" y la cama UCI-7\n\nEscenario 2: Solicitud programada\nDado que el paciente de la cama UCI-3 tiene hemoclasificación A+ registrada\nCuando el médico solicita 1 unidad con urgencia \"Programada\" para el 21/11/2026 a las 8:00 a. m.\nEntonces la solicitud queda en el banco de sangre con fecha de uso 21/11/2026 8:00 a. m.\n\nEscenario 3: Paciente sin hemoclasificación\nDado que el paciente de la cama UCI-9 no tiene hemoclasificación registrada\nCuando el médico intenta solicitar 2 unidades\nEntonces el sistema rechaza la solicitud con el mensaje \"Registre primero la hemoclasificación del paciente\"",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "C": 2,
+    "G": 2,
+    "errores": [],
+    "evidencias": [],
+    "trampas": [
+      "'y' legítimo entre sustantivos: 'el número de unidades y la urgencia'",
+      "Varios escenarios del mismo objetivo (inmediata, programada y rechazo)"
+    ],
+    "ruido_redaccion": [],
+    "perfil_estudiante": "El que aprendió de las correcciones del primer corte",
+    "foco_lote": "atomicidad",
+    "hu_corregida": "",
+    "motivo_principal": "HU correcta con tres escenarios del mismo objetivo.",
+    "motivo_secundario": "",
+    "justificacion": "Una sola acción (solicitar unidades) con rol y beneficio claros. Los tres escenarios cubren casos distintos del mismo objetivo con datos concretos, así que no afectan la atomicidad. Todo en 2."
+  },
+  {
+    "titulo_hu": "HU-73 Pacientes con estancia prolongada para auditoría concurrente",
+    "hu": "Como auditor medico concurrente quiero ver la lista de pacientes hospitalizados con mas de 7 dias de estancia, con su diagnostico, servicio, medico tratante, etc., para revisar si la estancia sigue siendo pertinente",
+    "ca": "Dado que hay 4 pacientes de Medicina Interna con más de 7 días de estancia\nCuando el auditor consulta la lista de estancias prolongadas\nEntonces ve los 4 pacientes con diagnóstico, servicio, médico tratante y días de estancia",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 1,
+    "S": 2,
+    "T": 2,
+    "C": 1,
+    "G": 2,
+    "errores": [
+      25
+    ],
+    "evidencias": [
+      {
+        "error": 25,
+        "donde": "hu",
+        "fragmento": "etc.",
+        "sutil": true
+      }
+    ],
+    "trampas": [],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "perfil_estudiante": "El casi juicioso que remata la lista con 'etc.'",
+    "foco_lote": "atomicidad",
+    "hu_corregida": "Como auditor medico concurrente quiero ver la lista de pacientes hospitalizados con mas de 7 dias de estancia, con su diagnostico, servicio, medico tratante y dias de estancia, para revisar si la estancia sigue siendo pertinente",
+    "motivo_principal": "Casi correcta: lista abierta con 'etc.'.",
+    "motivo_secundario": "",
+    "justificacion": "Casi correcta: el 'etc.' deja abierto qué columnas lleva la lista, por eso C y E bajan a 1; el CA sugiere los días de estancia, pero la HU no lo fija. El objetivo es único y el CA es concreto."
+  },
+  {
+    "titulo_hu": "HU-74 Consulta de precio particular de exámenes",
+    "hu": "Como visitante del portal sin cuenta registrada quiero consultar el precio particular de un examen de laboratorio buscándolo por su nombre, para saber cuánto dinero llevar antes de ir a la sede",
+    "ca": "Escenario 1: Examen encontrado\nDado que el examen \"Hemograma completo\" tiene un precio particular de $28.000\nCuando el visitante busca \"hemograma\"\nEntonces ve \"Hemograma completo\" con el precio $28.000\n\nEscenario 2: Examen no encontrado\nDado que no existe ningún examen que contenga \"vitamina Z\"\nCuando el visitante busca \"vitamina Z\"\nEntonces ve el mensaje \"No encontramos ese examen, comuníquese con la línea de atención\"",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "C": 2,
+    "G": 2,
+    "errores": [],
+    "evidencias": [],
+    "trampas": [
+      "Rol que suena genérico pero está acotado: 'visitante del portal sin cuenta registrada'"
+    ],
+    "ruido_redaccion": [],
+    "perfil_estudiante": "El que buscó ejemplos buenos en internet y los adaptó al laboratorio",
+    "foco_lote": "atomicidad",
+    "hu_corregida": "",
+    "motivo_principal": "HU correcta con rol acotado.",
+    "motivo_secundario": "",
+    "justificacion": "El rol parece genérico, pero 'sin cuenta registrada' lo acota y explica por qué solo consulta precios. Un objetivo, beneficio claro y escenarios de éxito y de búsqueda vacía con datos. Todo en 2."
+  },
+  {
+    "titulo_hu": "HU-75 Formulario FURIPS para accidentes de tránsito",
+    "hu": "Como medico de urgencias quiero diligenciar el formulario FURIPS del paciente que ingresa por accidente de transito y generarlo en PDF para entregarlo a la aseguradora del SOAT, para que la atencion quede cubierta por la poliza",
+    "ca": "Escenario 1: Diligenciar el FURIPS\nDado que el paciente ingresó por accidente de tránsito con SOAT del vehículo de placa ABC123\nCuando el médico diligencia el FURIPS con la fecha, la hora y el lugar del accidente\nEntonces el formulario queda guardado y asociado al ingreso del paciente\n\nEscenario 2: Generar el PDF\nDado que el FURIPS del paciente está diligenciado\nCuando el médico lo genera en PDF\nEntonces se descarga un PDF con el número de póliza y la placa ABC123",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 1,
+    "T": 2,
+    "C": 2,
+    "G": 2,
+    "errores": [
+      38
+    ],
+    "evidencias": [
+      {
+        "error": 38,
+        "donde": "hu",
+        "fragmento": "diligenciar el formulario FURIPS del paciente que ingresa por accidente de transito y generarlo en PDF",
+        "sutil": true
+      }
+    ],
+    "trampas": [
+      "Tecnología del negocio: generar el formulario en PDF"
+    ],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "perfil_estudiante": "El que sabe de normativa SOAT y lo escribe todo de corrido",
+    "foco_lote": "atomicidad",
+    "hu_corregida": "Como medico de urgencias quiero diligenciar el formulario FURIPS del paciente que ingresa por accidente de transito, para que la atencion quede cubierta por la poliza del SOAT",
+    "motivo_principal": "Casi correcta: dos pasos del mismo objetivo que se pueden entregar por separado.",
+    "motivo_secundario": "",
+    "justificacion": "Casi correcta: diligenciar el FURIPS y generar el PDF son pasos del mismo trámite, pero se pueden entregar por separado, así que S es 1 y no 0. Generar el PDF es parte del negocio, no una imposición técnica (N 2)."
+  },
+  {
+    "titulo_hu": "HU-76 Revisión mensual del carro de paro",
+    "hu": "Como quimico farmaceutico quiero registrar la revision mensual del carro de paro de cada servicio con los medicamentos que se vencen y los que faltan, para cumplir con habilitacion y tambien para que ahorremos plata y que la gerencia vea que farmacia si trabaja... ah y de paso que se pida solo a bodega lo que falte",
+    "ca": "Dado que el carro de paro de urgencias tiene 32 medicamentos\nCuando el químico farmacéutico registra la revisión de noviembre\nEntonces todo queda bien revisado",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 1,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 1,
+    "T": 0,
+    "C": 1,
+    "G": 1,
+    "errores": [
+      40,
+      41,
+      31,
+      45,
+      57
+    ],
+    "evidencias": [
+      {
+        "error": 40,
+        "donde": "hu",
+        "fragmento": "para cumplir con habilitacion y tambien para que ahorremos plata y que la gerencia vea que farmacia si trabaja",
+        "sutil": false
+      },
+      {
+        "error": 41,
+        "donde": "hu",
+        "fragmento": "ah y de paso que se pida solo a bodega lo que falte",
+        "sutil": false
+      },
+      {
+        "error": 31,
+        "donde": "hu",
+        "fragmento": "que se pida solo",
+        "sutil": true
+      },
+      {
+        "error": 45,
+        "donde": "hu",
+        "fragmento": "a bodega lo que falte",
+        "sutil": true
+      },
+      {
+        "error": 57,
+        "donde": "ca",
+        "fragmento": "Entonces todo queda bien revisado",
+        "sutil": true
+      }
+    ],
+    "trampas": [],
+    "ruido_redaccion": [
+      "tildes omitidas",
+      "puntos suspensivos"
+    ],
+    "perfil_estudiante": "El que conoce todos los procesos de farmacia y los mete de una",
+    "foco_lote": "atomicidad",
+    "hu_corregida": "Como quimico farmaceutico quiero registrar la revision mensual del carro de paro de cada servicio con los medicamentos proximos a vencer y los faltantes, para cumplir con los estandares de habilitacion",
+    "motivo_principal": "Beneficios sin relación entre sí y requisito añadido como posdata.",
+    "motivo_secundario": "Impersonal, dependencia implícita de pedidos a bodega y resultado no observable.",
+    "justificacion": "Tres beneficios sin relación y una posdata con el pedido a bodega: S 1. 'Que se pida' no dice quién pide y da por hecho un módulo de pedidos que nadie ha solicitado: C 1 e I 1. 'Todo queda bien revisado' no es observable: T 0 y G 1."
+  },
+  {
+    "titulo_hu": "HU-77 Registro de dosis de vacuna aplicada",
+    "hu": "Como enfermera de vacunacion quiero registrar cada dosis aplicada con el biologico, el lote y la fecha, para tener la trazabilidad del lote si se presenta un evento adverso",
+    "ca": "Escenario 1: Registro de la dosis\nDado que el niño con registro civil 1.098.123.456 asiste a su vacunación de los 6 meses\nCuando la enfermera registra la dosis de pentavalente del lote PV2391 el 10/11/2026\nEntonces la dosis queda en el historial del niño con biológico, lote y fecha\n\nEscenario 2: Descuento de inventario\nDado que el lote PV2391 tiene 50 dosis en inventario\nCuando se registra la dosis aplicada\nEntonces el inventario del lote PV2391 queda en 49 dosis\n\nEscenario 3: Recordatorio de la siguiente dosis\nDado que la siguiente dosis de pentavalente corresponde a los 8 meses\nCuando faltan 3 días para esa fecha\nEntonces el acudiente recibe un SMS con el recordatorio",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 0,
+    "T": 2,
+    "C": 2,
+    "G": 1,
+    "errores": [
+      43
+    ],
+    "evidencias": [
+      {
+        "error": 43,
+        "donde": "ca",
+        "fragmento": "Entonces el inventario del lote PV2391 queda en 49 dosis",
+        "sutil": true
+      }
+    ],
+    "trampas": [
+      "'y' legítimo entre sustantivos: 'con el biologico, el lote y la fecha'"
+    ],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "perfil_estudiante": "La que escribe bien la HU pero se emociona en los escenarios",
+    "foco_lote": "atomicidad",
+    "hu_corregida": "",
+    "motivo_principal": "Los CA prueban funcionalidades que la HU no pide (inventario y SMS).",
+    "motivo_secundario": "",
+    "justificacion": "La HU es atómica, pero los escenarios 2 y 3 prueban el descuento de inventario y recordatorios por SMS, que nadie pidió: S 0 y G 1. El escenario 1 sí es correcto, por eso G no baja a 0."
+  },
+  {
+    "titulo_hu": "HU-78 Código de barras en la manilla",
+    "hu": "Como recepcionista de admisiones quiero el codigo de barras del numero de ingreso en la manilla para que la manilla tenga el codigo de barras",
+    "ca": "Given que el paciente con ingreso 2026-004512 tiene la manilla impresa\nCuando se escanea el código de barras de la manilla\nThen el lector muestra el ingreso 2026-004512",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Parcial",
+    "I": 2,
+    "N": 2,
+    "V": 1,
+    "E": 1,
+    "S": 2,
+    "T": 2,
+    "C": 2,
+    "G": 1,
+    "errores": [
+      44,
+      7,
+      21
+    ],
+    "evidencias": [
+      {
+        "error": 44,
+        "donde": "hu",
+        "fragmento": "quiero el codigo de barras del numero de ingreso en la manilla",
+        "sutil": true
+      },
+      {
+        "error": 7,
+        "donde": "hu",
+        "fragmento": "para que la manilla tenga el codigo de barras",
+        "sutil": true
+      },
+      {
+        "error": 21,
+        "donde": "ca",
+        "fragmento": "Given que el paciente con ingreso 2026-004512 tiene la manilla impresa",
+        "sutil": false
+      }
+    ],
+    "trampas": [],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "perfil_estudiante": "El que hace historias de un solo campito",
+    "foco_lote": "atomicidad",
+    "hu_corregida": "Como recepcionista de admisiones quiero imprimir la manilla de identificacion con el codigo de barras del numero de ingreso para que enfermeria identifique al paciente escaneando la manilla antes de cada procedimiento",
+    "motivo_principal": "Demasiado pequeña: un elemento de la manilla que solo no entrega valor.",
+    "motivo_secundario": "Beneficio que repite la funcionalidad y Gherkin mezclado en inglés.",
+    "justificacion": "Pide un solo elemento de la manilla, una tarea que sola casi no entrega valor (V 1, E 1), y el beneficio repite lo pedido. El Gherkin mezcla 'Given' y 'Then' con 'Cuando': G 1, aunque los datos son concretos (T 2)."
+  },
+  {
+    "titulo_hu": "HU-79 Publicación del cuadro de turnos de enfermería",
+    "hu": "Como coordinadora de enfermeria quiero publicar el cuadro de turnos del mes por servicio para que cada auxiliar conozca sus turnos con anticipacion, de paso que se pueda intercambiar un turno entre dos auxiliares sin pasar por mi",
+    "ca": "Dado que la auxiliar Paola Gómez quiere cambiar su turno de noche del 05/12/2026 con Diana Ruiz\nCuando ambas aceptan el intercambio\nEntonces el cambio queda pendiente de aprobación de la coordinadora de enfermería",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 1,
+    "T": 1,
+    "C": 0,
+    "G": 2,
+    "errores": [
+      26,
+      41
+    ],
+    "evidencias": [
+      {
+        "error": 26,
+        "donde": "ca",
+        "fragmento": "Entonces el cambio queda pendiente de aprobación de la coordinadora de enfermería",
+        "sutil": true
+      },
+      {
+        "error": 41,
+        "donde": "hu",
+        "fragmento": "de paso que se pueda intercambiar un turno entre dos auxiliares sin pasar por mi",
+        "sutil": false
+      }
+    ],
+    "trampas": [],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "perfil_estudiante": "La que va agregando favores al final de la frase",
+    "foco_lote": "atomicidad",
+    "hu_corregida": "Como coordinadora de enfermeria quiero publicar el cuadro de turnos del mes por servicio para que cada auxiliar conozca sus turnos con anticipacion",
+    "motivo_principal": "Contradicción: la HU dice 'sin pasar por mí' y el CA exige su aprobación.",
+    "motivo_secundario": "Intercambio de turnos añadido como posdata.",
+    "justificacion": "El intercambio de turnos llega como posdata ('de paso'): S 1, porque el objetivo principal sigue siendo publicar el cuadro. El CA exige la aprobación de la coordinadora cuando la HU dice 'sin pasar por mí': contradicción, C 0 y T 1."
+  },
+  {
+    "titulo_hu": "HU-80 Notas crédito por error de valor",
+    "hu": "Como auditor de facturacion quiero crear, anular y consultar notas credito sobre las facturas con error de valor, para que el documento corregido le llegue bien a la EPS y la cuenta cuadre con lo cobrado. La nota credito debe llevar el CUFE de la factura original como lo exige la DIAN.",
+    "ca": "Dado que la factura FE-20871 se emitió por $1.450.000 y el valor correcto era $1.000.000\nCuando el auditor crea una nota crédito por $450.000 sobre la factura FE-20871\nEntonces la nota crédito queda emitida con el CUFE de la factura FE-20871",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 0,
+    "T": 2,
+    "C": 1,
+    "G": 2,
+    "errores": [
+      35,
+      28
+    ],
+    "evidencias": [
+      {
+        "error": 35,
+        "donde": "hu",
+        "fragmento": "crear, anular y consultar notas credito",
+        "sutil": false
+      },
+      {
+        "error": 28,
+        "donde": "hu",
+        "fragmento": "para que el documento corregido le llegue bien a la EPS y la cuenta cuadre con lo cobrado",
+        "sutil": true
+      }
+    ],
+    "trampas": [
+      "Restricción legal del negocio: 'debe llevar el CUFE de la factura original como lo exige la DIAN'"
+    ],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "perfil_estudiante": "El que lista todas las operaciones del CRUD por costumbre",
+    "foco_lote": "atomicidad",
+    "hu_corregida": "Como auditor de facturacion quiero crear notas credito sobre las facturas con error de valor, para que la factura corregida le llegue bien a la EPS. La nota credito debe llevar el CUFE de la factura original como lo exige la DIAN.",
+    "motivo_principal": "Enumeración de operaciones (crear, anular, consultar).",
+    "motivo_secundario": "Vocabulario inconsistente: 'factura', 'documento' y 'cuenta'.",
+    "justificacion": "Crear, anular y consultar son tres operaciones entregables por separado: S 0. Habla de 'factura', 'documento' y 'cuenta' sin que quede claro si son lo mismo o la nota crédito: C 1. Exigir el CUFE es una regla de la DIAN, no una decisión técnica (N 2)."
+  },
+  {
+    "titulo_hu": "HU-81 Intérprete de lengua de señas en teleconsulta",
+    "hu": "Como agente del call center de citas quiero marcar que una teleconsulta requiere interprete de lengua de señas colombiana al agendarla, para que un interprete quede asignado a la misma hora y el paciente sordo pueda comunicarse con el medico, como lo exige la Ley 982 de 2005",
+    "ca": "Escenario 1: Intérprete disponible\nDado que la intérprete Laura Díaz está disponible el 25/11/2026 de 9:00 a 10:00 a. m.\nCuando el agente agenda una teleconsulta a las 9:00 a. m. de ese día marcando \"Requiere intérprete LSC\"\nEntonces la teleconsulta queda con Laura Díaz asignada como intérprete\n\nEscenario 2: Sin intérprete disponible\nDado que ningún intérprete está disponible el 25/11/2026 a las 3:00 p. m.\nCuando el agente intenta agendar a esa hora marcando \"Requiere intérprete LSC\"\nEntonces el sistema no confirma la cita y muestra los 3 horarios más cercanos con intérprete disponible",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "C": 2,
+    "G": 2,
+    "errores": [],
+    "evidencias": [],
+    "trampas": [
+      "Restricción legal del negocio: cumplir la Ley 982 de 2005"
+    ],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "perfil_estudiante": "El que cita la norma porque trabaja en una IPS",
+    "foco_lote": "independencia y negociabilidad",
+    "hu_corregida": "",
+    "motivo_principal": "HU correcta con restricción legal que no es decisión técnica.",
+    "motivo_secundario": "",
+    "justificacion": "Citar la Ley 982 es una restricción del negocio, no una imposición técnica, así que N queda en 2. Un solo objetivo con rol y beneficio claros, y escenarios de éxito y de falta de intérprete con datos. Todo en 2."
+  },
+  {
+    "titulo_hu": "HU-82 tabla observacion_urgencias",
+    "hu": "Como desarrollador quiero crear la tabla observacion_urgencias con los campos id_paciente, hora_ingreso y alerta_6h y un trigger que la actualice, una vez este terminado el modulo de admisiones de urgencias que todavia no se ha empezado, para que se puedan mostrar los pacientes que llevan mas de 6 horas en observacion",
+    "ca": "Dado que la tabla observacion_urgencias existe\nCuando se inserta un registro con hora_ingreso de hace 7 horas\nEntonces el campo alerta_6h queda en true",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 0,
+    "N": 0,
+    "V": 1,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "C": 2,
+    "G": 2,
+    "errores": [
+      8,
+      2,
+      11
+    ],
+    "evidencias": [
+      {
+        "error": 8,
+        "donde": "hu",
+        "fragmento": "crear la tabla observacion_urgencias con los campos id_paciente, hora_ingreso y alerta_6h y un trigger que la actualice",
+        "sutil": false
+      },
+      {
+        "error": 2,
+        "donde": "hu",
+        "fragmento": "Como desarrollador",
+        "sutil": false
+      },
+      {
+        "error": 11,
+        "donde": "hu",
+        "fragmento": "una vez este terminado el modulo de admisiones de urgencias que todavia no se ha empezado",
+        "sutil": false
+      }
+    ],
+    "trampas": [],
+    "ruido_redaccion": [
+      "tildes omitidas",
+      "nombres en snake_case"
+    ],
+    "perfil_estudiante": "El programador que escribe la HU en snake_case",
+    "foco_lote": "independencia y negociabilidad",
+    "hu_corregida": "Como medico de urgencias quiero ver los pacientes en observacion que llevan mas de 6 horas desde su ingreso, para decidir a tiempo si se hospitalizan o se dan de alta",
+    "motivo_principal": "Tarea técnica disfrazada de HU (tabla y trigger).",
+    "motivo_secundario": "Rol de desarrollador y dependencia de un módulo que no existe.",
+    "justificacion": "Es una tarea técnica (tabla y trigger) escrita desde el desarrollador, no una necesidad del médico: N 0 y V 1, porque el beneficio final sí apunta a ver a los pacientes en observación. Depende de un módulo que ni se ha empezado: I 0. El CA es técnico pero verificable."
+  },
+  {
+    "titulo_hu": "HU-83 Estado de biopsias enviadas a patología",
+    "hu": "Como cirujano general quiero ver el estado de las biopsias que envio a patologia (recibida, en proceso, reportada) en una vista hecha en React que haga polling cada 30 segundos al endpoint /api/patologia/estado, para saber cuando puedo citar al paciente a leer el resultado",
+    "ca": "Dado que el cirujano envió la biopsia B-2026-1188 el 03/11/2026\nCuando patología registra el reporte de la biopsia B-2026-1188\nEntonces la biopsia aparece en estado \"Reportada\" en la consulta del cirujano",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 1,
+    "N": 0,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "C": 2,
+    "G": 2,
+    "errores": [
+      9,
+      47
+    ],
+    "evidencias": [
+      {
+        "error": 9,
+        "donde": "hu",
+        "fragmento": "en una vista hecha en React que haga polling cada 30 segundos al endpoint /api/patologia/estado",
+        "sutil": false
+      },
+      {
+        "error": 47,
+        "donde": "hu",
+        "fragmento": "quiero ver el estado de las biopsias que envio a patologia",
+        "sutil": true
+      }
+    ],
+    "trampas": [],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "perfil_estudiante": "El frontend que piensa en componentes y endpoints",
+    "foco_lote": "independencia y negociabilidad",
+    "hu_corregida": "Como cirujano general quiero ver el estado de las biopsias que envio a patologia (recibida, en proceso, reportada), para saber cuando puedo citar al paciente a leer el resultado",
+    "motivo_principal": "Impone la solución: React, polling y endpoint.",
+    "motivo_secundario": "Se solapa con la HU-84.",
+    "justificacion": "Impone React, el polling y el endpoint: N 0. Pide casi lo mismo que la HU-84 (consultar en qué va cada muestra de patología), por eso I es 1 en ambas. El CA es correcto."
+  },
+  {
+    "titulo_hu": "HU-84 Seguimiento de muestras de patología",
+    "hu": "Como cirujano general kiero consultar en que va cada muestra que mande a patologia para saber cuando llamar al paciente",
+    "ca": "Dado que la muestra B-2026-1190 está en lectura por el patólogo\nCuando el cirujano consulta sus muestras enviadas\nEntonces ve la muestra B-2026-1190 con estado \"En proceso\"",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 1,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "C": 2,
+    "G": 2,
+    "errores": [
+      47
+    ],
+    "evidencias": [
+      {
+        "error": 47,
+        "donde": "hu",
+        "fragmento": "kiero consultar en que va cada muestra que mande a patologia",
+        "sutil": true
+      }
+    ],
+    "trampas": [],
+    "ruido_redaccion": [
+      "tecleo 'kiero'",
+      "tildes omitidas"
+    ],
+    "perfil_estudiante": "El que no revisó lo que había subido su compañero de grupo",
+    "foco_lote": "independencia y negociabilidad",
+    "hu_corregida": "Como cirujano general kiero recibir un aviso cuando una muestra que mande a patologia quede reportada para saber cuando llamar al paciente",
+    "motivo_principal": "Casi correcta: se solapa con la HU-83.",
+    "motivo_secundario": "",
+    "justificacion": "Casi correcta y bien formada, pero se solapa con la HU-83: ambas piden ver el estado de las muestras enviadas a patología. I es 1 en las dos; no es 0 porque ninguna necesita a la otra para construirse."
+  },
+  {
+    "titulo_hu": "HU-85 Teleexperticia desde puesto de salud rural",
+    "hu": "Como medico general de un puesto de salud rural quiero enviar un caso clinico a un especialista para teleexperticia asincronica, adjuntando resumen, signos vitales y fotos, una vez el modulo de agenda de especialistas (que aun no se ha construido) tenga cargada la disponibilidad, para recibir el concepto sin remitir al paciente. El caso se guarda en una cola con prioridad de 1 a 5, un worker la procesa cada 10 minutos y la respuesta se devuelve por el mismo hilo.",
+    "ca": "Dado que el médico tiene el caso del paciente con CC 1.102.345.678 con resumen y 2 fotos\nCuando lo envía a Dermatología para teleexperticia\nEntonces el caso queda en estado \"Enviado\" con la fecha y hora de envío",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 0,
+    "N": 1,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "C": 2,
+    "G": 2,
+    "errores": [
+      11,
+      14
+    ],
+    "evidencias": [
+      {
+        "error": 11,
+        "donde": "hu",
+        "fragmento": "una vez el modulo de agenda de especialistas (que aun no se ha construido) tenga cargada la disponibilidad",
+        "sutil": true
+      },
+      {
+        "error": 14,
+        "donde": "hu",
+        "fragmento": "El caso se guarda en una cola con prioridad de 1 a 5, un worker la procesa cada 10 minutos y la respuesta se devuelve por el mismo hilo.",
+        "sutil": true
+      }
+    ],
+    "trampas": [],
+    "ruido_redaccion": [
+      "tildes omitidas",
+      "spanglish ('worker')"
+    ],
+    "perfil_estudiante": "El arquitecto de software que diseña la cola antes de entender el caso",
+    "foco_lote": "independencia y negociabilidad",
+    "hu_corregida": "Como medico general de un puesto de salud rural quiero enviar un caso clinico a un especialista para teleexperticia asincronica, adjuntando resumen, signos vitales y fotos, para recibir el concepto sin remitir al paciente.",
+    "motivo_principal": "Depende de un módulo de agenda que no existe.",
+    "motivo_secundario": "Detalle de implementación (cola, worker, frecuencia).",
+    "justificacion": "Condiciona la entrega a un módulo de agenda que no se ha construido: I 0. Describe la cola, el worker y su frecuencia, detalle de implementación que la vuelve rígida: N 1, no 0, porque no impone un producto concreto. El objetivo y el CA son claros."
+  },
+  {
+    "titulo_hu": "HU-86 Bloqueo de agenda de especialista",
+    "hu": "Como coordinadora de agendas medicas quiero bloquear la agenda de un especialista entre dos fechas por vacaciones o incapacidad, para que el call center no le asigne citas en esos dias. El bloqueo debe reflejarse rapido, en menos de 1 minuto desde que lo guardo, en la agenda que ve el call center.",
+    "ca": "Escenario 1: Bloqueo sin citas asignadas\nDado que la Dra. Pardo no tiene citas entre el 01/12/2026 y el 15/12/2026\nCuando la coordinadora bloquea su agenda en ese rango por vacaciones\nEntonces el call center ve la agenda de la Dra. Pardo bloqueada del 01/12/2026 al 15/12/2026 en menos de 1 minuto\n\nEscenario 2: Bloqueo con citas ya asignadas\nDado que la Dra. Pardo tiene 6 citas asignadas entre el 01/12/2026 y el 15/12/2026\nCuando la coordinadora bloquea su agenda en ese rango\nEntonces el sistema guarda el bloqueo y muestra la lista de las 6 citas que deben reprogramarse",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "C": 2,
+    "G": 2,
+    "errores": [],
+    "evidencias": [],
+    "trampas": [
+      "Palabra con cara de vaga pero medida: 'rapido, en menos de 1 minuto'"
+    ],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "perfil_estudiante": "La que sí entendió la plantilla y la llenó completa",
+    "foco_lote": "valor y estimabilidad",
+    "hu_corregida": "",
+    "motivo_principal": "HU correcta: 'rápido' está medido.",
+    "motivo_secundario": "",
+    "justificacion": "'Rápido' viene acompañado de una medida (menos de 1 minuto), así que no baja T ni C. Rol, beneficio y objetivo son claros, y los escenarios cubren el caso con y sin citas asignadas. Todo en 2."
+  },
+  {
+    "titulo_hu": "HU-87 Tablero de ocupación de camas",
+    "hu": "Como gerente de la clinica quiero ver el tablero de ocupacion de camas por sede igual que en el ejemplo de la HU-07 que el profe mostro en clase.",
+    "ca": "Dado que la sede Norte tiene 120 camas y 96 ocupadas\nCuando el gerente consulta el tablero de ocupación\nEntonces ve la sede Norte con 80 % de ocupación",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 0,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "C": 1,
+    "G": 2,
+    "errores": [
+      5,
+      "Residuo de la plantilla del docente: remite a un ejemplo de clase que el equipo no tiene"
+    ],
+    "evidencias": [
+      {
+        "error": 5,
+        "donde": "hu",
+        "fragmento": "",
+        "sutil": false
+      },
+      {
+        "error": "Residuo de la plantilla del docente: remite a un ejemplo de clase que el equipo no tiene",
+        "donde": "hu",
+        "fragmento": "igual que en el ejemplo de la HU-07 que el profe mostro en clase",
+        "sutil": false
+      }
+    ],
+    "trampas": [],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "perfil_estudiante": "El que copió la estructura de la plantilla y olvidó el 'para'",
+    "foco_lote": "valor y estimabilidad",
+    "hu_corregida": "Como gerente de la clinica quiero ver el tablero de ocupacion de camas por sede, con camas totales, ocupadas y porcentaje de ocupacion, para decidir si abro camas de expansion",
+    "motivo_principal": "Beneficio ausente.",
+    "motivo_secundario": "Error fuera del catálogo: remite al ejemplo de clase del docente.",
+    "justificacion": "No tiene beneficio: V 0. Remite a 'el ejemplo de la HU-07 del profe', un referente que el equipo de desarrollo no tiene; es un error fuera del catálogo que tratamos como claridad: C 1, porque lo pedido (ver ocupación por sede) sí se entiende. El CA tiene datos y es verificable."
+  },
+  {
+    "titulo_hu": "HU-88 Predicción de llegadas a urgencias con IA",
+    "hu": "Como jefe de urgencias quiero que una inteligencia artificial prediga cuantos pacientes van a llegar a urgencias cada dia y que acierte siempre, para poder usar la prediccion",
+    "ca": "Dado que hay registro de las llegadas a urgencias de los últimos 3 años\nCuando se genera la predicción para el 15/12/2026\nEntonces el tablero muestra el número estimado de pacientes para ese día y coincide exactamente con los que lleguen",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 1,
+    "E": 1,
+    "S": 2,
+    "T": 1,
+    "C": 2,
+    "G": 2,
+    "errores": [
+      6,
+      54,
+      "Requisito imposible de cumplir: exige que la predicción acierte siempre"
+    ],
+    "evidencias": [
+      {
+        "error": 6,
+        "donde": "hu",
+        "fragmento": "para poder usar la prediccion",
+        "sutil": true
+      },
+      {
+        "error": 54,
+        "donde": "hu",
+        "fragmento": "que una inteligencia artificial prediga cuantos pacientes van a llegar a urgencias cada dia",
+        "sutil": true
+      },
+      {
+        "error": "Requisito imposible de cumplir: exige que la predicción acierte siempre",
+        "donde": "hu",
+        "fragmento": "y que acierte siempre",
+        "sutil": true
+      }
+    ],
+    "trampas": [],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "perfil_estudiante": "El que vio una charla de IA y la quiso meter en el proyecto",
+    "foco_lote": "valor y estimabilidad",
+    "hu_corregida": "Como jefe de urgencias quiero ver una estimacion de cuantos pacientes van a llegar a urgencias cada dia de la proxima semana, calculada con el promedio de los mismos dias en los ultimos 3 años, para programar cuantos medicos poner por turno",
+    "motivo_principal": "Depende de algo que el equipo debe investigar (IA predictiva).",
+    "motivo_secundario": "Beneficio circular y requisito imposible de cumplir (fuera del catálogo).",
+    "justificacion": "El beneficio es circular ('para poder usar la predicción'): V 1. Pedir una IA predictiva exige investigar y el equipo no sabe dimensionarlo: E 1. Exigir que 'acierte siempre' es imposible (error fuera del catálogo): se puede medir, pero ningún modelo pasaría la prueba, por eso T es 1 y no 2."
+  },
+  {
+    "titulo_hu": "HU-89 Registro de salida de visitantes",
+    "hu": "Como visitante de un paciente hospitalizado quiero registrar la hora de salida de los demas visitantes del piso, para que haya control de cuantas personas hay en cada habitacion",
+    "ca": "Dado que en la habitación 304 hay 2 visitantes registrados\nCuando se registra la salida de Luis Pérez a las 4:15 p. m.\nEntonces la habitación 304 queda con 1 visitante registrado",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 1,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "C": 2,
+    "G": 2,
+    "errores": [
+      52
+    ],
+    "evidencias": [
+      {
+        "error": 52,
+        "donde": "hu",
+        "fragmento": "Como visitante de un paciente hospitalizado",
+        "sutil": true
+      }
+    ],
+    "trampas": [],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "perfil_estudiante": "El que cambió el rol de la plantilla sin pensar quién hace qué",
+    "foco_lote": "valor y estimabilidad",
+    "hu_corregida": "Como vigilante del piso de hospitalizacion quiero registrar la hora de salida de los visitantes, para que haya control de cuantas personas hay en cada habitacion",
+    "motivo_principal": "Casi correcta: el rol no haría esa acción.",
+    "motivo_secundario": "",
+    "justificacion": "Casi correcta, pero un visitante no registraría la salida de los demás visitantes; eso lo hace el vigilante o enfermería: V 1. El beneficio es real (controlar cuántas personas hay por habitación) y el CA es concreto."
+  },
+  {
+    "titulo_hu": "HU-90 Signos vitales en el sistema",
+    "hu": "Como auxiliar de enfermeria quiero que todo lo de los signos vitales quede manejado en el sistema para que el codigo quede organizado y sea mas facil hacer las pruebas",
+    "ca": "Dado que el paciente de la cama 210 tiene control de signos vitales cada 4 horas\nCuando la auxiliar registra TA 120/80 mmHg, FC 78 lpm y temperatura 36,8 °C\nEntonces los valores quedan en la historia del paciente con la hora del registro",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 1,
+    "E": 0,
+    "S": 2,
+    "T": 2,
+    "C": 1,
+    "G": 2,
+    "errores": [
+      50,
+      12
+    ],
+    "evidencias": [
+      {
+        "error": 50,
+        "donde": "hu",
+        "fragmento": "para que el codigo quede organizado y sea mas facil hacer las pruebas",
+        "sutil": false
+      },
+      {
+        "error": 12,
+        "donde": "hu",
+        "fragmento": "todo lo de los signos vitales quede manejado en el sistema",
+        "sutil": true
+      }
+    ],
+    "trampas": [],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "perfil_estudiante": "El que leyó que la HU necesitaba beneficio y puso el del equipo",
+    "foco_lote": "valor y estimabilidad",
+    "hu_corregida": "Como auxiliar de enfermeria quiero registrar la tension arterial, la frecuencia cardiaca y la temperatura de cada paciente en cada control, para que el medico vea la evolucion sin buscar en la hoja de papel",
+    "motivo_principal": "Beneficio para el equipo de desarrollo, no para la auxiliar.",
+    "motivo_secundario": "Demasiado vaga para estimar ('todo lo de los signos vitales').",
+    "justificacion": "El beneficio es para el equipo de desarrollo, no para la auxiliar: V 1. 'Todo lo de los signos vitales... manejado' no dice qué operaciones ni qué signos: E 0 y C 1, porque al menos se entiende el tema. El CA sí es concreto, por eso T y G quedan en 2."
+  },
+  {
+    "titulo_hu": "HU-91 Lectura del QR de la orden médica en laboratorio",
+    "hu": "Como auxiliar de recepcion del laboratorio quiero leer el codigo QR de la orden medica electronica para cargar los examenes ordenados al paciente sin digitarlos uno por uno",
+    "ca": "Escenario 1: Orden vigente\nDado que la orden OM-55821 del 08/11/2026 tiene hemograma, glicemia y creatinina\nCuando la auxiliar lee el código QR de la orden OM-55821\nEntonces el ingreso del paciente queda con los 3 exámenes cargados\n\nEscenario 2: Orden vencida\nDado que la orden OM-40112 fue emitida hace 45 días y la vigencia es de 30 días\nCuando la auxiliar lee el código QR de la orden OM-40112\nEntonces el sistema no carga los exámenes y muestra \"Orden vencida: emitida hace 45 días\"",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "C": 2,
+    "G": 2,
+    "errores": [],
+    "evidencias": [],
+    "trampas": [
+      "Tecnología del negocio: leer el código QR de la orden médica"
+    ],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "perfil_estudiante": "El apurado que esta vez copió bien el ejemplo de clase",
+    "foco_lote": "verificabilidad y Gherkin",
+    "hu_corregida": "",
+    "motivo_principal": "HU correcta: el QR es parte del negocio y los escenarios tienen datos.",
+    "motivo_secundario": "",
+    "justificacion": "Leer el QR de la orden es la forma en que el negocio entrega la orden, no una imposición técnica: N 2. Un objetivo, beneficio claro y escenarios de orden vigente y vencida con datos exactos. Todo en 2."
+  },
+  {
+    "titulo_hu": "HU-92 telemedicina estable",
+    "hu": "Como usuario quiero que la telemedicina no se caiga y aguante muchas personas",
+    "ca": "El sistema debe funcionar bien siempre",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "No",
+    "I": 2,
+    "N": 2,
+    "V": 0,
+    "E": 0,
+    "S": 2,
+    "T": 0,
+    "C": 0,
+    "G": 1,
+    "errores": [
+      1,
+      5,
+      12,
+      34,
+      56,
+      18
+    ],
+    "evidencias": [
+      {
+        "error": 1,
+        "donde": "hu",
+        "fragmento": "Como usuario",
+        "sutil": false
+      },
+      {
+        "error": 5,
+        "donde": "hu",
+        "fragmento": "",
+        "sutil": false
+      },
+      {
+        "error": 12,
+        "donde": "hu",
+        "fragmento": "quiero que la telemedicina no se caiga y aguante muchas personas",
+        "sutil": false
+      },
+      {
+        "error": 34,
+        "donde": "hu",
+        "fragmento": "no se caiga y aguante muchas personas",
+        "sutil": false
+      },
+      {
+        "error": 56,
+        "donde": "hu",
+        "fragmento": "aguante muchas personas",
+        "sutil": false
+      },
+      {
+        "error": 18,
+        "donde": "ca",
+        "fragmento": "El sistema debe funcionar bien siempre",
+        "sutil": false
+      }
+    ],
+    "trampas": [],
+    "ruido_redaccion": [],
+    "perfil_estudiante": "El que la escribió en el bus camino a la clase",
+    "foco_lote": "verificabilidad y Gherkin",
+    "hu_corregida": "Como paciente de teleconsulta quiero que la videollamada no se corte con hasta 500 teleconsultas simultaneas, para no perder la consulta con el medico",
+    "motivo_principal": "Inservible: requisito de calidad sin medida.",
+    "motivo_secundario": "Rol genérico, sin beneficio, términos vagos y CA subjetivo.",
+    "justificacion": "Rol genérico y sin beneficio: V 0. 'No se caiga' y 'muchas personas' son vagos y son todo lo que pide: C 0, T 0 y E 0. El único CA es una opinión ('funcionar bien siempre'): G 1 por tope del catálogo, aunque en la práctica no aporta nada."
+  },
+  {
+    "titulo_hu": "HU-93 Reporte de evento adverso",
+    "hu": "Como auxiliar de enfermeria quiero reportar un evento adverso o incidente (caida, error de medicacion, flebitis) indicando el paciente, la fecha y hora y la descripcion, para que el comite de seguridad del paciente lo analice. El reporte puede ser anonimo y no se debe aceptar sin descripcion.",
+    "ca": "Escenario 1: Reporte de caída\nDado que el paciente de la cama 307 se cayó a las 2:10 a. m.\nCuando la auxiliar registra el evento tipo \"caída\"\nCuando marca el reporte como anónimo\nEntonces el reporte queda radicado con el consecutivo EA-2026-0451 y se envía al comité\n\nEscenario 2: Incidente sin daño\nDado que se administró una dosis en la cama equivocada sin daño al paciente\nCuando la auxiliar reporta el incidente",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Parcial",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 1,
+    "C": 2,
+    "G": 1,
+    "errores": [
+      19,
+      60,
+      58
+    ],
+    "evidencias": [
+      {
+        "error": 19,
+        "donde": "ca",
+        "fragmento": "Cuando marca el reporte como anónimo",
+        "sutil": true
+      },
+      {
+        "error": 60,
+        "donde": "ca",
+        "fragmento": "Cuando la auxiliar reporta el incidente",
+        "sutil": true
+      },
+      {
+        "error": 58,
+        "donde": "hu",
+        "fragmento": "no se debe aceptar sin descripcion",
+        "sutil": true
+      }
+    ],
+    "trampas": [
+      "'y' legítimo entre sustantivos: 'la fecha y hora'",
+      "Negación simple y clara: 'no se debe aceptar sin descripcion'"
+    ],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "perfil_estudiante": "El apurado que copió escenarios de otro grupo y no alcanzó a terminarlos",
+    "foco_lote": "verificabilidad y Gherkin",
+    "hu_corregida": "",
+    "motivo_principal": "Escenario con dos 'Cuando'.",
+    "motivo_secundario": "Escenario sin 'Entonces' y solo camino feliz pese a prometer un rechazo.",
+    "justificacion": "El primer escenario tiene dos 'Cuando' y el segundo no tiene 'Entonces', así que no se sabe qué debe pasar con el incidente: G 1 y T 1. La HU promete rechazar reportes sin descripción y ningún escenario lo prueba. La negación y 'fecha y hora' son trampas válidas: C y S quedan en 2."
+  },
+  {
+    "titulo_hu": "HU-94 Bloqueo de corrida por control de calidad fuera de rango",
+    "hu": "Como bacteriologa de control de calidad quiero que el sistema bloquee la corrida del dia cuando el resultado de un control de glucosa (nivel 1 o nivel 2) se salga de ±2 desviaciones estandar, para no reportar resultados de pacientes con el equipo descalibrado",
+    "ca": "- Control nivel 1 con media de 95 mg/dL y DE de 3 mg/dL: un resultado de 100 mg/dL se acepta y la corrida sigue abierta.\n- Con la misma media y DE, un resultado de 102 mg/dL (más de +2 DE) bloquea la corrida y muestra \"Control fuera de rango: nivel 1\".\n- Mientras la corrida esté bloqueada, los resultados de pacientes de esa corrida no se pueden validar.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "No",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "C": 2,
+    "G": 1,
+    "errores": [
+      62
+    ],
+    "evidencias": [
+      {
+        "error": 62,
+        "donde": "ca",
+        "fragmento": "- Control nivel 1 con media de 95 mg/dL y DE de 3 mg/dL: un resultado de 100 mg/dL se acepta y la corrida sigue abierta.",
+        "sutil": false
+      }
+    ],
+    "trampas": [],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "perfil_estudiante": "La que escribió los CA como notas de su cuaderno de laboratorio",
+    "foco_lote": "verificabilidad y Gherkin",
+    "hu_corregida": "",
+    "motivo_principal": "Casi correcta: CA comprobables y con datos, pero en lista y sin Gherkin.",
+    "motivo_secundario": "",
+    "justificacion": "Casi correcta: los CA son comprobables y tienen datos exactos (media, DE y valores límite), pero están en lista y no en Gherkin, por eso G es 1 y T se mantiene en 2."
+  },
+  {
+    "titulo_hu": "HU-95 Resumen al paciente al terminar la teleconsulta",
+    "hu": "Como medico de teleconsulta quiero enviarle al paciente al terminar la cita un resumen con el diagnostico, las indicaciones y la fecha de control, para que tenga claro que hacer despues de la consulta",
+    "ca": "Escenario: Enviar resumen\nCuando el médico termina la teleconsulta\nEntonces el paciente recibe el resumen con el diagnóstico, las indicaciones y la fecha de control",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Parcial",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 1,
+    "C": 2,
+    "G": 1,
+    "errores": [
+      16,
+      59
+    ],
+    "evidencias": [
+      {
+        "error": 16,
+        "donde": "ca",
+        "fragmento": "Entonces el paciente recibe el resumen con el diagnóstico, las indicaciones y la fecha de control",
+        "sutil": true
+      },
+      {
+        "error": 59,
+        "donde": "ca",
+        "fragmento": "",
+        "sutil": true
+      }
+    ],
+    "trampas": [],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "perfil_estudiante": "El que escribe los CA en dos minutos antes de cerrar la entrega",
+    "foco_lote": "verificabilidad y Gherkin",
+    "hu_corregida": "",
+    "motivo_principal": "CA que copian la HU con otras palabras.",
+    "motivo_secundario": "Escenario sin 'Dado'.",
+    "justificacion": "El único escenario repite la HU y no tiene 'Dado', así que no hay estado inicial ni datos concretos (qué diagnóstico, por qué medio): T 1 y G 1. La historia en sí está bien redactada."
+  },
+  {
+    "titulo_hu": "HU-96 Certificado de defunción desde la historia",
+    "hu": "Como medico hospitalario quiero expedir el certificado de defuncion del paciente fallecido desde un boton rojo en la parte superior de la historia, al lado del nombre, que abra un modal de tres pasos, cuando ya este terminado el modulo de egresos que esta haciendo el otro grupo, para que la familia pueda hacer los tramites de la funeraria sin esperar",
+    "ca": "- Crear el modal de tres pasos\n- Validar en el backend que el paciente tenga estado \"Fallecido\"\n- Guardar el certificado en la tabla certificados_defuncion",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "No",
+    "I": 0,
+    "N": 1,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 1,
+    "C": 2,
+    "G": 0,
+    "errores": [
+      48,
+      11,
+      17
+    ],
+    "evidencias": [
+      {
+        "error": 48,
+        "donde": "hu",
+        "fragmento": "desde un boton rojo en la parte superior de la historia, al lado del nombre, que abra un modal de tres pasos",
+        "sutil": false
+      },
+      {
+        "error": 11,
+        "donde": "hu",
+        "fragmento": "cuando ya este terminado el modulo de egresos que esta haciendo el otro grupo",
+        "sutil": true
+      },
+      {
+        "error": 17,
+        "donde": "ca",
+        "fragmento": "- Crear el modal de tres pasos",
+        "sutil": false
+      }
+    ],
+    "trampas": [],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "perfil_estudiante": "El que coordina con otros grupos y deja todo amarrado a lo que ellos entreguen",
+    "foco_lote": "general",
+    "hu_corregida": "Como medico hospitalario quiero expedir el certificado de defuncion del paciente fallecido, para que la familia pueda hacer los tramites de la funeraria sin esperar",
+    "motivo_principal": "Depende de un módulo que otro grupo no ha terminado.",
+    "motivo_secundario": "Dicta la interfaz y los CA son tareas de desarrollo.",
+    "justificacion": "Depende del módulo de egresos que otro grupo no ha terminado: I 0. Dicta botón, color, posición y modal: N 1. Los CA son tareas de desarrollo: se pueden revisar, pero no describen comportamiento (T 1, G 0)."
+  },
+  {
+    "titulo_hu": "HU-97 Resultados de exámenes externos para la cita pediátrica",
+    "hu": "Como acudiente de un paciente pediatrico quiero subir los resultados de examenes que le hicieron al niño en otro laboratorio antes de la cita con el pediatra y descargarlos despues desde el portal, para que el pediatra los revise en la consulta sin que yo tenga que llevar el papel",
+    "ca": "Escenario 1: Subir un resultado válido\nDado que el niño tiene cita con Pediatría el 28/11/2026\nCuando la acudiente sube el archivo \"hemograma.pdf\" de 2 MB a esa cita\nEntonces el archivo aparece en los documentos de la cita del 28/11/2026\n\nEscenario 2: Descargar el resultado subido\nDado que la acudiente subió \"hemograma.pdf\" a la cita del 28/11/2026\nCuando lo descarga desde el portal\nEntonces obtiene el mismo archivo \"hemograma.pdf\" de 2 MB\n\nEscenario 3: Formato no permitido\nDado que el niño tiene cita con Pediatría el 28/11/2026\nCuando la acudiente intenta subir el archivo \"resultado.exe\"\nEntonces el sistema lo rechaza con el mensaje \"Solo se permiten archivos PDF o JPG\"",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "C": 2,
+    "G": 2,
+    "errores": [],
+    "evidencias": [],
+    "trampas": [
+      "Pronombre con referente evidente en la misma frase: 'subir los resultados ... y descargarlos despues'"
+    ],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "perfil_estudiante": "La que redacta corto y claro porque ya lo vivió con su hijo",
+    "foco_lote": "general",
+    "hu_corregida": "",
+    "motivo_principal": "HU correcta: el pronombre tiene referente evidente.",
+    "motivo_secundario": "",
+    "justificacion": "'Descargarlos' apunta sin duda a los resultados que se acaban de subir, así que C queda en 2, y subir y descargar el mismo documento es un solo objetivo. Los escenarios cubren carga, descarga y rechazo con datos. Todo en 2."
+  },
+  {
+    "titulo_hu": "HU-98 Liquidación de paquetes quirúrgicos",
+    "hu": "Como facturador de cirugia quiero liquidar los paquetes quirurgicos con los insumos, honorarios, derechos de sala y demas, usando las tarifas del nuevo manual tarifario que el area de contratacion todavia no ha cargado al sistema, para cobrar el valor pactado con cada EPS",
+    "ca": "Dado que el paquete de colecistectomía laparoscópica pactado con la EPS Salud Andina vale $4.200.000\nCuando el facturador liquida la cirugía del paciente con CC 37.890.123\nEntonces la cuenta muestra el paquete por $4.200.000 sin cobrar por separado los insumos incluidos",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 0,
+    "N": 2,
+    "V": 2,
+    "E": 1,
+    "S": 2,
+    "T": 2,
+    "C": 1,
+    "G": 2,
+    "errores": [
+      11,
+      25
+    ],
+    "evidencias": [
+      {
+        "error": 11,
+        "donde": "hu",
+        "fragmento": "usando las tarifas del nuevo manual tarifario que el area de contratacion todavia no ha cargado al sistema",
+        "sutil": true
+      },
+      {
+        "error": 25,
+        "donde": "hu",
+        "fragmento": "y demas",
+        "sutil": true
+      }
+    ],
+    "trampas": [],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "perfil_estudiante": "El que sabe facturar pero no revisa de qué depende lo que pide",
+    "foco_lote": "general",
+    "hu_corregida": "Como facturador de cirugia quiero liquidar los paquetes quirurgicos con los insumos, honorarios y derechos de sala, usando las tarifas pactadas que ya estan cargadas para cada EPS, para cobrar el valor pactado con cada EPS",
+    "motivo_principal": "Depende de tarifas que aún no existen en el sistema.",
+    "motivo_secundario": "Lista imprecisa: 'y demás'.",
+    "justificacion": "Depende de tarifas que contratación no ha cargado; sin ellas no se puede entregar, por eso I es 0. 'Y demás' deja abierto qué conceptos entran en el paquete: C 1 y E 1. El CA es concreto."
+  },
+  {
+    "titulo_hu": "HU-99 Radicación de queja verbal en atención al usuario",
+    "hu": "Como funcionaria de la oficina de atencion al usuario quiero radicar una queja verbal del paciente asignandole un numero de radicado y el area responsable, para poder responderle dentro de los 15 dias habiles que exige la norma",
+    "ca": "Escenario 1: Radicación completa\nDado que el 10/11/2026 el paciente con CC 63.456.789 presenta una queja verbal por demora en la entrega de medicamentos\nCuando la funcionaria la radica ese día asignándole el área \"Farmacia\"\nEntonces la queja queda con el radicado PQRS-2026-1123 y fecha límite de respuesta 02/12/2026\n\nEscenario 2: Sin área responsable\nDado que la funcionaria está radicando una queja verbal\nCuando intenta guardarla sin área responsable\nEntonces el sistema no la radica y muestra \"Seleccione el área responsable\"",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "C": 2,
+    "G": 2,
+    "errores": [],
+    "evidencias": [],
+    "trampas": [
+      "Restricción legal del negocio: 'dentro de los 15 dias habiles que exige la norma'"
+    ],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "perfil_estudiante": "La que trabaja en la clínica y escribe desde la ventanilla",
+    "foco_lote": "general",
+    "hu_corregida": "",
+    "motivo_principal": "HU correcta con plazo legal que no es decisión técnica.",
+    "motivo_secundario": "",
+    "justificacion": "El plazo de 15 días hábiles es una exigencia normativa del negocio, no un plazo de desarrollo, así que N queda en 2. Un solo objetivo, beneficio claro y escenarios de éxito y rechazo con fechas exactas (descontando el festivo del 16 de noviembre). Todo en 2."
+  },
+  {
+    "titulo_hu": "HU-100 Encuesta de satisfacción de teleconsulta por WhatsApp",
+    "hu": "El sistema debe permitir enviar al paciente una encuesta de satisfaccion de 5 preguntas por WhatsApp al terminar la teleconsulta, para medir la experiencia del servicio de telemedicina",
+    "ca": "Dado que la teleconsulta del paciente con CC 1.095.555.222 terminó a las 10:30 a. m.\nCuando se cumplen 10 minutos desde el cierre de la teleconsulta\nEntonces el paciente recibe por WhatsApp el enlace a la encuesta de 5 preguntas",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 1,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "C": 2,
+    "G": 2,
+    "errores": [
+      3
+    ],
+    "evidencias": [
+      {
+        "error": 3,
+        "donde": "hu",
+        "fragmento": "El sistema debe permitir",
+        "sutil": false
+      }
+    ],
+    "trampas": [
+      "Tecnología del negocio: enviar la encuesta por WhatsApp"
+    ],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "perfil_estudiante": "El que redacta como en el documento de requerimientos de la empresa donde hace la práctica",
+    "foco_lote": "general",
+    "hu_corregida": "Como coordinador de telemedicina quiero enviar al paciente una encuesta de satisfaccion de 5 preguntas por WhatsApp al terminar la teleconsulta, para medir la experiencia del servicio de telemedicina",
+    "motivo_principal": "Casi correcta: redactada como requisito, sin rol.",
+    "motivo_secundario": "",
+    "justificacion": "Casi correcta, pero está escrita como requisito ('El sistema debe permitir') y no dice quién necesita la encuesta: V 1, porque el beneficio sí es claro. WhatsApp es el canal del negocio, no una imposición técnica (N 2), y el CA es concreto."
+  }
+]

@@ -1,0 +1,75 @@
+CONCLUSION DE LA RECALIBRACION CON 600 HU (RUBRICA v4 CANDIDATA)
+=================================================================
+
+Fecha: 2026-11-11
+Decision: se mantiene activa la rubrica v3 (2.0.0). La v4 (2.1.0) queda como
+experimento documentado y no se usa en el motor.
+
+
+1. QUE SE HIZO
+--------------
+
+1. Etiquetado del criterio C (Clara) en las 300 HU del dataset v1, que se habia
+   generado sin ese criterio. Se uso el grupo D del catalogo de errores del
+   prompt v3 y las convenciones observadas en el dataset v2:
+     - plantilla sin terminar o contradiccion HU/CA            -> C = 0
+     - dos o mas terminos vagos en el enunciado                -> C = 0
+     - "gestionar / manejar todo lo de...", epica difusa,
+       vocabulario inconsistente                               -> C = 1
+     - una sola palabra subjetiva, adjetivos vagos solo en los
+       CA o ruido de redaccion                                 -> no bajan C
+   Resultado: 255 HU con C = 2, 12 con C = 1 y 33 con C = 0.
+   Archivo: DataSet/prompts_Dataset_v1/etiquetas_C_v1.json (el dataset
+   original no se modifico).
+
+2. Particion 80/20 de cada dataset con semilla fija 2026: v2 por dominio y
+   foco del lote (la misma usada para calibrar la v3) y v1 por dominio y banda
+   humana. Entrenamiento: 480 HU. Prueba: 60 HU de v1 + 60 HU de v2.
+
+3. Rubrica v4: dos detectores nuevos del catalogo (rol "Como sistema de..." y
+   beneficios vacios como "para que el sistema funcione" o "para usar el
+   sistema") y ajuste de topes y pesos con las 480 HU. Solo se aplicaron los
+   cambios de tope que se repitieron en al menos 3 de 5 particiones de
+   validacion cruzada (5 de 8).
+
+4. Criterio de aceptacion fijado ANTES de medir la prueba:
+     - prueba v2: MAE no peor que la v3 y acierto de banda >= 85 %
+     - prueba v1: MAE mejor que la v3 y acierto de banda >= 84 %
+
+
+2. RESULTADOS (HU de prueba, nunca usadas para ajustar)
+-------------------------------------------------------
+
+                         v3        v4
+  v2  MAE               7.60      7.61    (no cumple)
+  v2  acierto banda    85.0 %    85.0 %   (cumple)
+  v1  MAE               5.68      5.52    (cumple)
+  v1  acierto banda    78.3 %    80.0 %   (no cumple; objetivo 84 %)
+  120 HU juntas, MAE    6.64      6.57
+
+Veredicto: la v4 no cumple el criterio. Se mantiene la v3.
+
+
+3. HALLAZGOS PARA EL DOCUMENTO
+------------------------------
+
+- El desajuste que la v3 mostraba en v1 se debia sobre todo a que v1 no tenia
+  el criterio C, no a la rubrica: al etiquetar C, el MAE de la v3 sobre las
+  300 HU de v1 baja de 5.87 a 4.75 sin cambiar el motor.
+- Recalibrar con los dos datasets juntos solo mejora la prueba de forma
+  marginal (MAE 6.64 -> 6.57), dentro de lo que puede ser ruido con 60 HU por
+  dataset. Se reporta como resultado negativo.
+- El fallo de claridad mas frecuente en el entrenamiento es la contradiccion
+  entre la HU y sus criterios de aceptacion, que el motor no detecta.
+
+
+4. TRABAJO FUTURO
+-----------------
+
+Las 120 HU de prueba ya se usaron para decidir. Para evaluar la v4 o un
+detector de contradicciones HU/CA de forma limpia hace falta un lote nuevo de
+HU (dataset v3) que se use solo como prueba.
+
+
+Detalle completo: DataSet/resultados/informe_recalibracion_v4.txt
+Comandos (desde backend/): python scripts/calibrar_rubrica.py validar | comparar

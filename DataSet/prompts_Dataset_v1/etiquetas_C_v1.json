@@ -1,0 +1,1812 @@
+{
+ "descripcion": "Etiqueta C (Clara) para el dataset v1, que se generó sin ese criterio. Se asignó leyendo cada HU con el grupo D del catálogo de errores del prompt v3 (DataSet/prompts_Dataset_v2/Prompts) y las convenciones observadas en v2: plantilla sin terminar -> C=0; contradicción HU/CA -> C=0; error 12 'demasiado vaga' -> C máx 1; una sola palabra subjetiva (error 13) o adjetivos vagos solo en los CA (error 18) bajan T, no C; dos o más términos vagos en el enunciado -> C=0 (error 34); el ruido de redacción no baja C.",
+ "fecha": "2026-11-11",
+ "fuente": "dataset_completo_300_hu.json (orden de la lista, indice 1-300)",
+ "distribucion": {
+  "0": 33,
+  "1": 12,
+  "2": 255
+ },
+ "etiquetas": [
+  {
+   "indice": 1,
+   "titulo_hu": "HU-01 Cancelación de materia en línea",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 2,
+   "titulo_hu": "HU02 - Descarga de recibo de pago de inscripcion",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 3,
+   "titulo_hu": "HU_03_Subir_Notas_Corte",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 4,
+   "titulo_hu": "HU-04 Asignación de salones",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 5,
+   "titulo_hu": "HU 5 - Agendamiento psicologia",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 6,
+   "titulo_hu": "HU-06 Préstamo externo de libros",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 7,
+   "titulo_hu": "HU7 Evaluacion de anteproyecto",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 8,
+   "titulo_hu": "HU-08 Certificados de estudio",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 9,
+   "titulo_hu": "HU 09 - Homologacion de materias por transferencia",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 10,
+   "titulo_hu": "HU10 - Creación de tabla de auditoría de notas",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 11,
+   "titulo_hu": "HU-11 Consulta de semáforo académico",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 12,
+   "titulo_hu": "HU12 módulo de bienestar",
+   "C": 0,
+   "motivo": "Plantilla sin terminar (error 4): C = 0 por regla del catálogo v2"
+  },
+  {
+   "indice": 13,
+   "titulo_hu": "HU-13: Reporte de asistencia y alertas tempranas",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 14,
+   "titulo_hu": "HU 14 Solicitud de paz y salvo de laboratorios",
+   "C": 1,
+   "motivo": "Requisito impersonal con una condición intercalada que obliga a releer quién valida qué (errores 31 y 33)"
+  },
+  {
+   "indice": 15,
+   "titulo_hu": "HU-15 Prórroga de entrega de trabajo de grado",
+   "C": 0,
+   "motivo": "Contradicción HU/CA (error 26)"
+  },
+  {
+   "indice": 16,
+   "titulo_hu": "HU-16 Reserva de cubículo de estudio grupal",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 17,
+   "titulo_hu": "HU17 cargue de documentos de admision",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 18,
+   "titulo_hu": "HU-18 Solicitud de subsidio alimentario",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 19,
+   "titulo_hu": "HU-19 Apertura de grupo adicional por demanda",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 20,
+   "titulo_hu": "HU 20 - Registro de sustentacion de tesis",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 21,
+   "titulo_hu": "HU-21 Paz y salvo de biblioteca",
+   "C": 0,
+   "motivo": "Dos o más términos vagos en el enunciado (rápida y segura): C = 0 (error 34, misma convención que v2)"
+  },
+  {
+   "indice": 22,
+   "titulo_hu": "HU22 - Expedición de carné digital con QR",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 23,
+   "titulo_hu": "HU-23 Encuesta de evaluación docente",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 24,
+   "titulo_hu": "hu24 horarios",
+   "C": 1,
+   "motivo": "'Gestionar todo lo de' sin operación concreta (errores 12 y 32)"
+  },
+  {
+   "indice": 25,
+   "titulo_hu": "HU-25: Migración de endpoint de notas a GraphQL",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 26,
+   "titulo_hu": "HU 26 - Reserva de equipos audiovisuales para clase",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 27,
+   "titulo_hu": "HU-27: Publicación de lista de admitidos",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 28,
+   "titulo_hu": "HU-28 Solicitud de supletorio de examen parcial",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 29,
+   "titulo_hu": "HU-29: Cambio de grupo en semana de adiciones",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 30,
+   "titulo_hu": "HU30 Renovacion prestamo libro",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 31,
+   "titulo_hu": "HU-31 Descuento electoral en matrícula",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 32,
+   "titulo_hu": "HU 32 - Reporte de desercion por cohorte",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 33,
+   "titulo_hu": "HU-33 Cambio de director de trabajo de grado",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 34,
+   "titulo_hu": "HU 34 Remision psicologica a psiquiatria externa",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 35,
+   "titulo_hu": "HU-35 Inscripción a monitorías académicas y administrativas",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 36,
+   "titulo_hu": "HU36 - Sabana de notas y cierre de semestre",
+   "C": 1,
+   "motivo": "Épica difusa sin límites (error 12): se entiende el área, no qué se pide exactamente"
+  },
+  {
+   "indice": 37,
+   "titulo_hu": "HU-37 Alerta por tope de inasistencia del 20%",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 38,
+   "titulo_hu": "HU-38: Entrevista de admisión para aspirantes",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 39,
+   "titulo_hu": "HU 39 - Catalogo de biblioteca OPAC",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 40,
+   "titulo_hu": "HU-40 Solicitud de doble programa académico",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 41,
+   "titulo_hu": "HU-41: Asignación de jurados de trabajo de grado",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 42,
+   "titulo_hu": "HU-42 Liquidación de matrícula por créditos",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 43,
+   "titulo_hu": "HU 43 - Reporte de prestamos vencidos",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 44,
+   "titulo_hu": "HU-44 Inscripción a torneos deportivos interfacultades",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 45,
+   "titulo_hu": "HU-45: Corrección de nota después de cierre de corte",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 46,
+   "titulo_hu": "HU46 Descarga de pensum para aspirantes",
+   "C": 0,
+   "motivo": "Dos o más términos vagos en el enunciado (bonito y moderno): C = 0 (error 34, misma convención que v2)"
+  },
+  {
+   "indice": 47,
+   "titulo_hu": "HU-47 Control de plagio en entregas de proyecto de grado",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 48,
+   "titulo_hu": "HU 48 - Simulacion de promedio para salir de prueba academica",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 49,
+   "titulo_hu": "HU-49: Inventario y descarte de libros dañados",
+   "C": 1,
+   "motivo": "'Gestionar todo lo de' sin operación concreta (errores 12 y 32)"
+  },
+  {
+   "indice": 50,
+   "titulo_hu": "HU-50 Reserva de cita médica en enfermería del campus",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 51,
+   "titulo_hu": "HU-01 Clasificación de triage en urgencias",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 52,
+   "titulo_hu": "HU02 - Prescripcion de medicamentos ambulatorios",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 53,
+   "titulo_hu": "HU_03_Kardex_Administracion_Dosis",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 54,
+   "titulo_hu": "HU-04 Sala de espera de teleconsulta",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 55,
+   "titulo_hu": "HU 5 - Alerta de interaccion medicamentosa",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 56,
+   "titulo_hu": "HU-06 Validación y firma de resultados de laboratorio",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 57,
+   "titulo_hu": "HU7 Descarga de autorizaciones por cuidador",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 58,
+   "titulo_hu": "HU-08 Auditoría de cuentas médicas y glosas",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 59,
+   "titulo_hu": "HU 09 - Consulta de historia clinica",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 60,
+   "titulo_hu": "HU10 Broker HL7 FHIR para monitores multiparámetro",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 61,
+   "titulo_hu": "HU-11 Escala de riesgo de caídas y úlceras por presión",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 62,
+   "titulo_hu": "HU12 - Modulo de telemedicina y urgencias",
+   "C": 0,
+   "motivo": "Plantilla sin terminar (error 4)"
+  },
+  {
+   "indice": 63,
+   "titulo_hu": "HU-13 Dispensación de medicamentos de control especial",
+   "C": 0,
+   "motivo": "Contradicción HU/CA (error 26)"
+  },
+  {
+   "indice": 64,
+   "titulo_hu": "HU-14: Rechazo de muestra hemolizada o insuficiente en laboratorio",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 65,
+   "titulo_hu": "HU-15 Gestión integral de urgencias y hospitalización",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 66,
+   "titulo_hu": "HU 16 - Reprogramacion de cita por paciente",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 67,
+   "titulo_hu": "HU17 Consentimiento informado digital",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 68,
+   "titulo_hu": "HU-18 Nota de entrega de turno de enfermería",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 69,
+   "titulo_hu": "HU 19 - Conciliacion medicamentosa al ingreso",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 70,
+   "titulo_hu": "HU-20 Emisión de incapacidad médica en consulta externa",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 71,
+   "titulo_hu": "hu21 laboratorio",
+   "C": 0,
+   "motivo": "Dos o más términos vagos en el enunciado (rápida y fácil, sobre 'manejar todo lo de'): C = 0 (error 34, misma convención que v2)"
+  },
+  {
+   "indice": 72,
+   "titulo_hu": "HU-22: Generación de archivos planos RIPS JSON para facturación",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 73,
+   "titulo_hu": "HU 23 Interconsulta en urgencias",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 74,
+   "titulo_hu": "HU-24: Notificación de preparación para examen a cuidador",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 75,
+   "titulo_hu": "HU-25 Registro de alergias medicamentosas y alimentarias",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 76,
+   "titulo_hu": "HU-26: Escala de dolor en hospitalización",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 77,
+   "titulo_hu": "HU-27 Devolución de medicamentos no administrados a farmacia",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 78,
+   "titulo_hu": "HU28 Solicitud de segunda opinion o junta medica",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 79,
+   "titulo_hu": "HU-29: Confirmación de asistencia a cita por el paciente",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 80,
+   "titulo_hu": "HU 30 Trazabilidad de cadena de custodia de muestras de toxicologia",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 81,
+   "titulo_hu": "HU-31: Descarga de resultados de laboratorio por el paciente",
+   "C": 0,
+   "motivo": "Dos o más términos vagos en el enunciado (rápida, segura y bonita): C = 0 (error 34, misma convención que v2)"
+  },
+  {
+   "indice": 82,
+   "titulo_hu": "HU32 - Cierre de estancia y facturacion total",
+   "C": 1,
+   "motivo": "Épica difusa sin límites (error 12): se entiende el área, no qué se pide exactamente"
+  },
+  {
+   "indice": 83,
+   "titulo_hu": "HU-33 Control de inventario por vencimiento próximo (FEFO)",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 84,
+   "titulo_hu": "HU 34 - Escala de Glasgow en trauma craneoencefalico",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 85,
+   "titulo_hu": "HU-35 Resumen de historia clínica (Epicrisis) para referencia",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 86,
+   "titulo_hu": "HU-36:Envío de muestras a laboratorio de referencia externo",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 87,
+   "titulo_hu": "HU 37 Registro de glucometrías capilares e insulina por esquema móvil",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 88,
+   "titulo_hu": "HU-38: Anexo técnico 2 de solicitud de autorización de servicios",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 89,
+   "titulo_hu": "HU-39 Receta médica digital para telemedicina con código de verificación",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 90,
+   "titulo_hu": "HU 40 - Grafica de curva febril en hospitalizacion",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 91,
+   "titulo_hu": "HU-41: Respuesta a glosas médicas por auditoría",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 92,
+   "titulo_hu": "HU42 - Notificacion de atraso del medico en teleconsulta",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 93,
+   "titulo_hu": "HU-43: Cronjob de purga de sesiones WebRTC de telemedicina",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 94,
+   "titulo_hu": "HU 44 Corrección de resultado de laboratorio ya validado (Addendum)",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 95,
+   "titulo_hu": "HU-45 Solicitud de ambulancia medicalizada",
+   "C": 0,
+   "motivo": "Dos o más términos vagos en el enunciado (amigable y sencilla): C = 0 (error 34, misma convención que v2)"
+  },
+  {
+   "indice": 96,
+   "titulo_hu": "HU-46: Balance hídrico (líquidos administrados y eliminados)",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 97,
+   "titulo_hu": "HU 47 Consulta de copagos y topes anuales por paciente",
+   "C": 0,
+   "motivo": "Marcador de plantilla sin reemplazar en el beneficio (error 4)"
+  },
+  {
+   "indice": 98,
+   "titulo_hu": "HU-48: Escala de sedación RASS en pacientes ventilados",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 99,
+   "titulo_hu": "HU-49 Alerta de medicamentos LASA (aspecto o nombre parecido)",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 100,
+   "titulo_hu": "HU 50 - Verificacion de derechos y cobertura de poliza al ingreso",
+   "C": 0,
+   "motivo": "Dos o más términos vagos en el enunciado (súper rápida e intuitiva): C = 0 (error 34, misma convención que v2)"
+  },
+  {
+   "indice": 101,
+   "titulo_hu": "HU-01 Transferencia inmediata entre cuentas de ahorros",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 102,
+   "titulo_hu": "HU02 - Solicitud digital de microcrédito exprés",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 103,
+   "titulo_hu": "HU_03_Analisis_Riesgo_Centrales",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 104,
+   "titulo_hu": "HU-04 Bloqueo preventivo por ley SARLAFT",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 105,
+   "titulo_hu": "HU 5 - Pago con código QR en comercio",
+   "C": 0,
+   "motivo": "Dos o más términos vagos en el enunciado (rápida, segura y bonita): C = 0 (error 34, misma convención que v2)"
+  },
+  {
+   "indice": 106,
+   "titulo_hu": "HU-06 Depósito de efectivo en corresponsal bancario",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 107,
+   "titulo_hu": "HU7 Gestión de cartera vencida",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 108,
+   "titulo_hu": "HU-08 Conciliación contable nocturna",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 109,
+   "titulo_hu": "HU 09 - Apertura de cuenta de ahorros digital",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 110,
+   "titulo_hu": "HU10 Creación de tablas de amortización de microcréditos",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 111,
+   "titulo_hu": "HU-11 Redención de puntos de fidelidad por saldo en cuenta",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 112,
+   "titulo_hu": "HU12 módulo de pasarela de pagos y microcréditos",
+   "C": 0,
+   "motivo": "Plantilla sin terminar (error 4)"
+  },
+  {
+   "indice": 113,
+   "titulo_hu": "HU-13: Plataforma integral de transacciones y cobranzas",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 114,
+   "titulo_hu": "HU-14 Simulador de cuotas para microcrédito",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 115,
+   "titulo_hu": "HU-15 Cobro automático de cuota de microcrédito",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 116,
+   "titulo_hu": "HU 16 - Bloqueo de tarjeta de débito por pérdida",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 117,
+   "titulo_hu": "HU17 Implementación de biometría facial para desembolsos",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 118,
+   "titulo_hu": "HU-18 Reporte de transacciones sospechosas UIAF",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 119,
+   "titulo_hu": "HU 19 - Interfaz de pagos PSE en la app",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 120,
+   "titulo_hu": "HU-20 Desembolso de microcrédito a cuenta de ahorros",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 121,
+   "titulo_hu": "hu21 transacciones",
+   "C": 1,
+   "motivo": "'Gestionar todo lo de' sin operación concreta (errores 12 y 32)"
+  },
+  {
+   "indice": 122,
+   "titulo_hu": "HU-22: Conciliación automática de pagos por botón PSE",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 123,
+   "titulo_hu": "HU 23 Consulta de extractos bancarios en PDF",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 124,
+   "titulo_hu": "HU-24: Notificación por SMS de retiros superiores a $1.000.000",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 125,
+   "titulo_hu": "HU-25: Reestructuración de microcrédito en mora",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 126,
+   "titulo_hu": "HU-26 Apertura de CDT digital a término fijo",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 127,
+   "titulo_hu": "HU27 Aprobación manual de desembolso por comité de crédito",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 128,
+   "titulo_hu": "HU-28: Consulta de historial de pagos y amortización",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 129,
+   "titulo_hu": "HU 29 Pago de servicios públicos mediante PSE",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 130,
+   "titulo_hu": "HU-30: Generación de alertas tempranas de mora en microcréditos",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 131,
+   "titulo_hu": "HU-31: Cierre de mes contable y generación de balances",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 132,
+   "titulo_hu": "HU32 Consulta de saldos por canales múltiples",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 133,
+   "titulo_hu": "HU-33 Validación de listas restrictivas internacionales (OFAC / ONU)",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 134,
+   "titulo_hu": "HU 34 - Registro de abono extraordinario a capital",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 135,
+   "titulo_hu": "HU-35: Consulta de topes de transaccionalidad por canales",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 136,
+   "titulo_hu": "HU-36: Auditoría de cambios de tasas de interés activas",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 137,
+   "titulo_hu": "HU 37 - Pago de nómina empresarial masiva",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 138,
+   "titulo_hu": "HU-38 Activación de notificaciones Push transaccionales",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 139,
+   "titulo_hu": "HU 39 - Refinanciación de microcrédito castigado",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 140,
+   "titulo_hu": "HU-40: Generación de certificado de retención en la fuente",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 141,
+   "titulo_hu": "HU41 Cambio de clave dinámica OTP por SMS",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 142,
+   "titulo_hu": "HU-42: Reporte de rentabilidad de CDT para gerencia",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 143,
+   "titulo_hu": "HU 43 - Suspensión temporal de cuenta por inactividad",
+   "C": 1,
+   "motivo": "Vocabulario inconsistente: la HU pide el estado 'Cuenta inactiva por desuso' y el CA verifica 'Inactiva por inercia' (error 28)"
+  },
+  {
+   "indice": 144,
+   "titulo_hu": "HU-44: Reembolso de transacción fallida por cajero automático",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 145,
+   "titulo_hu": "HU45 Carga y validación masiva de codeudores para microcrédito",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 146,
+   "titulo_hu": "HU-46: Consulta de tasas de interés vigentes para ahorros y CDT",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 147,
+   "titulo_hu": "HU 47 - Bloqueo temporal de canal digital por intentos fallidos de clave",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 148,
+   "titulo_hu": "HU-48: Emisión de paz y salvo definitivo de microcrédito",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 149,
+   "titulo_hu": "HU-49 Modificación de datos de contacto del cliente",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 150,
+   "titulo_hu": "HU 50 - Cierre definitivo de cuenta de ahorros por solicitud del titular",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 151,
+   "titulo_hu": "HU-01 Alistamiento de pedido por ruta optima (Picking)",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 152,
+   "titulo_hu": "HU02 - Prueba de entrega con codigo OTP o foto",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 153,
+   "titulo_hu": "HU_03_Configuracion_Stock_Seguridad",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 154,
+   "titulo_hu": "HU-04 Asignación de vehículos por capacidad volumétrica y peso",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 155,
+   "titulo_hu": "HU 5 - Seguimiento en vivo de mi paquete",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 156,
+   "titulo_hu": "HU-06 Inspección técnica de devoluciones por logística inversa",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 157,
+   "titulo_hu": "HU7 Pedidos mayoristas con multiples destinos de entrega",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 158,
+   "titulo_hu": "HU-08Reserva de stock en ventas por catalogo (Dropshipping)",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 159,
+   "titulo_hu": "HU 09 - Consulta de inventario en bodega",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 160,
+   "titulo_hu": "HU10 - Particionamiento de tabla de tracking GPS en PostgreSQL",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 161,
+   "titulo_hu": "HU-11 Recepción ciega de mercancía de proveedores en muelle",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 162,
+   "titulo_hu": "HU12 modulo de ultima milla y flota",
+   "C": 0,
+   "motivo": "Plantilla sin terminar (error 4)"
+  },
+  {
+   "indice": 163,
+   "titulo_hu": "HU-13: Despacho de pedidos con recaudo contraentrega (COD)",
+   "C": 0,
+   "motivo": "Contradicción HU/CA (error 26)"
+  },
+  {
+   "indice": 164,
+   "titulo_hu": "HU-14 Verificación de empaque por peso de báscula (Packing)",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 165,
+   "titulo_hu": "HU-15 Gestión integral del conductor en ruta",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 166,
+   "titulo_hu": "HU 16 - Reprogramacion de entrega por destinatario ausente",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 167,
+   "titulo_hu": "HU17 Impresión de etiquetas de despacho con código de barras",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 168,
+   "titulo_hu": "HU-18 Conteo cíclico ABC de inventario sin detener la bodega",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 169,
+   "titulo_hu": "HU 19 - Reporte de averia o robo en ruta",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 170,
+   "titulo_hu": "HU-20 Descarga de facturas y manifiestos de entrega para compras B2B",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 171,
+   "titulo_hu": "hu21 envios",
+   "C": 0,
+   "motivo": "Dos o más términos vagos en el enunciado (rápida y segura, sobre 'gestionar todo lo de'): C = 0 (error 34, misma convención que v2)"
+  },
+  {
+   "indice": 172,
+   "titulo_hu": "HU-22: Ubicación sugerida de almacenamiento en estantería (Putaway)",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 173,
+   "titulo_hu": "HU 23 Liquidación de comisiones para vendedores de catálogo",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 174,
+   "titulo_hu": "HU-24: Asignación automática de muelle de descargue (Dock Scheduling)",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 175,
+   "titulo_hu": "HU-25 Control de despacho por lote y fecha de vencimiento (FEFO en WMS)",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 176,
+   "titulo_hu": "HU-26: Alerta de desviación de ruta o parada prolongada",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 177,
+   "titulo_hu": "HU-27 Consolidación de pedidos multipaquete (Cross-docking)",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 178,
+   "titulo_hu": "HU28 Solicitud de recoleccion de garantia en domicilio",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 179,
+   "titulo_hu": "HU-29: Cotización de flete según peso volumétrico para vendedores externos",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 180,
+   "titulo_hu": "HU 30 Cuadre de caja de recaudos contraentrega al cierre de ruta",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 181,
+   "titulo_hu": "HU-31: Devolución de compras por el cliente",
+   "C": 0,
+   "motivo": "Dos o más términos vagos en el enunciado (fácil, rápida y amigable): C = 0 (error 34, misma convención que v2)"
+  },
+  {
+   "indice": 182,
+   "titulo_hu": "HU32 - Cierre mensual de inventario y facturacion logistica",
+   "C": 1,
+   "motivo": "Épica difusa sin límites (error 12): se entiende el área, no qué se pide exactamente"
+  },
+  {
+   "indice": 183,
+   "titulo_hu": "HU-33 Reabastecimiento automático de ubicaciones de picking desde estantería alta (Replenishment)",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 184,
+   "titulo_hu": "HU 34 - Reserva de cita en muelle para compradores corporativos (Retiro en bodega)",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 185,
+   "titulo_hu": "HU-35 Notificación de avería o faltante en entrega corporativa",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 186,
+   "titulo_hu": "HU-36:Optimización de rutas de reparto con algoritmo genético",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 187,
+   "titulo_hu": "HU 37 Impresión de manifiesto de mercancías peligrosas (UN/ADR)",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 188,
+   "titulo_hu": "HU-38:Autorización de nota crédito por devolución",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 189,
+   "titulo_hu": "HU-39 Casillero inteligente o punto de recogida (PUDO)",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 190,
+   "titulo_hu": "HU 40 - Mapa de calor de rotacion de bodega (Slotting)",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 191,
+   "titulo_hu": "HU-41:Sincronización de stock multicanal para vendedores de catálogo",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 192,
+   "titulo_hu": "HU42 - Verificacion de identidad para entregas de alto valor",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 193,
+   "titulo_hu": "HU-43: Cola RabbitMQ para webhooks de estado de guías",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 194,
+   "titulo_hu": "HU 44 Emisión de guía de transporte inversa para cambios mano a mano",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 195,
+   "titulo_hu": "HU-45 Empaque de pedidos",
+   "C": 0,
+   "motivo": "Dos o más términos vagos en el enunciado (fácil y bonito, sobre 'empacar todo'): C = 0 (error 34, misma convención que v2)"
+  },
+  {
+   "indice": 196,
+   "titulo_hu": "HU-46: Bloqueo de despacho a compradores corporativos con cartera vencida",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 197,
+   "titulo_hu": "HU 47 Calculo de sugerido de embalaje (Cubicaje de cajas)",
+   "C": 0,
+   "motivo": "Marcador de plantilla sin reemplazar en el beneficio (error 4)"
+  },
+  {
+   "indice": 198,
+   "titulo_hu": "HU-48: Registro de temperatura en recepción de cadena de frío",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 199,
+   "titulo_hu": "HU-49 Creación de enlaces de rastreo personalizados para clientes de catálogo",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 200,
+   "titulo_hu": "HU 50 - Inventario general con drones y pistolas RFID",
+   "C": 0,
+   "motivo": "Dos o más términos vagos en el enunciado (súper rápido y bonito): C = 0 (error 34, misma convención que v2)"
+  },
+  {
+   "indice": 201,
+   "titulo_hu": "HU-01 Registro de pesaje diario por recolector al destare",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 202,
+   "titulo_hu": "HU02 - Monitoreo de curva de fermentacion de cacao en cajones",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 203,
+   "titulo_hu": "HU_03_Muestreo_Broca_Y_Roya",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 204,
+   "titulo_hu": "HU-04 Evaluación sensorial en mesa de catación (Puntaje SCA)",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 205,
+   "titulo_hu": "HU 5 - Certificado de no deforestacion (EUDR) para exportacion",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 206,
+   "titulo_hu": "HU-06 Control de humedad final del grano en secado solar o silo",
+   "C": 1,
+   "motivo": "Contradicción parcial: la HU fija 10-12 % de humedad para café y cacao, el CA dice que el máximo para cacao es 7,5 % (errores 26/28, parcial)"
+  },
+  {
+   "indice": 207,
+   "titulo_hu": "HU7 Calibracion y cambio de bateria de sondas IoT de humedad de suelo",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 208,
+   "titulo_hu": "HU-08Cuarentena por deteccion de Moniliasis o Escoba de Bruja en cacao",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 209,
+   "titulo_hu": "HU 09 - Consulta de precios del cafe",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 210,
+   "titulo_hu": "HU10 - Ingesta MQTT de telemetría de estaciones agrometeorológicas",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 211,
+   "titulo_hu": "HU-11 Consulta de acumulado semanal de kilos y préstamos por recolector",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 212,
+   "titulo_hu": "HU12 modulo de trazabilidad y certificaciones",
+   "C": 0,
+   "motivo": "Plantilla sin terminar (error 4)"
+  },
+  {
+   "indice": 213,
+   "titulo_hu": "HU-13:Aplicación de agroquímicos en periodo de carencia pre-cosecha",
+   "C": 0,
+   "motivo": "Contradicción HU/CA (error 26)"
+  },
+  {
+   "indice": 214,
+   "titulo_hu": "HU-14 Prueba de corte (Cut Test) en recepción de cacao seco",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 215,
+   "titulo_hu": "HU-15 Administración total de la finca cafetera y cacaotera",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 216,
+   "titulo_hu": "HU 16 - Calculo de Factor de Rendimiento en trilla de cafe pergamino",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 217,
+   "titulo_hu": "HU17 Alerta de contenido de Cadmio en suelos cacaoteros",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 218,
+   "titulo_hu": "HU-18 Plan de fertilización edáfica según análisis de suelo",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 219,
+   "titulo_hu": "HU 19 - Generacion de codigo QR de historia del productor para el empaque final",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 220,
+   "titulo_hu": "HU-20 Expedición de constancia fitosanitaria para movilización de cosecha",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 221,
+   "titulo_hu": "hu21 sensores",
+   "C": 1,
+   "motivo": "'Gestionar todo lo de' sin operación concreta (errores 12 y 32)"
+  },
+  {
+   "indice": 222,
+   "titulo_hu": "HU-22:Control de merma de peso entre café cereza, baba y pergamino seco",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 223,
+   "titulo_hu": "HU 23 Alerta de déficit hídrico para riego en cacao clonal",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 224,
+   "titulo_hu": "HU-24: Mezcla de microlotes homogéneos para completar contenedor (Blending)",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 225,
+   "titulo_hu": "HU-25 Registro de podas de rehabilitación (Zoca o descope) por lote",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 226,
+   "titulo_hu": "HU-26: Verificación de deriva y reconexión de estaciones de sensores en campo",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 227,
+   "titulo_hu": "HU-27 Separación de lotes por altitud y variedad genética en beneficio",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 228,
+   "titulo_hu": "HU28 Asignacion de cuadrillas de recolectores por cuartel en pase de cosecha",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 229,
+   "titulo_hu": "HU-29: Detección de defectos físicos de trilla en muestra de café verde (Norma Federación / SCA)",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 230,
+   "titulo_hu": "HU 30 Registro offline de labores culturales y sincronizacion al llegar a la casa de la finca",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 231,
+   "titulo_hu": "HU-31: Compra de lotes por internet",
+   "C": 0,
+   "motivo": "Dos o más términos vagos en el enunciado (fácil, rápida y bonita): C = 0 (error 34, misma convención que v2)"
+  },
+  {
+   "indice": 232,
+   "titulo_hu": "HU32 - Cierre anual de cosecha y exportacion",
+   "C": 1,
+   "motivo": "Épica difusa sin límites (error 12): se entiende el área, no qué se pide exactamente"
+  },
+  {
+   "indice": 233,
+   "titulo_hu": "HU-33Trazabilidad de tiempo de espera entre cosecha y despulpado / encajonado",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 234,
+   "titulo_hu": "HU 34 - Registro de floraciones principales para pronóstico de cosecha a 32 semanas",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 235,
+   "titulo_hu": "HU-35 Verificación de sello orgánico en insumos aplicados",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 236,
+   "titulo_hu": "HU-36: Mapeo de conductividad eléctrica y NPK con drones multiespectrales",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 237,
+   "titulo_hu": "HU 37 Trazabilidad de fermentación de cafés diferenciados (Honey y Naturales)",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 238,
+   "titulo_hu": "HU-38:Aprobación de muestra pre-embarque (PSS) por el comprador",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 239,
+   "titulo_hu": "HU-39 Control de compatibilidad de clones de cacao en siembra e injertación",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 240,
+   "titulo_hu": "HU 40 - Grafico radar (Spider Chart) de perfil sensorial de taza",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 241,
+   "titulo_hu": "HU-41:Cálculo de prima social Fairtrade / Comercio Justo para asociación de productores",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 242,
+   "titulo_hu": "HU42 - Control de temperatura de agua y combustion en secadores mecanicos (Silos)",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 243,
+   "titulo_hu": "HU-43: Pipeline ETL en Apache Spark para imágenes satelitales Sentinel-2",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 244,
+   "titulo_hu": "HU 44 Registro de recolección sanitaria de frutos caídos y brocados (Re-re) y destronque de mazorcas enfermas",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 245,
+   "titulo_hu": "HU-45 Secado del grano",
+   "C": 0,
+   "motivo": "Dos o más términos vagos en el enunciado (amigable y segura, sobre 'controlar todo el secado'): C = 0 (error 34, misma convención que v2)"
+  },
+  {
+   "indice": 246,
+   "titulo_hu": "HU-46: Balance de masa de compras vs. ventas de grano certificado (Mass Balance)",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 247,
+   "titulo_hu": "HU 47 Calculo de costo real de produccion por arroba de cafe o kilo de cacao",
+   "C": 0,
+   "motivo": "Marcador de plantilla sin reemplazar en el beneficio (error 4)"
+  },
+  {
+   "indice": 248,
+   "titulo_hu": "HU-48: Alerta de taponamiento o falla de caudal en electroválvulas de fertirriego",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 249,
+   "titulo_hu": "HU-49 Control de consumo de agua en lavado de café (Tecnología Ecomill / Becolsub)",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 250,
+   "titulo_hu": "HU 50 - Catacion automatica con nariz electronica e inteligencia artificial",
+   "C": 0,
+   "motivo": "Dos o más términos vagos en el enunciado (hermoso, rápido y amigable): C = 0 (error 34, misma convención que v2)"
+  },
+  {
+   "indice": 251,
+   "titulo_hu": "HU-01 Pre-registro y cargue de pasaporte para exencion de IVA",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 252,
+   "titulo_hu": "HU02 - Registro de acompanantes en la Tarjeta de Registro Hotelero (TRA)",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 253,
+   "titulo_hu": "HU_03_Liberacion_Habitacion_Limpia",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 254,
+   "titulo_hu": "HU-04 Control de capacidad de carga en senderos ecoturísticos",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 255,
+   "titulo_hu": "HU 5 - Bloqueo de habitaciones para grupos corporativos (Allotment)",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 256,
+   "titulo_hu": "HU-06 Cargo de consumos de restaurante a la cuenta de la habitación (Room Charge)",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 257,
+   "titulo_hu": "HU7 Programacion de recogida en aeropuerto (Transfer In)",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 258,
+   "titulo_hu": "HU-08Cotizacion y bloqueo de salon de eventos con montaje",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 259,
+   "titulo_hu": "HU 09 - Reserva de habitacion",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 260,
+   "titulo_hu": "HU10 - Sincronización XML SOAP OTA con el Channel Manager de Booking y Expedia",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 261,
+   "titulo_hu": "HU-11 Registro de consumos de minibar y reposición desde pisos",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 262,
+   "titulo_hu": "HU12 modulo de ecoturismo y restaurante",
+   "C": 0,
+   "motivo": "Plantilla sin terminar (error 4)"
+  },
+  {
+   "indice": 263,
+   "titulo_hu": "HU-13: Cancelación gratuita de reserva en tarifa No Reembolsable",
+   "C": 0,
+   "motivo": "Contradicción HU/CA (error 26)"
+  },
+  {
+   "indice": 264,
+   "titulo_hu": "HU-14 División de folios de facturación (Split Folio) entre empresa y huésped",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 265,
+   "titulo_hu": "HU-15 Administración integral de recepcion y auditoria nocturna",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 266,
+   "titulo_hu": "HU 16 - Verificacion de restricciones medicas y edad en tours de aventura",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 267,
+   "titulo_hu": "HU17 Codificación de llaves magnéticas RFID de cabañas",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 268,
+   "titulo_hu": "HU-18 Gestión de objetos olvidados por huéspedes (Lost & Found)",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 269,
+   "titulo_hu": "HU 19 - Orden de servicio de banquete y montaje audiovisual (BEO)",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 270,
+   "titulo_hu": "HU-20 Alertas de alergias alimentarias y dietas especiales en restaurante del ecolodge",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 271,
+   "titulo_hu": "hu21 tours",
+   "C": 0,
+   "motivo": "Dos o más términos vagos en el enunciado (amigable y rápida, sobre 'manejar todo lo de'): C = 0 (error 34, misma convención que v2)"
+  },
+  {
+   "indice": 272,
+   "titulo_hu": "HU-22:Cobro de penalidad por No-Show en reservas garantizadas",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 273,
+   "titulo_hu": "HU 23 Control de cupo de crédito corporativo para agencias y empresas",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 274,
+   "titulo_hu": "HU-24: Reprogramación de traslado por retraso de vuelo en tiempo real",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 275,
+   "titulo_hu": "HU-25 Solicitud y cobro escalonado de salida tardía (Late Check-out)",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 276,
+   "titulo_hu": "HU-26: Cancelación de actividad al aire libre por alerta meteorológica",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 277,
+   "titulo_hu": "HU-27 Cambio de habitación durante la estadía (Room Move) con traslado de cargos",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 278,
+   "titulo_hu": "HU28 Alerta de cambio de lenceria de cama en estadias largas (Programa ecologico)",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 279,
+   "titulo_hu": "HU-29: Liquidación de estado de cuenta de eventos con abonos y saldo final",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 280,
+   "titulo_hu": "HU 30 Asignacion de kit de equipos por talla para actividades ecoturisticas (Chalecos, cascos y binoculares)",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 281,
+   "titulo_hu": "HU-31: Menú del restaurante",
+   "C": 0,
+   "motivo": "Dos o más términos vagos en el enunciado (bonita, rápida y amigable): C = 0 (error 34, misma convención que v2)"
+  },
+  {
+   "indice": 282,
+   "titulo_hu": "HU32 - Cierre anual contable y ambiental del hotel",
+   "C": 1,
+   "motivo": "Épica difusa sin límites (error 12): se entiende el área, no qué se pide exactamente"
+  },
+  {
+   "indice": 283,
+   "titulo_hu": "HU-33Descuento de inventario por receta estándar y control de platos agotados (86'd) en restaurante",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 284,
+   "titulo_hu": "HU 34 - Control de vencimiento de SOAT, Tecnomecanica y Tarjeta de Operacion de vehiculos de traslado",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 285,
+   "titulo_hu": "HU-35 Aplicación de tarifas corporativas por convenio",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 286,
+   "titulo_hu": "HU-36:Cálculo de huella de carbono de la estadía del huésped",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 287,
+   "titulo_hu": "HU 37Liquidación diferenciada de Impoconsumo (8%) vs. IVA (19%) en facturación de restaurante y hotel",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 288,
+   "titulo_hu": "HU-38:Aprobación de cotización de evento y conversión a reserva en firme",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 289,
+   "titulo_hu": "HU-39 Asignación equitativa de carga de trabajo de limpieza por puntos/créditos (Housekeeping Board)",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 290,
+   "titulo_hu": "HU 40 - Tablero Tape Chart (Rack visual de ocupacion por fechas y cabañas)",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 291,
+   "titulo_hu": "HU-41:Gestión de lista de acomodación de grupo (Rooming List) por archivo o plantilla",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 292,
+   "titulo_hu": "HU42 - Control de retorno de todos los excursionistas al finalizar sendero nocturno",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 293,
+   "titulo_hu": "HU-43: Cluster de base de datos Cassandra para logs de chapas electrónicas",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 294,
+   "titulo_hu": "HU 44 Manejo de garantía de reserva con pre-autorización bancaria (Congelamiento de cupo)",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 295,
+   "titulo_hu": "HU-45 Limpieza de habitaciones",
+   "C": 0,
+   "motivo": "Dos o más términos vagos en el enunciado (fácil y bonita, sobre 'organizar el aseo'): C = 0 (error 34, misma convención que v2)"
+  },
+  {
+   "indice": 296,
+   "titulo_hu": "HU-46: Alerta de discrepancia de ocupación entre Ama de Llaves y Recepción (Room Discrepancy: Sleep / Skip)",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 297,
+   "titulo_hu": "HU 47 Cotizacion de paquete todo incluido (Alojamiento + Alimentacion + Eco-Tours)",
+   "C": 0,
+   "motivo": "Marcador de plantilla sin reemplazar en el beneficio (error 4)"
+  },
+  {
+   "indice": 298,
+   "titulo_hu": "HU-48: Asignación de mesas y reserva de turno de cena en restaurante",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 299,
+   "titulo_hu": "HU-49 Control de préstamo y devolución de artículos de piscina, kayak y avistamiento a huéspedes",
+   "C": 2,
+   "motivo": ""
+  },
+  {
+   "indice": 300,
+   "titulo_hu": "HU 50 - Reconocimiento facial en piscina, contabilidad y drones para llevar cocktails",
+   "C": 0,
+   "motivo": "Dos o más términos vagos en el enunciado (súper bonito, rápido e intuitivo): C = 0 (error 34, misma convención que v2)"
+  }
+ ]
+}

@@ -1,0 +1,1146 @@
+[
+  // =========================================================================
+  // LOTE 1: HU-01 a HU-13 (Dominio: WMS y Envíos de Última Milla / Perfil dominante: El estudiante que entiende la operación de bodega pero comete deslices en el beneficio o encadena acciones en Gherkin)
+  // =========================================================================
+  {
+    "titulo_hu": "HU-01 Alistamiento de pedido por ruta optima (Picking)",
+    "hu": "Como operario de bodega y empaque kiero visualizar la lista de productos de una orden de despacho ordenada secuencialmente por pasillo, estante y nivel (metodo serpentina) para recolectar todos los articulos en un solo recorrido sin devolverme al mismo pasillo",
+    "ca": "Escenario 1: Generación de ruta secuencial en pasillos pares e impares\nDado que la orden de alistamiento \"ORD-7741\" contiene 3 unidades de \"Taladro Percutor\" en la ubicación \"A-03-02\", 1 \"Caja de Brocas\" en \"A-01-01\" y 2 \"Guantes de Nitrilo\" en \"B-02-04\"\nCuando el operario inicia la tarea de picking para la orden \"ORD-7741\"\nEntonces el sistema presenta la secuencia de recolección iniciando en \"A-01-01\", luego \"A-03-02\" y finalizando en \"B-02-04\".\n\nEscenario 2: Reporte de ubicación vacía durante el recorrido (Rotura de stock física)\nDado que el operario se encuentra frente a la ubicación \"A-03-02\" para recoger 3 unidades de \"Taladro Percutor\"\nY físicamente solo encuentra 1 unidad en el estante\nCuando registra una novedad de \"Faltante físico en ubicación\" indicando cantidad recolectada 1\nEntonces el sistema asigna automáticamente una ubicación alterna de reserva \"R-05-01\" para completar las 2 unidades restantes y genera una alerta de conteo cíclico sobre \"A-03-02\".",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "G": 2,
+    "errores": [],
+    "ruido_redaccion": [
+      "ortografía",
+      "tildes omitidas",
+      "tecleos mal escritos",
+      "falta de puntuación"
+    ],
+    "motivo_principal": "Ninguno (cumple todos los criterios)",
+    "motivo_secundario": "",
+    "justificacion": "A pesar del 'kiero' y la ausencia de tildes en el enunciado, la historia plantea un problema real de eficiencia en WMS y un beneficio medible en tiempos de recorrido. Los dos escenarios Gherkin están impecablemente construidos con coordenadas de bodega concretas y manejo de faltantes físicos."
+  },
+  {
+    "titulo_hu": "HU02 - Prueba de entrega con codigo OTP o foto",
+    "hu": "Como conductor repartidor de última milla quiero registrar la entrega efectiva de un paquete capturando el código PIN de 4 dígitos dictado por el receptor o fotografía de la tirilla firmada en portería para certificar que la encomienda fue recibida en la dirección destino y cerrar la guía.",
+    "ca": "Escenario: Entrega en portería y liquidación de ruta completa\nDado que la guía \"GUIA-90882\" tiene autorizada la entrega en portería del conjunto residencial\nCuando el conductor toma la fotografía del sello de recepción de vigilancia y registra el nombre del guarda de turno\nEntonces la guía cambia a estado \"Entregada en portería\" con georreferenciación y marca de tiempo\nY cuando el conductor termina de repartir los otros 40 paquetes del camión y regresa al CEDI en la noche\nY cuando el cajero de liquidación le recibe el dinero de los contraentrega\nEntonces la planilla del día queda cerrada.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Parcial",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "G": 1,
+    "errores": [
+      19
+    ],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "motivo_principal": "El escenario Gherkin encadena dos cláusulas 'Y cuando' adicionales después del 'Entonces', mezclando la entrega individual del paquete con el regreso al CEDI y el cuadre de caja nocturno.",
+    "motivo_secundario": "Omite un escenario específico para validar el código PIN de 4 dígitos mencionado en la HU.",
+    "justificacion": "El enunciado de la historia está muy bien enfocado en la prueba de entrega (POD) de un paquete. Sin embargo, dañaste el Gherkin al encadenar varios 'Cuando' tras el 'Entonces', metiendo el retorno del camión en la noche y el cuadre de efectivo con el cajero dentro del mismo escenario."
+  },
+  {
+    "titulo_hu": "HU_03_Configuracion_Stock_Seguridad",
+    "hu": "Como jefe de inventario y reabastecimiento quiero definir el punto de reorden y el stock mínimo de seguridad por cada SKU de alta rotación para configurar el stock mínimo de los productos en el sistema.",
+    "ca": "Escenario 1: Disparo de alerta de reabastecimiento al tocar el punto de reorden\nDado que el SKU \"LUB-20W50\" tiene configurado un stock de seguridad de 50 unidades y un punto de reorden de 120 unidades\nY el saldo disponible actual en bodega es de 125 unidades\nCuando se despacha un pedido de 10 unidades dejando el saldo disponible en 115 unidades\nEntonces el SKU \"LUB-20W50\" cambia a estado \"Requiere Reabastecimiento\" y se genera una sugerencia de compra por la cantidad económica de pedido.\n\nEscenario 2: Validación de punto de reorden mayor al stock de seguridad\nDado que el jefe de inventario configura un stock mínimo de seguridad de 80 unidades para un SKU\nCuando intenta guardar un punto de reorden de 60 unidades (inferior al stock de seguridad)\nEntonces el sistema rechaza la configuración e informa \"El punto de reorden debe ser mayor o igual al stock mínimo de seguridad\".",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 1,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "G": 2,
+    "errores": [
+      7
+    ],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "motivo_principal": "El beneficio ('para configurar el stock mínimo de los productos en el sistema') repite con otras palabras la misma acción del 'quiero'.",
+    "motivo_secundario": "",
+    "justificacion": "Los escenarios de aceptación son excelentes y demuestran que entiendes la diferencia entre punto de reorden y stock de seguridad. Sin embargo, penalizo el criterio Valiosa (V=1) porque el 'para qué' simplemente repite que quieres configurar el stock mínimo, sin explicar el valor de negocio (evitar quiebres de inventario o ventas perdidas durante el lead time del proveedor)."
+  },
+  {
+    "titulo_hu": "HU-04 Asignación de vehículos por capacidad volumétrica y peso",
+    "hu": "Como despachador de flota de carga quiero consolidar las guías de una zona geográfica y asignarlas a un vehículo verificando que la suma del peso bruto y del volumen cúbico no supere el límite del furgón para evitar comparendos por sobrepeso en báscula y daños en la mercancía apilada.",
+    "ca": "Escenario 1: Cargue válido dentro del límite de peso y volumen\nDado que el vehículo tipo \"Carry / Van NHR\" de placas \"WXY-123\" tiene una capacidad máxima de 1.500 kg y 9.0 m³\nY la ruta \"Zona Norte - Bucaramanga\" agrupa 45 cajas que suman 1.280 kg y 7.4 m³\nCuando el despachador asigna la ruta al vehículo \"WXY-123\"\nEntonces el sistema genera el manifiesto de carga indicando una ocupación del 85.3% en peso y 82.2% en volumen.\n\nEscenario 2: Bloqueo por exceso de volumen aunque cumpla el peso\nDado que un lote de mercancía liviana (colchonetas y plástico burbuja) pesa solo 400 kg pero ocupa un volumen total de 11.2 m³\nCuando el despachador intenta asignarlo al furgón \"WXY-123\" (capacidad máxima 9.0 m³)\nEntonces el sistema impide cerrar el manifiesto y muestra la alerta \"Exceso de capacidad volumétrica: supera en 2.2 m³ el cupo del vehículo\".",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "G": 2,
+    "errores": [],
+    "ruido_redaccion": [],
+    "motivo_principal": "Ninguno (cumple todos los criterios)",
+    "motivo_secundario": "",
+    "justificacion": "Excelente historia: captura muy bien la restricción dual del transporte de carga (peso vs. cubicaje volumétrico) y la traduce en dos escenarios Gherkin con cifras exactas y verificables."
+  },
+  {
+    "titulo_hu": "HU 5 - Seguimiento en vivo de mi paquete",
+    "hu": "Como destinatario de encomienda quiero consultar el estado y ubicación de mi envío con el número de guía para saber a qué hora debo estar pendiente en casa para recibirlo.",
+    "ca": "Escenario: Consulta de rastreo en la web\nDado que el destinatario ingresa su número de guía en el buscador de rastreo\nCuando presiona consultar\nEntonces se muestra un mapa moderno, rápido, intuitivo y con un diseño súper amigable donde el carrito se mueve bonito.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 0,
+    "G": 1,
+    "errores": [
+      18,
+      20
+    ],
+    "ruido_redaccion": [],
+    "motivo_principal": "El resultado esperado en el 'Entonces' es completamente subjetivo y centrado en apreciaciones estéticas ('moderno, rápido, intuitivo, súper amigable y se mueve bonito').",
+    "motivo_secundario": "No define estados de rastreo ni ventana estimada de entrega verificable.",
+    "justificacion": "El enunciado de la historia tiene un rol y un beneficio claros para el destinatario, pero el criterio de aceptación en Gherkin es imposible de verificar por QA: pedir un mapa 'moderno, rápido, intuitivo y donde el carrito se mueve bonito' es subjetivo (T=0, G=1). Debiste especificar qué hitos muestra la guía (En centro de distribución, En reparto, Cantidad de paradas previas y ventana horaria estimada)."
+  },
+  {
+    "titulo_hu": "HU-06 Inspección técnica de devoluciones por logística inversa",
+    "hu": "Como auditor de devoluciones y garantías quiero clasificar el estado físico de un producto devuelto por un cliente (Apto para reingreso a stock A, Reacondicionamiento B o Merma/Destrucción C) tras revisar sus sellos y funcionamiento para actualizar el inventario vendible sin mezclar mercancía averiada con productos nuevos.",
+    "ca": "Escenario 1: Reingreso a inventario disponible por retracto con empaque sellado\nDado que ingresa por logística inversa la devolución \"DEV-302\" de una \"Licuadora Industrial\" por retracto de compra\nCuando el auditor verifica que los sellos de fábrica están intactos y la clasifica como \"Categoría A - Apto para venta inmediata\"\nEntonces el sistema suma 1 unidad al inventario disponible para la venta en la bodega principal y autoriza la nota crédito al comprador.\n\nEscenario 2: Envío a cuarentena por producto averiado\nDado que el artículo devuelto presenta el vaso de vidrio fracturado\nCuando el auditor registra el dictamen \"Categoría C - Avería en transporte\" adjuntando la evidencia fotográfica\nEntonces la unidad se traslada lógicamente a la bodega bloqueada de \"Mermas y Reclamaciones a Aseguradora\" sin incrementar el stock comercializable.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "G": 2,
+    "errores": [],
+    "ruido_redaccion": [],
+    "motivo_principal": "Ninguno (cumple todos los criterios)",
+    "motivo_secundario": "",
+    "justificacion": "Muy buen dominio del proceso de logística inversa en un WMS: separa claramente el stock comercializable de la bodega de cuarentena/mermas en escenarios Gherkin limpios y bien estructurados."
+  },
+  {
+    "titulo_hu": "HU7 Pedidos mayoristas con multiples destinos de entrega",
+    "hu": "Como comprador corporativo quiero cargar una orden de compra de 500 cajas distribuyendo las cantidades de entrega entre nuestras 8 sucursales regionales en un solo pedido",
+    "ca": "Escenario 1: Creación de sub-órdenes de despacho por sucursal\nDado que el comprador corporativo tiene convenio de crédito activo con cupo disponible de $80.000.000 COP\nCuando radica un pedido maestro de 500 unidades de \"Resma Papel Carta\" asignando 200 para la sede Bogotá, 150 para Medellín y 150 para Bucaramanga\nEntonces el sistema genera 1 orden de facturación consolidada para el comprador corporativo y 3 órdenes de alistamiento y envío independientes con las direcciones de cada sucursal.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 0,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "G": 2,
+    "errores": [
+      5
+    ],
+    "ruido_redaccion": [
+      "tildes omitidas",
+      "falta de punto final"
+    ],
+    "motivo_principal": "Beneficio ausente en el enunciado de la HU (olvidó incluir la cláusula 'para...').",
+    "motivo_secundario": "",
+    "justificacion": "El escenario Gherkin explica de maravilla cómo se desglosa una orden corporativa en múltiples despachos regionales manteniendo una sola factura. Lamentablemente dejaste truncada la historia sin el 'para qué', lo que penaliza automáticamente el criterio Valiosa con 0."
+  },
+  {
+    "titulo_hu": "HU-08Reserva de stock en ventas por catalogo (Dropshipping)",
+    "hu": "Como vendedor de catálogo externo quiero bloquear temporalmente el inventario de un producto utilizando una caché distribuida en Redis con TTL de 900 segundos invocada desde un microservicio en NestJS cuando mi cliente pasa al checkout para evitar sobrevender unidades que otro vendedor está ofreciendo al mismo tiempo.",
+    "ca": "Escenario 1: Reserva temporal activa durante el pago\nDado que el SKU \"ZAP-RUN-40\" solo tiene 1 unidad disponible en la bodega central\nCuando el vendedor de catálogo inicia el enlace de pago para su cliente final\nEntonces esa unidad queda en estado \"Reservada en proceso de pago\" durante 15 minutos y los demás vendedores ven 0 unidades disponibles.\n\nEscenario 2: Liberación automática por expiración de tiempo sin pago\nDado que transcurrieron 15 minutos desde la creación del enlace de pago sin confirmación de la pasarela\nCuando expira el tiempo de espera de la reserva\nEntonces la unidad regresa automáticamente al estado \"Disponible para la venta\".",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 0,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "G": 2,
+    "errores": [
+      9,
+      14
+    ],
+    "ruido_redaccion": [
+      "espaciado descuidado",
+      "spanglish"
+    ],
+    "motivo_principal": "Impone tecnologías de infraestructura y arquitectura (Redis con TTL de 900s y microservicio en NestJS) dentro del enunciado de la HU.",
+    "motivo_secundario": "Exceso de detalle técnico de implementación en la voz de un vendedor de catálogo.",
+    "justificacion": "Los dos escenarios Gherkin están impecables y expresan la regla de negocio de los 15 minutos sin tecnicismos. El error está en el enunciado de la HU: un vendedor de catálogo jamás pediría 'una caché distribuida en Redis con TTL de 900s en NestJS'; imponer esa arquitectura anula la Negociabilidad (N=0)."
+  },
+  {
+    "titulo_hu": "HU 09 - Consulta de inventario en bodega",
+    "hu": "Como usuario quiero ver los productos de la bodega para saber qué productos hay en la bodega.",
+    "ca": "Escenario: Ver inventario\nDado que el usuario entra al sistema de bodega\nCuando consulta los productos de la bodega\nEntonces el sistema le muestra los productos que hay en la bodega.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 1,
+    "E": 2,
+    "S": 2,
+    "T": 1,
+    "G": 1,
+    "errores": [
+      1,
+      7,
+      16,
+      22
+    ],
+    "ruido_redaccion": [],
+    "motivo_principal": "Rol genérico ('usuario'), beneficio tautológico ('ver los productos... para saber qué productos hay') y escenario Gherkin que copia la HU sin datos concretos ni reglas.",
+    "motivo_secundario": "",
+    "justificacion": "Usar 'Como usuario' no distingue si consulta un comprador externo (que solo debe ver disponibilidad comercial) o un jefe de inventario (que ve lotes, averías y ubicaciones de estantería). Además, el beneficio repite la misma frase del 'quiero' y el Gherkin es una copia literal sin un solo dato verificable."
+  },
+  {
+    "titulo_hu": "HU10 - Particionamiento de tabla de tracking GPS en PostgreSQL",
+    "hu": "Como motor de base de datos PostGIS quiero crear particiones mensuales en la tabla tbl_telemetria_camiones e índices espaciales GIST sobre la columna geom_point para optimizar las queries de coordenadas de los repartidores.",
+    "ca": "1. Ejecutar ALTER TABLE para particionar tbl_telemetria_camiones por rango de fecha.\n2. Crear índice CREATE INDEX idx_gps_gist ON tbl_telemetria_camiones USING GIST (geom_point).\n3. Correr EXPLAIN ANALYZE y verificar que no haga Seq Scan.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "No",
+    "I": 2,
+    "N": 0,
+    "V": 1,
+    "E": 2,
+    "S": 2,
+    "T": 1,
+    "G": 0,
+    "errores": [
+      2,
+      8,
+      17
+    ],
+    "ruido_redaccion": [
+      "spanglish"
+    ],
+    "motivo_principal": "Rol técnico inexistente ('Como motor de base de datos PostGIS'), tarea pura de afinamiento de base de datos disfrazada de HU y CA escritos como pasos SQL para el DBA.",
+    "motivo_secundario": "No utiliza formato Gherkin.",
+    "justificacion": "PostGIS no es un actor humano del negocio logístico y particionar tablas o crear índices GIST es una tarea técnica de base de datos, no una historia de usuario (N=0, V=1). Además, redactaste los criterios de aceptación como comandos SQL en lugar de escenarios Gherkin orientados al negocio."
+  },
+  {
+    "titulo_hu": "HU-11 Recepción ciega de mercancía de proveedores en muelle",
+    "hu": "Como operario de bodega y empaque asignado a recepción quiero contar y escanear las unidades físicas recibidas de un proveedor en una planilla ciega (que oculta las cantidades pedidas en la orden de compra) para obligar al conteo físico real en muelle y detectar faltantes o sobrantes sin sesgos.",
+    "ca": "Escenario 1: Recepción coincidente con la orden de compra oculta\nDado que la orden de compra \"OC-5501\" espera 100 unidades del SKU \"FIL-AIRE-09\" y el operario visualiza el ítem en su terminal sin ver la cantidad esperada\nCuando el operario cuenta físicamente la estiba, ingresa \"100\" unidades recibidas y cierra el conteo\nEntonces el sistema valida la coincidencia exacta, ingresa las 100 unidades al stock de recepción y habilita su ubicación en estantería (putaway).\n\nEscenario 2: Discrepancia detectada en primer conteo ciego\nDado que la orden de compra \"OC-5501\" esperaba 100 unidades pero el proveedor envió solo 92 unidades físicas\nCuando el operario registra \"92\" en el conteo ciego\nEntonces el sistema alerta al jefe de inventario sobre una diferencia de 8 unidades faltantes y solicita un segundo reconteo de verificación antes de generar el acta de avería/faltante.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "G": 2,
+    "errores": [],
+    "ruido_redaccion": [
+      "spanglish"
+    ],
+    "motivo_principal": "Ninguno (cumple todos los criterios)",
+    "motivo_secundario": "",
+    "justificacion": "Excelente historia del dominio WMS: explica con claridad por qué la recepción ciega evita que el operario simplemente dé 'ok' sin contar las cajas y define escenarios Gherkin muy bien estructurados."
+  },
+  {
+    "titulo_hu": "HU12 modulo de ultima milla y flota",
+    "hu": "Como [rol de transporte] quiero [funcionalidad de ruteo, control de gasolina, pago de peajes y liquidacion de comisiones] para [beneficio]",
+    "ca": "",
+    "tiene_ca": "No",
+    "formato_gherkin": "No",
+    "I": 2,
+    "N": 2,
+    "V": 0,
+    "E": 0,
+    "S": 0,
+    "T": 0,
+    "G": 0,
+    "errores": [
+      4,
+      10,
+      12,
+      15
+    ],
+    "ruido_redaccion": [
+      "tildes omitidas",
+      "copiar y pegar con restos del formato",
+      "falta de puntuación"
+    ],
+    "motivo_principal": "Plantilla dejada sin completar con corchetes ('[rol de transporte]', '[beneficio]'), alcance épico vago con cuatro módulos mezclados y ausencia total de criterios de aceptación.",
+    "motivo_secundario": "",
+    "justificacion": "Entregaste el esqueleto de la plantilla sin reemplazar los corchetes de rol ni de beneficio (V=0), metiste cuatro temas distintos dentro del 'quiero' (S=0, E=0) y dejaste en blanco los criterios de aceptación (T=0, G=0). Es una entrega completamente inservible."
+  },
+  {
+    "titulo_hu": "HU-13: Despacho de pedidos con recaudo contraentrega (COD)",
+    "hu": "Como vendedor de catálogo externo quiero permitir envíos con pago contraentrega en efectivo sin ningún tope máximo de dinero para cualquier pedido mayor a $5.000.000 COP para facilitar las compras de mis clientes que no tienen tarjeta bancaria.",
+    "ca": "Escenario 1: Aprobación de envío contraentrega dentro del tope de seguridad\nDado que por política de riesgo y seguro de valores del transportador el monto máximo permitido para recaudo en efectivo contraentrega es de $1.500.000 COP por guía\nY el vendedor registra un pedido por valor de $450.000 COP con modalidad \"Pago Contraentrega\"\nCuando confirma la orden de despacho\nEntonces el sistema genera la guía de recaudo por $450.000 COP que debe cobrar el conductor al entregar.\n\nEscenario 2: Bloqueo de contraentrega cuando supera el tope de $1.500.000 COP\nDado que el pedido del cliente suma $2.200.000 COP\nCuando el vendedor intenta seleccionar la modalidad \"Pago Contraentrega en efectivo\"\nEntonces el sistema bloquea esa opción e informa \"Por seguridad en ruta, los pedidos superiores a $1.500.000 COP requieren pago anticipado en línea\".",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 1,
+    "E": 1,
+    "S": 2,
+    "T": 1,
+    "G": 2,
+    "errores": [
+      "Contradicción directa entre el enunciado de la HU (pide permitir contraentrega 'sin ningún tope máximo para cualquier pedido mayor a $5.000.000') y la regla de negocio de los CA (que bloquea cualquier contraentrega superior a $1.500.000)."
+    ],
+    "ruido_redaccion": [],
+    "motivo_principal": "Error fuera de catálogo: Contradicción lógica entre lo solicitado en el enunciado de la HU y la regla de negocio verificada en los criterios de aceptación.",
+    "motivo_secundario": "",
+    "justificacion": "Los escenarios Gherkin están muy bien redactados y aplican una regla de negocio lógica para el transporte de efectivo (tope de $1.500.000 COP), pero en el enunciado de la HU pediste exactamente lo contrario ('sin ningún tope máximo para cualquier pedido mayor a $5.000.000'). Esa contradicción impide estimar y verificar qué comportamiento es el correcto."
+  },
+
+  // =========================================================================
+  // LOTE 2: HU-14 a HU-26 (Dominio: WMS y Envíos de Última Milla / Perfil dominante: El estudiante con mentalidad técnica que mezcla épicas, dependencias y detalles de UI)
+  // =========================================================================
+  {
+    "titulo_hu": "HU-14 Verificación de empaque por peso de báscula (Packing)",
+    "hu": "Como operario de bodega y empaque quiero contrastar el peso real de la caja cerrada en la báscula de la mesa de empaque contra el peso teórico sumado de los SKUs alistados más el cartón (con tolerancia del 3%) para detectar unidades omitidas o productos trocados antes de sellar y despachar la guía.",
+    "ca": "Escenario 1: Peso real dentro del margen de tolerancia del 3%\nDado que la orden \"ORD-1092\" incluye 2 artículos cuyo peso teórico total más la caja de cartón es de 2.000 gramos (rango aceptado: 1.940 g a 2.060 g)\nCuando el operario coloca el paquete en la mesa de empaque y se registra un peso de 2.025 gramos\nEntonces el sistema autoriza el empaque e imprime automáticamente la etiqueta adhesiva de la guía de transporte.\n\nEscenario 2: Bloqueo de etiqueta por diferencia de peso fuera de tolerancia\nDado que el peso teórico esperado de la orden \"ORD-1092\" es de 2.000 gramos\nCuando se registra en báscula un peso de 1.450 gramos\nEntonces el sistema bloquea la impresión de la guía y emite la alerta \"Discrepancia de peso (-550 g): abra la caja y verifique artículos faltantes\".",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "G": 2,
+    "errores": [],
+    "ruido_redaccion": [],
+    "motivo_principal": "Ninguno (cumple todos los criterios)",
+    "motivo_secundario": "",
+    "justificacion": "Magnífica historia de control de calidad en packing: define el margen porcentual de tolerancia y traduce en gramos concretos cuándo se imprime la guía y cuándo se bloquea por faltante."
+  },
+  {
+    "titulo_hu": "HU-15 Gestión integral del conductor en ruta",
+    "hu": "Como conductor repartidor de última milla quiero escanear el cargue del camión en la mañana, navegar con tráfico en vivo, llamar al cliente por VoIP, registrar entregas fallidas, cobrar con datáfono Bluetooth y también subir las facturas de gasolina y peajes para hacer todo mi trabajo del día en la app.",
+    "ca": "Given que el conductor hace login en la app de choferes\nWhen carga el camion y reparte los paquetes y sube los recibos de gasolina\nThen todo queda sincronizado en el servidor central.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Parcial",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 0,
+    "S": 0,
+    "T": 1,
+    "G": 1,
+    "errores": [
+      10,
+      19,
+      21,
+      22
+    ],
+    "ruido_redaccion": [
+      "spanglish",
+      "tildes omitidas"
+    ],
+    "motivo_principal": "Épica disfrazada que une seis funcionalidades distintas (cargue en muelle, navegación GPS, llamadas VoIP, entregas fallidas, cobro datáfono y legalización de viáticos/gasolina) con un Gherkin en spanglish sin datos concretos.",
+    "motivo_secundario": "",
+    "justificacion": "Metiste toda la aplicación móvil de última milla dentro de una sola historia de usuario, lo cual viola por completo el criterio Pequeña (S=0) y hace imposible estimarla (E=0). Además, mezclaste palabras clave en inglés ('Given que / When / Then') y escribiste un único escenario genérico ('todo queda sincronizado') sin valor para pruebas."
+  },
+  {
+    "titulo_hu": "HU 16 - Reprogramacion de entrega por destinatario ausente",
+    "hu": "Como destinatario de encomienda quiero cambiar la fecha de entrega o autorizar la recepción en un punto aliado cercano cuando el repartidor reporte un primer intento fallido por \"Casa cerrada\" para recibir mi compra en el segundo intento sin que la devuelvan al remitente.",
+    "ca": "Escenario 1: Reprogramación de fecha para segundo intento sin costo\nDado que la guía \"GUIA-4410\" registra el estado \"1er Intento Fallido - Destinatario Ausente\" y aún cuenta con 1 intento gratuito incluido en la tarifa\nCuando el destinatario selecciona como nueva fecha de visita el jueves en jornada de la tarde (14:00 a 18:00)\nEntonces la guía pasa a estado \"Reprogramada por destinatario\" y se agenda en la ruta del jueves en la tarde.\n\nEscenario 2: Devolución al remitente tras agotar el segundo intento fallido\nDado que la guía \"GUIA-4410\" ya acumula 2 intentos fallidos de entrega en la dirección destino\nCuando el destinatario intenta solicitar un tercer envío a domicilio sin pago adicional\nEntonces el sistema informa que se agotaron los intentos de entrega en domicilio y que el paquete permanecerá 5 días hábiles para retiro en oficina principal antes de devolverse al remitente.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "G": 2,
+    "errores": [],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "motivo_principal": "Ninguno (cumple todos los criterios)",
+    "motivo_secundario": "",
+    "justificacion": "Muy buena historia de última milla: modela fielmente la política de intentos de entrega de las transportadoras colombianas y define escenarios Gherkin claros y verificables."
+  },
+  {
+    "titulo_hu": "HU17 Impresión de etiquetas de despacho con código de barras",
+    "hu": "El sistema debe imprimir las etiquetas de envío en lenguaje nativo ZPL II sobre impresoras térmicas Zebra ZT411 a 203 dpi por socket TCP/IP 9100 una vez esté terminado el módulo nuevo de facturación electrónica DIAN del ERP.",
+    "ca": "Escenario: Impresión de etiqueta térmica\nDado que el módulo de facturación DIAN ya fue desarrollado e integrado\nCuando se manda a imprimir la guía\nEntonces la impresora Zebra ZT411 escupe el sticker térmico.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 0,
+    "N": 0,
+    "V": 1,
+    "E": 1,
+    "S": 2,
+    "T": 1,
+    "G": 1,
+    "errores": [
+      3,
+      9,
+      11,
+      22
+    ],
+    "ruido_redaccion": [
+      "frase larguísima sin comas",
+      "spanglish"
+    ],
+    "motivo_principal": "Redactada como requisito ('El sistema debe...') sin rol ni beneficio, impone modelo de impresora y protocolo (Zebra ZT411, ZPL II, puerto 9100) y depende de otro módulo inexistente.",
+    "motivo_secundario": "El escenario Gherkin no especifica qué datos obligatorios contiene la etiqueta (remitente, destinatario, código de barras, peso).",
+    "justificacion": "Redactaste un requisito técnico tradicional sin rol ni beneficio (V=1), amarraste la solución a un modelo específico de hardware Zebra por puerto 9100 (N=0) y creaste una dependencia bloqueante con el módulo DIAN (I=0). Además, el Gherkin no verifica la información logística que debe salir impresa en el rótulo."
+  },
+  {
+    "titulo_hu": "HU-18 Conteo cíclico ABC de inventario sin detener la bodega",
+    "hu": "Como jefe de inventario y reabastecimiento quiero programar conteos cíclicos diarios sobre el 5% de las ubicaciones de productos clase A (mayor valor y rotación) bloqueando solo el estante que se está contando durante 15 minutos para que el sistema funcione bien.",
+    "ca": "Escenario 1: Ajuste automático por diferencia menor al umbral de tolerancia\nDado que la ubicación \"A-02-01\" tiene un saldo teórico en sistema de 200 unidades del SKU \"HER-09\" (costo unitario $15.000 COP)\nCuando el operario asignado ejecuta el conteo cíclico y reporta 199 unidades físicas (diferencia de $15.000 COP, inferior al tope de ajuste automático de $50.000 COP)\nEntonces el sistema ajusta el saldo a 199 unidades, registra el movimiento contable de merma menor y desbloquea la ubicación \"A-02-01\".\n\nEscenario 2: Escalado a aprobación de gerencia por diferencia mayor a $50.000 COP\nDado que en la ubicación \"A-04-01\" el sistema registra 50 unidades de \"Taladro Industrial\" (costo unitario $300.000 COP) y el conteo arroja 45 unidades (diferencia de $1.500.000 COP)\nCuando se guarda el resultado del conteo\nEntonces el sistema mantiene las 5 unidades en estado \"En investigación de faltante\" y exige autorización del jefe de inventario antes de afectar el saldo contable.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 1,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "G": 2,
+    "errores": [
+      6
+    ],
+    "ruido_redaccion": [],
+    "motivo_principal": "Beneficio circular/vacío al final de la HU ('para que el sistema funcione bien') que desperdicia un caso de negocio muy bien pensado.",
+    "motivo_secundario": "",
+    "justificacion": "Los escenarios Gherkin sobre topes de ajuste de inventario ($50.000 COP) están extraordinariamente bien construidos. Sin embargo, cerraste el enunciado de la HU con la muletilla vacía 'para que el sistema funcione bien' (V=1), cuando el beneficio real era mantener la exactitud de inventario (ERI) sobre el 99% sin cerrar la operación de despacho por inventario general."
+  },
+  {
+    "titulo_hu": "HU 19 - Reporte de averia o robo en ruta",
+    "hu": "Como conductor repartidor de última milla quiero reportar de inmediato un incidente en vía (varada mecánica, cierre vial o intento de hurto) para que el despachador de tráfico active el protocolo de trasbordo o escolta y notifique el retraso a los destinatarios.",
+    "ca": "Escenario: Reportar desde la pantalla del celular\nDado que abro el menú hamburguesa de tres rayitas arriba a la izquierda y toco el botón flotante rojo #D32F2F con ícono de sirena\nCuando selecciono el tercer ítem del accordion desplegable y deslizo el slider hacia la derecha\nEntonces la pantalla vibra dos veces, sale un modal con bordes redondeados de 8px y cambia el color del header a naranja.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 1,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 1,
+    "G": 1,
+    "errores": [
+      14,
+      20
+    ],
+    "ruido_redaccion": [
+      "tildes omitidas",
+      "spanglish"
+    ],
+    "motivo_principal": "El escenario Gherkin está redactado íntegramente con pasos de interfaz visual ('menú hamburguesa', 'botón rojo #D32F2F', 'slider', 'bordes de 8px') sin verificar ninguna regla de negocio del incidente en ruta.",
+    "motivo_secundario": "",
+    "justificacion": "El enunciado de la historia plantea una necesidad operativa crítica en carreteras y ciudades, pero en el Gherkin te dedicaste a describir colores hexadecimales, menús hamburguesa y bordes de 8px. Un criterio de aceptación debe verificar que el despachador reciba la alerta con las coordenadas GPS del camión y que se recalculen los tiempos de las guías a bordo."
+  },
+  {
+    "titulo_hu": "HU-20 Descarga de facturas y manifiestos de entrega para compras B2B",
+    "hu": "Como comprador corporativo quiero descargar en un solo paquete las facturas electrónicas junto con las actas de entrega firmadas (cumplidos digitalizados) de todos los despachos recibidos en el mes para radicar la cuenta por pagar en el área de tesorería de mi empresa sin demoras.",
+    "ca": "Escenario 1: Descarga de despachos con cumplido verificado\nDado que el comprador corporativo recibió 12 despachos durante el mes de octubre de 2026 y todos cuentan con acta de entrega firmada y factura emitida\nCuando filtra el periodo \"Octubre 2026\" y solicita la descarga de soportes de facturación\nEntonces el sistema entrega un archivo comprimido que contiene los 12 pares de documentos (Factura PDF/XML y Cumplido de entrega firmado) nombrados con el número de orden de compra del cliente.\n\nEscenario 2: Advertencia por despachos en tránsito aún sin acta de entrega\nDado que 2 de los pedidos del mes aún se encuentran en estado \"En tránsito nacional\" sin firma de recibido\nCuando el comprador solicita el paquete de soportes para pago\nEntonces el sistema incluye únicamente los despachos ya entregados e informa cuáles 2 órdenes siguen pendientes de cumplido.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "G": 2,
+    "errores": [],
+    "ruido_redaccion": [],
+    "motivo_principal": "Ninguno (cumple todos los criterios)",
+    "motivo_secundario": "",
+    "justificacion": "Excelente historia B2B: en logística corporativa ninguna empresa paga una factura si no viene acompañada del cumplido firmado en bodega, y tus dos escenarios Gherkin cubren ese flujo con total claridad."
+  },
+  {
+    "titulo_hu": "hu21 envios",
+    "hu": "como despachador quiero gestionar todo lo de los envios de forma rapida y segura",
+    "ca": "",
+    "tiene_ca": "No",
+    "formato_gherkin": "No",
+    "I": 2,
+    "N": 2,
+    "V": 0,
+    "E": 0,
+    "S": 0,
+    "T": 0,
+    "G": 0,
+    "errores": [
+      5,
+      12,
+      13,
+      15
+    ],
+    "ruido_redaccion": [
+      "tildes omitidas",
+      "mayúsculas descuidadas",
+      "falta de puntuación"
+    ],
+    "motivo_principal": "Enunciado excesivamente vago ('gestionar todo lo de los envíos'), usa adjetivos subjetivos ('rápida y segura'), omite el beneficio y no incluye criterios de aceptación.",
+    "motivo_secundario": "",
+    "justificacion": "Pedir 'gestionar todo lo de los envíos de forma rápida y segura' sin beneficio ni criterios de aceptación no sirve como historia de usuario: es una épica indeterminada (E=0, S=0), sin valor explícito (V=0) y sin forma alguna de probarse (T=0, G=0)."
+  },
+  {
+    "titulo_hu": "HU-22: Ubicación sugerida de almacenamiento en estantería (Putaway)",
+    "hu": "Como operario de bodega y empaque quiero que al escanear una estiba recién recibida en el muelle el sistema me asigne la ubicación de estantería disponible más adecuada según la rotación del SKU y la altura máxima permitida para almacenar la mercancía pesada en el primer nivel y agilizar el futuro alistamiento.",
+    "ca": "1. Crear tabla tbl_ubicaciones_bodega con campos pasillo, rack, nivel, peso_maximo y ocupado.\n2. Programar algoritmo en el backend en Java que busque con un SELECT el primer hueco libre.\n3. Hacer un UPDATE del estado de la ubicación cuando el operario escanee el código.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "No",
+    "I": 2,
+    "N": 1,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 1,
+    "G": 0,
+    "errores": [
+      14,
+      17
+    ],
+    "ruido_redaccion": [],
+    "motivo_principal": "Los criterios de aceptación están escritos como una lista numerada de tareas de programación y base de datos (crear tabla, programar en Java con SELECT/UPDATE) sin usar Gherkin.",
+    "motivo_secundario": "",
+    "justificacion": "El enunciado de la historia es muy bueno y plantea una regla real de almacenamiento dirigido (putaway por peso y rotación). El error está en los criterios de aceptación: escribiste una receta técnica de tablas SQL y código Java en lugar de escenarios Gherkin que prueben dónde ubica el sistema una estiba pesada frente a una liviana."
+  },
+  {
+    "titulo_hu": "HU 23 Liquidación de comisiones para vendedores de catálogo",
+    "hu": "Como vendedor de catálogo externo quiero consultar el saldo de mis comisiones ganadas por pedidos efectivamente entregados y recaudados para solicitar la transferencia de mis ganancias a mi cuenta bancaria.",
+    "ca": "Precondición: el vendedor tiene 5 pedidos del mes cuyos paquetes ya fueron entregados y cobrados al destinatario final sumando $1.000.000 COP en ventas netas (comisión pactada del 15%)\nDisparador: el vendedor consulta su estado de cuenta de comisiones disponibles\nResultado: el sistema muestra un saldo disponible para retiro de $150.000 COP y discrimina como \"Comisión en tránsito no exigible\" aquellos pedidos que aún no han sido entregados.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Parcial",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "G": 1,
+    "errores": [
+      21
+    ],
+    "ruido_redaccion": [],
+    "motivo_principal": "Emplea palabras clave inventadas ('Precondición / Disparador / Resultado') en vez de la sintaxis estándar de Gherkin ('Dado que / Cuando / Entonces').",
+    "motivo_secundario": "",
+    "justificacion": "La lógica de negocio (solo liberar la comisión del 15% cuando el paquete ya fue entregado y recaudado) es excelente. Sin embargo, reemplazaste las palabras reservadas de Gherkin ('Dado que / Cuando / Entonces') por etiquetas propias ('Precondición / Disparador / Resultado'), por lo que solo cumple parcialmente el formato."
+  },
+  {
+    "titulo_hu": "HU-24: Asignación automática de muelle de descargue (Dock Scheduling)",
+    "hu": "Como despachador de flota de carga quiero asignar un turno horario y una puerta de muelle específica a las tractomulas que llegan al centro de distribución después de que se construya e instale la HU-49 de cámaras con lectura automática de placas por visión artificial en la portería para evitar filas de camiones sobre la vía principal.",
+    "ca": "Escenario: Asignación de puerta de muelle libre\nDado que el muelle \"Puerta 04 - Refrigerados\" está libre en la franja de 08:00 a 09:30\nY la HU-49 de cámaras lectoras de placas ya fue instalada en la portería\nCuando el despachador agenda la llegada del camión refrigerado de placas \"SJK-991\" para las 08:00\nEntonces la \"Puerta 04\" queda reservada para el vehículo \"SJK-991\" entre las 08:00 y las 09:30.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 0,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "G": 2,
+    "errores": [
+      11
+    ],
+    "ruido_redaccion": [],
+    "motivo_principal": "Depende explícitamente de que primero se desarrolle e instale otra historia de usuario (HU-49 de cámaras con visión artificial en portería).",
+    "motivo_secundario": "",
+    "justificacion": "El agendamiento de turnos de muelle (Dock Scheduling) tiene un valor operativo enorme y tu escenario Gherkin es muy claro. El fallo es haber atado esta historia a que primero exista la HU-49 de cámaras lectoras de placas (I=0); el despachador puede agendar y dar ingreso por número de placa sin depender de visión artificial."
+  },
+  {
+    "titulo_hu": "HU-25 Control de despacho por lote y fecha de vencimiento (FEFO en WMS)",
+    "hu": "Como jefe de inventario y reabastecimiento quiero que el sistema asigne en las órdenes de alistamiento de productos perecederos los lotes con fecha de vencimiento más próxima que aún cumplan la vida útil mínima exigida por el cliente corporativo para rotar adecuadamente el inventario y evitar rechazos en el recibo del supermercado.",
+    "ca": "Escenario 1: Selección del lote más próximo a vencer que cumple vida útil mínima\nDado que el comprador corporativo exige recibir productos con mínimo 60 días de vida útil remanente\nY en bodega existen tres lotes del SKU \"Leche Deslactosada x6\": Lote 1 (vence en 30 días), Lote 2 (vence en 75 días) y Lote 3 (vence en 150 días)\nCuando se genera la orden de picking para ese comprador corporativo\nEntonces el sistema descarta el Lote 1 para ese cliente y ordena al operario alistar del \"Lote 2\" (75 días de vigencia).\n\nEscenario 2: Bloqueo de lotes vencidos para cualquier canal\nDado que un lote en estantería cumplió hoy su fecha de caducidad\nCuando se ejecuta cualquier reserva de inventario\nEntonces el lote cambia automáticamente a estado \"Bloqueado por vencimiento\" y no se asigna a ninguna orden.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "G": 2,
+    "errores": [],
+    "ruido_redaccion": [],
+    "motivo_principal": "Ninguno (cumple todos los criterios)",
+    "motivo_secundario": "",
+    "justificacion": "Historia sobresaliente: combina la regla FEFO con la restricción real de los grandes almacenes de cadena (vida útil remanente mínima en recibo) mediante un ejemplo numérico impecable."
+  },
+  {
+    "titulo_hu": "HU-26: Alerta de desviación de ruta o parada prolongada",
+    "hu": "Como despachador de flota de carga quiero recibir una alerta en consola cuando un vehículo repartidor que transporta mercancía de alto valor se desvíe más de 1.5 km del corredor asignado o permanezca detenido más de 25 minutos fuera de un punto de entrega para contactar al conductor y activar el protocolo de seguridad vial.",
+    "ca": "Escenario: Vehículo detenido en punto de entrega autorizado\nDado que el furgón \"VAN-08\" se encuentra dentro de un radio de 50 metros de la dirección de la guía \"GUIA-3310\"\nCuando permanece estacionado durante 20 minutos mientras realiza el descargue en un centro comercial\nEntonces el sistema registra el tiempo como \"Operación de entrega en sitio\" sin disparar alerta de parada sospechosa.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Parcial",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "G": 1,
+    "errores": [
+      "El único escenario Gherkin prueba cuando NO se dispara la alerta (parada normal en punto de entrega), pero omite por completo los escenarios que verifican el objetivo de la HU (desvío > 1.5 km o parada no autorizada > 25 min)."
+    ],
+    "ruido_redaccion": [],
+    "motivo_principal": "Error fuera de catálogo: Cobertura invertida/incompleta en Gherkin (solo escribe el escenario negativo de no-alerta y olvida probar el disparo real de la alerta por desvío o detención).",
+    "motivo_secundario": "",
+    "justificacion": "El enunciado de la historia define umbrales clarísimos (1.5 km de desvío y 25 minutos de detención fuera de punto), pero en los criterios de aceptación solo escribiste el caso donde el camión está entregando normalmente y NO pasa nada. Te faltó el escenario principal donde sí se desvía o se detiene en zona no autorizada y se dispara la alerta al despachador."
+  },
+
+  // =========================================================================
+  // LOTE 3: HU-27 a HU-38 (Dominio: WMS y Envíos de Última Milla / Perfil dominante: El estudiante que escribe de afán, mete procesos físicos en el 'Entonces' o infla el alcance en los CA)
+  // =========================================================================
+  {
+    "titulo_hu": "HU-27 Consolidación de pedidos multipaquete (Cross-docking)",
+    "hu": "Como operario de bodega y empaque en zona de consolidación quiero escanear las cajas provenientes de distintos pasillos pertenecientes a una misma orden de compra antes de pasarlas al muelle de despacho para asegurar que el pedido salga completo en el mismo camión y no se facture ni despache fraccionado sin autorización.",
+    "ca": "Escenario 1: Liberación de orden al completar todas las cajas (3 de 3)\nDado que la orden \"ORD-8800\" fue alistada en 3 cajas separadas rotuladas \"Caja 1/3\", \"Caja 2/3\" y \"Caja 3/3\"\nY en la jaula de consolidación ya se escanearon la \"Caja 1/3\" y la \"Caja 2/3\"\nCuando el operario escanea la etiqueta de la \"Caja 3/3\"\nEntonces la orden \"ORD-8800\" cambia a estado \"Consolidada completa (3/3)\" y se habilita para cargue en el vehículo de ruta.\n\nEscenario 2: Bloqueo de cargue en camión si falta una caja de la orden\nDado que la orden \"ORD-8800\" tiene solo 2 de sus 3 cajas escaneadas en zona de consolidación\nCuando el conductor o el operario intenta escanear la orden para subirla al camión de reparto\nEntonces el sistema bloquea el cargue e informa \"Orden incompleta: falta escanear la Caja 3/3 ubicada en banda de empaque\".",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "G": 2,
+    "errores": [],
+    "ruido_redaccion": [],
+    "motivo_principal": "Ninguno (cumple todos los criterios)",
+    "motivo_secundario": "",
+    "justificacion": "Excelente historia de bodega: el problema de despachar una orden de 3 cajas dejando 1 olvidada en un pasillo es un dolor de cabeza clásico en logística, y tus escenarios Gherkin lo controlan de forma precisa."
+  },
+  {
+    "titulo_hu": "HU28 Solicitud de recoleccion de garantia en domicilio",
+    "hu": "Como auditor de devoluciones y garantías quiero programar la recolección a domicilio de un electrodoméstico defectuoso reportado dentro del periodo de garantía para traerlo al centro técnico y validar el cambio o reparación.",
+    "ca": "Escenario: Proceso de garantía de televisor\nDado que el cliente reportó que su televisor de 55 pulgadas llegó con una línea en la pantalla\nCuando el auditor aprueba la orden de recolección inversa\nEntonces el conductor va al día siguiente a la casa del cliente, sube por las escaleras hasta el quinto piso, envuelve el televisor en cartón, lo trae a la bodega, el técnico lo destapa con un destornillador y le cambia la tarjeta electrónica.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Parcial",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 1,
+    "G": 1,
+    "errores": [
+      19,
+      20
+    ],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "motivo_principal": "El paso 'Entonces' describe una novela de acciones físicas humanas fuera del software ('sube por las escaleras al quinto piso, envuelve en cartón, lo destapa con un destornillador y cambia la tarjeta').",
+    "motivo_secundario": "",
+    "justificacion": "La historia trata sobre programar la orden de recolección inversa en el sistema, pero en el 'Entonces' narraste que el chofer sube escaleras hasta un quinto piso y que un técnico destapa el televisor con un destornillador. El 'Entonces' solo debe verificar lo que hace el software tras aprobar la solicitud (generar la guía de recolección inversa, asignarla a la ruta del día siguiente y notificar al cliente)."
+  },
+  {
+    "titulo_hu": "HU-29: Cotización de flete según peso volumétrico para vendedores externos",
+    "hu": "Como vendedor de catálogo externo quiero calcular el valor del flete antes de confirmar un pedido ingresando la ciudad destino, el peso en báscula y las dimensiones de la caja (largo x ancho x alto) para conocer cuánto se descontará de mi margen por concepto de envío.",
+    "ca": "Escenario 1: Cobro por peso volumétrico cuando supera al peso real en báscula\nDado que el factor de conversión volumétrico es 400 kg/m³ y una caja de almohadas mide 0.5 m x 0.5 m x 0.4 m (0.1 m³ = 40 kg volumétricos) pero pesa solo 6 kg en báscula\nCuando el vendedor cotiza el envío hacia \"Medellín\" (tarifa $1.200 COP por kg liquidable)\nEntonces el sistema liquida sobre el mayor de los dos (40 kg volumétricos) arrojando un flete de $48.000 COP.\n\nEscenario 2: Cobro por peso físico cuando es mayor al volumétrico\nDado que una caja de discos de freno pesa 25 kg en báscula y su peso volumétrico calculado es de solo 8 kg\nCuando el vendedor cotiza el envío hacia \"Medellín\"\nEntonces el sistema liquida sobre los 25 kg físicos arrojando un flete de $30.000 COP.\n\nEscenario 3: Creación de tienda online propia con carrito de compras y pasarela Stripe\nDado que el vendedor quiere tener su propio e-commerce\nCuando elige una plantilla web y conecta su cuenta de Stripe\nEntonces el sistema le publica un dominio .com con carrito de compras.\n\nEscenario 4: Solicitud de préstamo de capital para comprar inventario\nDado que el vendedor tiene buenas ventas en los últimos 3 meses\nCuando solicita un crédito de $10.000.000 COP\nEntonces el banco aliado le desembolsa el dinero.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 1,
+    "S": 0,
+    "T": 2,
+    "G": 2,
+    "errores": [
+      "Los Escenarios 3 y 4 de los CA agregan módulos completos que no tienen nada que ver con cotizar un flete (constructor de tiendas e-commerce con dominios .com y otorgamiento de créditos bancarios)."
+    ],
+    "ruido_redaccion": [],
+    "motivo_principal": "Error fuera de catálogo: Scope creep severo en los criterios de aceptación (los Escenarios 3 y 4 meten creación de tiendas web con Stripe y préstamos bancarios dentro de una historia de cotización de fletes).",
+    "motivo_secundario": "",
+    "justificacion": "El enunciado de la historia y los dos primeros escenarios sobre liquidación por peso físico vs. peso volumétrico son brillantes. Pero en los Escenarios 3 y 4 metiste un creador de páginas web con dominios .com y un módulo de préstamos bancarios que no tienen nada que ver con la historia, arruinando el tamaño (S=0) y la estimación (E=1)."
+  },
+  {
+    "titulo_hu": "HU 30 Cuadre de caja de recaudos contraentrega al cierre de ruta",
+    "hu": "como conductor repartidor de ultima milla quiero preliquidar en la app el total de dinero en efectivo recaudado frente a los pagos recibidos por transferencia QR durante mi recorrido para entregar el sobre exacto en la tesoreria de la bodega y agilizar mi salida de turno",
+    "ca": "Escenario 1: Cuadre exitoso discriminando efectivo y transferencias digitales\nDado que el conductor entregó 10 paquetes con modalidad contraentrega que sumaban $900.000 COP en total\nY 3 de esos paquetes ($250.000 COP) fueron pagados por el destinatario mediante código QR bancario verificado y 7 paquetes ($650.000 COP) fueron pagados en billetes físicos\nCuando el conductor genera el cierre de recaudos de su planilla de ruta\nEntonces el sistema exige la entrega física en caja de exactamente $650.000 COP en efectivo y marca los $250.000 COP restantes como conciliados electrónicamente.\n\nEscenario 2: Bloqueo de paz y salvo diario por faltante de efectivo en entrega\nDado que el conductor debía entregar $650.000 COP en efectivo según sus guías marcadas como \"Entregadas\"\nCuando la caja de la bodega recibe y cuenta solo $600.000 COP físicos\nEntonces la planilla queda en estado \"Cerrada con descuadre (-$50.000 COP)\" generando el vale de descuento correspondiente.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "G": 2,
+    "errores": [],
+    "ruido_redaccion": [
+      "tildes omitidas",
+      "mayúsculas descuidadas",
+      "falta de puntuación"
+    ],
+    "motivo_principal": "Ninguno (cumple todos los criterios)",
+    "motivo_secundario": "",
+    "justificacion": "Aunque el enunciado no tiene mayúscula inicial ni tildes, el flujo de conciliación de recaudos contraentrega (separando efectivo físico de pagos por QR) es sumamente valioso y los escenarios Gherkin son exactos."
+  },
+  {
+    "titulo_hu": "HU-31: Devolución de compras por el cliente",
+    "hu": "Como cliente quiero devolver un paquete de forma fácil, rápida y amigable para que me devuelvan mi plata.",
+    "ca": "Escenario: Devolver paquete\nDado que el cliente no quiere el paquete\nCuando solicita la devolución en la página\nEntonces el proceso es fácil, rápido y amigable.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 1,
+    "E": 1,
+    "S": 2,
+    "T": 0,
+    "G": 1,
+    "errores": [
+      1,
+      13,
+      18,
+      22
+    ],
+    "ruido_redaccion": [],
+    "motivo_principal": "Rol genérico ('cliente' sin distinguir si es comprador corporativo B2B o destinatario final), palabras subjetivas ('fácil, rápida y amigable') en la HU y en el CA, y escenario sin datos concretos.",
+    "motivo_secundario": "",
+    "justificacion": "En este dominio logístico 'cliente' es ambiguo (¿es el comercio remitente, el comprador corporativo o el destinatario final?, V=1), y además rellenaste tanto el enunciado como el Gherkin con las palabras subjetivas 'fácil, rápido y amigable' (T=0). Faltó definir el plazo de retracto (5 días hábiles por ley), el estado de la guía y la generación de la guía inversa."
+  },
+  {
+    "titulo_hu": "HU32 - Cierre mensual de inventario y facturacion logistica",
+    "hu": "como jefe de inventario y reabastecimiento quiero hacer el inventario general de fin de mes dar de baja las mermas liquidar el cobro de bodegaje por metro cubico a los clientes hacer las ordenes de compra a China y pagarle la nomina a los montacarguistas para cerrar el mes de la bodega",
+    "ca": "Dado que se acabo el mes cuando le doy cerrar mes entonces el sistema calcula todo y queda listo",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Parcial",
+    "I": 2,
+    "N": 2,
+    "V": 1,
+    "E": 0,
+    "S": 0,
+    "T": 1,
+    "G": 1,
+    "errores": [
+      7,
+      10,
+      12,
+      22
+    ],
+    "ruido_redaccion": [
+      "texto en una sola línea",
+      "tildes omitidas",
+      "mayúsculas descuidadas",
+      "falta de puntuación"
+    ],
+    "motivo_principal": "Épica gigantesca escrita en una sola línea sin comas que mezcla cinco áreas (inventario físico, bajas contables, facturación 3PL por m³, importaciones de China y nómina de operarios) con beneficio tautológico y CA vacío de datos.",
+    "motivo_secundario": "",
+    "justificacion": "Mezclaste cinco sistemas empresariales distintos (WMS, facturación 3PL, comercio exterior y nómina) en un párrafo sin puntuación y repetiste 'para cerrar el mes' como beneficio (V=1, S=0, E=0). Tu criterio de aceptación de una sola línea ('calcula todo y queda listo') no permite verificar nada."
+  },
+  {
+    "titulo_hu": "HU-33 Reabastecimiento automático de ubicaciones de picking desde estantería alta (Replenishment)",
+    "hu": "Como jefe de inventario y reabastecimiento quiero que el sistema genere automáticamente una tarea de bajada con montacargas desde los niveles superiores de reserva (niveles 3 a 5) hacia el nivel 1 de picking manual cuando el saldo del primer nivel baje del 20% de su capacidad para evitar que los operarios de alistamiento se detengan esperando un montacargas.",
+    "ca": "Escenario 1: Disparo de tarea de reabastecimiento interno al bajar del 20%\nDado que la ubicación de piso \"P-01-01\" (Nivel 1) tiene capacidad para 100 unidades del SKU \"ACEITE-4T\" y actualmente tiene 22 unidades\nY en la ubicación superior de reserva \"P-01-04\" (Nivel 4) hay una estiba con 200 unidades del mismo SKU\nCuando un operario de picking retira 5 unidades de \"P-01-01\" dejando el saldo en 17 unidades (17%)\nEntonces el sistema crea una tarea prioritaria para el montacarguista ordenando bajar 80 unidades desde \"P-01-04\" hacia \"P-01-01\".\n\nEscenario 2: Evitar duplicar tareas de bajada si ya existe una en curso\nDado que la ubicación \"P-01-01\" ya tiene una orden de reabastecimiento interno en estado \"Asignada a montacargas\"\nCuando otro operario retira 2 unidades adicionales de \"P-01-01\"\nEntonces el sistema mantiene la tarea existente sin generar una segunda orden duplicada de bajada.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "G": 2,
+    "errores": [],
+    "ruido_redaccion": [],
+    "motivo_principal": "Ninguno (cumple todos los criterios)",
+    "motivo_secundario": "",
+    "justificacion": "Una joya de historia sobre operación interna de bodegas (replenishment de reserva en altura a piso de picking): el beneficio ataca el cuello de botella real de los operarios de a pie y los dos escenarios Gherkin están impecables."
+  },
+  {
+    "titulo_hu": "HU 34 - Reserva de cita en muelle para compradores corporativos (Retiro en bodega)",
+    "hu": "Como comprador corporativo que recoge con transporte propio en planta quiero agendar una ventana horaria de cargue indicando la placa del camión y la cédula del conductor autorizado para que al llegar al centro de distribución nuestra mercancía ya esté alistada en el muelle y reducir el tiempo de espera del vehículo.",
+    "ca": "",
+    "tiene_ca": "No",
+    "formato_gherkin": "No",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 1,
+    "S": 2,
+    "T": 0,
+    "G": 0,
+    "errores": [
+      15
+    ],
+    "ruido_redaccion": [],
+    "motivo_principal": "No incluye criterios de aceptación (ca vacío).",
+    "motivo_secundario": "",
+    "justificacion": "El enunciado de la historia está muy bien redactado y plantea un beneficio clarísimo para la modalidad de retiro en planta (Customer Pick-Up). Sin embargo, olvidaste por completo escribir los criterios de aceptación, por lo que obtiene 0 en Verificable y 0 en Gherkin."
+  },
+  {
+    "titulo_hu": "HU-35 Notificación de avería o faltante en entrega corporativa",
+    "hu": "Como comprador corporativo quiero reportar faltantes o cajas averiadas en el momento de recibir el camión en mi bodega para dejar constancia inmediata en la remisión digital y que solo se me facturen las unidades recibidas en buen estado.",
+    "ca": "Escenario: Reportar faltantes o cajas averiadas\nDado que soy un comprador corporativo recibiendo el camión en mi bodega\nCuando reporto faltantes o cajas averiadas en el momento de recibir el pedido\nEntonces queda constancia inmediata en la remisión digital para que solo se me facturen las unidades recibidas en buen estado.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 1,
+    "G": 1,
+    "errores": [
+      16
+    ],
+    "ruido_redaccion": [],
+    "motivo_principal": "El criterio de aceptación en Gherkin simplemente repite palabra por palabra el enunciado de la historia de usuario sin aterrizar datos ni reglas de validación.",
+    "motivo_secundario": "",
+    "justificacion": "La historia de usuario tiene un objetivo comercial válido, pero el escenario Gherkin es un 'copiar y pegar' literal de la misma oración de la HU repartida en tres renglones. Para que sea verificable debes poner un caso concreto (ej. remisión de 50 cajas, se reciben 48 buenas y 2 rotas, cómo queda el acta de entrega parcial y qué ajuste se genera)."
+  },
+  {
+    "titulo_hu": "HU-36:Optimización de rutas de reparto con algoritmo genético",
+    "hu": "Como despachador de flota de carga quiero ordenar las paradas de reparto de cada furgón una vez que esté desarrollado el motor cuántico de inteligencia artificial predictiva del tráfico nacional para minimizar los kilómetros recorridos en la ciudad.",
+    "ca": "1. Integrar la librería OR-Tools en un contenedor Python con FastAPI.\n2. Guardar los polígonos de geocercas en MongoDB.\n3. Exponer el endpoint POST /api/v1/optimize-vrp para que devuelva el array de paradas.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "No",
+    "I": 0,
+    "N": 0,
+    "V": 2,
+    "E": 1,
+    "S": 2,
+    "T": 1,
+    "G": 0,
+    "errores": [
+      9,
+      11,
+      17
+    ],
+    "ruido_redaccion": [
+      "espaciado descuidado"
+    ],
+    "motivo_principal": "Depende de un 'motor cuántico de IA predictiva' que aún no existe (I=0), y sus CA están escritos como una lista de tareas técnicas que imponen stack (Python, FastAPI, MongoDB, OR-Tools).",
+    "motivo_secundario": "No utiliza formato Gherkin.",
+    "justificacion": "Condicionaste la historia a un 'motor cuántico de IA' inexistente (I=0) y en los criterios de aceptación escribiste tareas de arquitectura backend imponiendo FastAPI y MongoDB en lugar de escenarios Gherkin (N=0, G=0). Debiste definir cómo se ordenan las paradas según ventanas horarias de entrega y capacidad del vehículo."
+  },
+  {
+    "titulo_hu": "HU 37 Impresión de manifiesto de mercancías peligrosas (UN/ADR)",
+    "hu": "Como despachador de flota de carga quiero que el sistema valide si una ruta incluye productos clasificados como mercancía peligrosa (ej. baterías de litio, aerosoles inflamables o corrosivos) y adjunte la hoja de seguridad y el número ONU en el manifiesto del conductor para cumplir con la normativa de transporte terrestre automotor y evitar inmovilización del vehículo por la policía de carreteras.",
+    "ca": "Escenario 1: Generación de manifiesto con anexos de seguridad para carga inflamable\nDado que la orden \"ORD-601\" incluye 20 cajas de \"Pintura en Aerosol\" clasificada con código \"UN 1950 - Clase 2.1 Gas Inflamable\"\nCuando el despachador genera el manifiesto de despacho para el vehículo asignado\nEntonces el sistema incluye la marca \"Contiene Mercancía Peligrosa UN 1950\", anexa automáticamente la Tarjeta de Emergencia en PDF y verifica que el vehículo tenga registrado el kit de derrames vigente.\n\nEscenario 2: Bloqueo por mezcla de sustancias incompatibles en el mismo furgón\nDado que en el furgón ya se cargó una guía con \"Hipoclorito de Sodio (Clase 8 Corrosivo)\"\nCuando el despachador intenta asignar al mismo vehículo un pedido de \"Amoníaco o Ácido Muriático\" (incompatibles por reacción tóxica) junto con alimentos\nEntonces el sistema bloquea la asignación e informa \"Incompatibilidad química y sanitaria: prohíbase transportar corrosivos Clase 8 junto con alimentos o reactivos incompatibles\".",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "G": 2,
+    "errores": [],
+    "ruido_redaccion": [],
+    "motivo_principal": "Ninguno (cumple todos los criterios)",
+    "motivo_secundario": "",
+    "justificacion": "Excelente historia regulatoria y operativa: contempla tanto la documentación obligatoria en carretera (código UN y Tarjeta de Emergencia) como la matriz de incompatibilidad química con alimentos."
+  },
+  {
+    "titulo_hu": "HU-38:Autorización de nota crédito por devolución",
+    "hu": "Como auditor de devoluciones y garantías quiero emitir el dictamen técnico de una garantía aprobada para que el área contable procese el saldo a favor o el envío de reposición al comprador.",
+    "ca": "Escenario: Flujo completo desde que llega la caja hasta la contabilidad\nDado que el paquete devuelto llegó al muelle de logística inversa\nCuando el auxiliar de recibo escanea la guía\nY cuando el auditor de garantías prueba el equipo al día siguiente y aprueba la garantía\nY cuando el contador entra al módulo financiero el viernes y emite la nota crédito en la DIAN\nEntonces el cliente recibe su saldo a favor.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Parcial",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "G": 1,
+    "errores": [
+      19
+    ],
+    "ruido_redaccion": [
+      "espaciado descuidado"
+    ],
+    "motivo_principal": "El escenario Gherkin encadena tres pasos 'Cuando' de tres roles distintos en momentos diferentes (auxiliar de recibo, auditor de garantías y contador el viernes).",
+    "motivo_secundario": "",
+    "justificacion": "La historia del auditor de garantías está bien delimitada, pero en el escenario Gherkin encadenaste tres 'Cuando' ejecutados por actores distintos en días diferentes. Un escenario BDD debe probar una acción puntual del rol de la historia (cuando el auditor emite el dictamen 'Garantía Aprobada', entonces la solicitud pasa a bandeja de facturación/reposición)."
+  },
+
+  // =========================================================================
+  // LOTE 4: HU-39 a HU-50 (Dominio: WMS y Envíos de Última Milla / Perfil dominante: El estudiante detallista con fallos puntuales de negociabilidad, plantillas sin cerrar o casos inservibles)
+  // =========================================================================
+  {
+    "titulo_hu": "HU-39 Casillero inteligente o punto de recogida (PUDO)",
+    "hu": "Como destinatario de encomienda que vive en un edificio sin portería 24 horas quiero elegir un punto de recogida aliado o casillero inteligente cercano durante la confirmación de mi envío y recibir un código QR de apertura para retirar mi paquete después de salir del trabajo sin depender del horario en que pase el camión.",
+    "ca": "Escenario 1: Apertura de casillero con código QR dentro del plazo de 48 horas\nDado que el repartidor depositó el paquete de la guía \"GUIA-710\" en el casillero \"LOCKER-CABECERA-04\" (compartimento M-12) hace 10 horas\nCuando el destinatario escanea su código QR único o digita el PIN de 6 dígitos en la pantalla del casillero\nEntonces se abre la puerta del compartimento \"M-12\", la guía cambia a estado \"Entregada en Casillero\" y el compartimento queda libre tras cerrarse.\n\nEscenario 2: Expiración de permanencia en casillero tras 48 horas sin retiro\nDado que han transcurrido más de 48 horas desde que el paquete fue depositado en el casillero sin que el destinatario lo retire\nCuando se ejecuta el corte de ocupación de casilleros\nEntonces el sistema invalida el PIN del destinatario y genera una orden de recolección para que el conductor de la ruta retire el paquete y libere el compartimento.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "G": 2,
+    "errores": [],
+    "ruido_redaccion": [],
+    "motivo_principal": "Ninguno (cumple todos los criterios)",
+    "motivo_secundario": "",
+    "justificacion": "Historia redonda y moderna de última milla: resuelve el problema real de las entregas fallidas en viviendas sin conserje y contempla en Gherkin qué ocurre cuando el cliente no recoge el paquete en 48 horas."
+  },
+  {
+    "titulo_hu": "HU 40 - Mapa de calor de rotacion de bodega (Slotting)",
+    "hu": "Como jefe de inventario y reabastecimiento quiero visualizar el mapa en planta de los racks de la bodega coloreado con un gradiente SVG en D3.js desde verde #00FF00 hasta rojo #FF0000 consultando una vista materializada en ClickHouse para identificar qué productos de alta rotación están guardados al fondo de la bodega y reubicarlos cerca de la zona de empaque.",
+    "ca": "Escenario 1: Identificación de SKU de alta rotación mal ubicado (lejos de despacho)\nDado que el SKU \"CINTA-EMBALAJE\" tuvo más de 500 líneas de picking en el último mes (Clasificación A) pero se encuentra asignado al pasillo \"Z-18\" (a 180 metros de la zona de empaque)\nCuando el jefe de inventario consulta el análisis de optimización de ubicaciones (slotting) del último mes\nEntonces el sistema marca la ubicación \"Z-18\" con alerta de \"Reubicación sugerida a Zona A (Pasillos 1 al 3)\".\n\nEscenario 2: Producto de baja rotación en zona privilegiada\nDado que un SKU con 0 salidas en los últimos 60 días ocupa una ubicación de primer nivel en el pasillo \"A-01\" frente a las mesas de empaque\nCuando se genera el informe de slotting\nEntonces el sistema sugiere trasladar ese SKU a los pasillos de fondo o niveles superiores de reserva.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 0,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "G": 2,
+    "errores": [
+      9
+    ],
+    "ruido_redaccion": [
+      "tildes omitidas",
+      "spanglish"
+    ],
+    "motivo_principal": "Impone librería gráfica, formato, colores hexadecimales y motor de base de datos ('SVG en D3.js desde #00FF00 hasta #FF0000 en ClickHouse') dentro del enunciado de la HU.",
+    "motivo_secundario": "",
+    "justificacion": "El concepto logístico de Slotting (acercar los productos más vendidos a la zona de empaque) y los dos escenarios Gherkin están excelentes. Sin embargo, obtienes 0 en Negociable porque en el enunciado de la HU obligaste a usar D3.js, colores hexadecimales exactos y ClickHouse."
+  },
+  {
+    "titulo_hu": "HU-41:Sincronización de stock multicanal para vendedores de catálogo",
+    "hu": "Como vendedor de catálogo externo quiero descargar o consultar el catálogo actualizado con las unidades reales disponibles y el precio mayorista vigente cada mañana para publicar en mis redes sociales únicamente productos que sí tengan existencias en el centro de distribución.",
+    "ca": "Escenario 1: Ocultamiento o marca de agotado cuando el stock llega a cero\nDado que el SKU \"TERMO-ACERO-1L\" tenía 3 unidades disponibles y acaban de ser despachadas en una orden mayorista quedando con saldo 0\nCuando el vendedor de catálogo consulta o descarga el catálogo de productos disponibles\nEntonces el SKU \"TERMO-ACERO-1L\" aparece con estado \"Agotado temporalmente (0 disponibles)\" e impide crear nuevos enlaces de pedido sobre ese ítem.\n\nEscenario 2: Visualización de semáforo de pocas unidades\nDado que el SKU \"RELOJ-DEP-02\" tiene un saldo disponible de 4 unidades (inferior al umbral de alerta de 5 unidades)\nCuando el vendedor consulta el detalle del artículo\nEntonces el sistema muestra la etiqueta \"Últimas 4 unidades disponibles\" junto al precio mayorista.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "G": 2,
+    "errores": [],
+    "ruido_redaccion": [
+      "espaciado descuidado"
+    ],
+    "motivo_principal": "Ninguno (cumple todos los criterios)",
+    "motivo_secundario": "",
+    "justificacion": "Muy buena historia para el rol de vendedor de catálogo externo: evita que promocionen productos agotados y define reglas claras de visibilidad de inventario en Gherkin."
+  },
+  {
+    "titulo_hu": "HU42 - Verificacion de identidad para entregas de alto valor",
+    "hu": "Como conductor repartidor de última milla quiero que en los envíos asegurados por más de $2.000.000 COP el sistema exija entregar únicamente al titular de la guía validando los últimos 4 dígitos de su cédula y el código OTP enviado a su celular para evitar suplantaciones y robos en entregas de celulares o computadores.",
+    "ca": "Escenario: Entrega exitosa al titular con OTP válido\nDado que la guía \"GUIA-9910\" contiene un computador portátil asegurado por $3.500.000 COP con restricción \"Entrega exclusiva al destinatario titular\"\nCuando el conductor ingresa los últimos 4 dígitos de la cédula del titular y el código OTP de 6 dígitos que recibió el destinatario en su teléfono\nEntonces el sistema autoriza la entrega, bloquea la opción de \"Dejar en portería\" y registra el cierre de la guía con validación de titularidad.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Parcial",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "G": 1,
+    "errores": [
+      "Solo incluye el escenario exitoso y omite el escenario de rechazo cuando el código OTP es incorrecto, el titular no está presente o el portero intenta recibir el paquete de alto valor."
+    ],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "motivo_principal": "Error fuera de catálogo: Cobertura insuficiente de escenarios Gherkin para una regla de seguridad crítica (falta probar el bloqueo cuando el OTP falla o cuando no está el titular).",
+    "motivo_secundario": "",
+    "justificacion": "La historia aborda un riesgo real de fraude en envíos de tecnología de alto valor, pero te quedaste con un único escenario de 'camino feliz'. Cuando la historia trata sobre una restricción de seguridad (> $2.000.000 COP), es indispensable incluir el escenario Gherkin que verifique qué pasa tras 3 intentos fallidos de OTP o cuando solo está un tercero en el domicilio."
+  },
+  {
+    "titulo_hu": "HU-43: Cola RabbitMQ para webhooks de estado de guías",
+    "hu": "Como sistema WMS quiero encolar un payload JSON en un exchange fanout de RabbitMQ con reintentos exponenciales en Golang cada vez que cambie el estado de una guía para que los servidores externos reciban el webhook.",
+    "ca": "Given que cambia el estado en la tabla tbl_guias\nWhen el worker en Golang publica en el exchange de RabbitMQ\nThen el broker procesa el mensaje de forma súper rápida y estable.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Parcial",
+    "I": 2,
+    "N": 0,
+    "V": 1,
+    "E": 1,
+    "S": 2,
+    "T": 0,
+    "G": 1,
+    "errores": [
+      2,
+      8,
+      9,
+      18,
+      21
+    ],
+    "ruido_redaccion": [
+      "spanglish"
+    ],
+    "motivo_principal": "Acumula cinco errores: rol de sistema ('Como sistema WMS'), tarea técnica de mensajería backend, imposición de RabbitMQ/Golang, Gherkin en inglés/español y cierre subjetivo ('súper rápida y estable').",
+    "motivo_secundario": "",
+    "justificacion": "El sistema WMS no es un rol de usuario y configurar exchanges en RabbitMQ con Golang es una tarea técnica de integración (V=1, N=0); si el valor era notificar cambios de estado al comercio, el rol debía ser el Comprador Corporativo o Vendedor Externo. Además, mezclaste inglés y español en el Gherkin y usaste términos subjetivos como 'súper rápida y estable' (T=0)."
+  },
+  {
+    "titulo_hu": "HU 44 Emisión de guía de transporte inversa para cambios mano a mano",
+    "hu": "Como auditor de devoluciones y garantías quiero generar una orden de \"Cambio Mano a Mano\" (entregar el producto nuevo de reemplazo y recoger simultáneamente el artículo defectuoso en la misma visita del repartidor) para resolver la garantía del destinatario en un solo viaje logístico y asegurar que el equipo averiado retorne a la bodega.",
+    "ca": "Escenario 1: Ejecución exitosa de entrega y recolección simultánea\nDado que existe una orden de cambio mano a mano vinculando la guía de salida \"GUIA-SAL-01\" (producto nuevo) con la guía de retorno \"GUIA-RET-01\" (producto defectuoso)\nCuando el conductor llega al domicilio, recibe primero el artículo defectuoso verificando su número de serie, lo marca como \"Recolectado\" y entrega el producto nuevo\nEntonces ambas guías quedan actualizadas (\"GUIA-SAL-01\" como Entregada y \"GUIA-RET-01\" como En tránsito a bodega de garantías).\n\nEscenario 2: Bloqueo de entrega del reemplazo si el cliente no entrega el artículo averiado\nDado que la orden exige recolección obligatoria del equipo defectuoso antes de liberar el reemplazo\nCuando el conductor intenta cerrar la entrega de \"GUIA-SAL-01\" sin haber registrado la recepción de \"GUIA-RET-01\"\nEntonces el sistema bloquea la entrega del producto nuevo e indica \"En modalidad Mano a Mano debe recibir primero el artículo devuelto\".",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "G": 2,
+    "errores": [],
+    "ruido_redaccion": [],
+    "motivo_principal": "Ninguno (cumple todos los criterios)",
+    "motivo_secundario": "",
+    "justificacion": "Excelente historia: la operación logística de 'Cambio Mano a Mano' ahorra un flete y protege a la empresa de entregar un reemplazo sin recuperar el producto dañado; tus dos escenarios Gherkin lo modelan a la perfección."
+  },
+  {
+    "titulo_hu": "HU-45 Empaque de pedidos",
+    "hu": "El sistema debe permitir empacar todo fácil y bonito.",
+    "ca": "Escenario: Empacar\nDado que hay cosas para empacar\nCuando se empacan\nEntonces queda bien empacado y profesional.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 1,
+    "E": 0,
+    "S": 0,
+    "T": 0,
+    "G": 1,
+    "errores": [
+      3,
+      12,
+      13,
+      18,
+      22
+    ],
+    "ruido_redaccion": [],
+    "motivo_principal": "Redactada como requisito de 9 palabras sin rol ni beneficio ('El sistema debe permitir...'), vaga e inestimable ('empacar todo'), con palabras subjetivas ('fácil y bonito', 'bien empacado y profesional') y sin datos concretos.",
+    "motivo_secundario": "",
+    "justificacion": "Esta entrega de 9 palabras no cumple ningún criterio de calidad: no tiene formato de HU ni identifica al rol ni su beneficio (V=1), decir 'empacar todo' es ambiguo e inestimable (E=0, S=0), y los calificativos 'fácil, bonito y profesional' no son verificables (T=0, G=1)."
+  },
+  {
+    "titulo_hu": "HU-46: Bloqueo de despacho a compradores corporativos con cartera vencida",
+    "hu": "Como jefe de inventario y reabastecimiento quiero que el sistema retenga automáticamente la liberación a picking de cualquier orden de compra perteneciente a un comprador corporativo que presente facturas vencidas con más de 30 días de mora o que supere su cupo de crédito asignado para evitar despachar mercancía de la bodega a clientes con riesgo de impago.",
+    "ca": "Escenario 1: Retención automática de orden por mora mayor a 30 días\nDado que el comprador corporativo \"Ferretería Central SAS\" tiene una factura vencida hace 42 días\nCuando radica una nueva orden de compra por $8.000.000 COP\nEntonces la orden queda en estado \"Retenida por Cartera/Crédito\" y no baja a la bandeja de alistamiento (picking) de los operarios de bodega.\n\nEscenario 2: Liberación automática a bodega para cliente al día y con cupo\nDado que el comprador corporativo tiene todas sus facturas al día y un cupo disponible de $25.000.000 COP\nCuando ingresa un pedido por $12.000.000 COP\nEntonces el sistema descuenta temporalmente los $12.000.000 COP del cupo disponible y libera la orden a estado \"Lista para Picking en Bodega\".",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "G": 2,
+    "errores": [],
+    "ruido_redaccion": [],
+    "motivo_principal": "Ninguno (cumple todos los criterios)",
+    "motivo_secundario": "",
+    "justificacion": "Muy buena historia: evita que los operarios de bodega pierdan tiempo alistando y empacando estibas para un cliente corporativo al que luego no se le puede facturar por bloqueo de cartera."
+  },
+  {
+    "titulo_hu": "HU 47 Calculo de sugerido de embalaje (Cubicaje de cajas)",
+    "hu": "Como operario de bodega y empaque quiero que al iniciar el empaque de un pedido el sistema me indique qué referencia de caja de cartón usar (Caja S, M, L o XL) según el volumen de los artículos para [explicar ahorro en cartón y flete volumétrico]",
+    "ca": "Escenario: Selección automática de caja mediana (Caja M)\nDado que los 4 artículos alistados para la orden \"ORD-301\" suman un volumen de 14.000 cm³ y la dimensión máxima de su artículo más largo es de 28 cm\nY el catálogo de empaques define: \"Caja S (hasta 8.000 cm³, máx 20 cm)\" y \"Caja M (hasta 20.000 cm³, máx 35 cm)\"\nCuando el operario escanea la canastilla de la orden en la mesa de empaque\nEntonces el sistema indica en pantalla \"Empacar en: CAJA M (35x25x22 cm)\".",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 0,
+    "E": 0,
+    "S": 2,
+    "T": 2,
+    "G": 2,
+    "errores": [
+      4
+    ],
+    "ruido_redaccion": [
+      "tildes omitidas",
+      "copiar y pegar con restos del formato",
+      "falta de punto final"
+    ],
+    "motivo_principal": "Dejó la plantilla sin terminar con el texto entre corchetes ('para [explicar ahorro en cartón y flete volumétrico]').",
+    "motivo_secundario": "",
+    "justificacion": "El escenario Gherkin con las dimensiones en cm³ de las cajas S y M está excelente, pero olvidaste reemplazar el recordatorio entre corchetes '[explicar ahorro en cartón y flete volumétrico]' al final del enunciado. Dejar la plantilla a medias penaliza V=0 y E=0 según la rúbrica."
+  },
+  {
+    "titulo_hu": "HU-48: Registro de temperatura en recepción de cadena de frío",
+    "hu": "Como operario de bodega y empaque del cuarto frío quiero registrar la temperatura interna con termómetro infrarrojo al abrir las puertas del furgón refrigerado en el muelle de recibo.",
+    "ca": "Escenario: Toma de temperatura al llegar el camión\nDado que llega un camión con productos refrigerados al muelle\nCuando el operario mide la temperatura y la digita en el sistema\nEntonces queda guardada la temperatura del camión.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 0,
+    "E": 2,
+    "S": 2,
+    "T": 1,
+    "G": 1,
+    "errores": [
+      5,
+      22
+    ],
+    "ruido_redaccion": [],
+    "motivo_principal": "Beneficio ausente en el enunciado de la HU (no tiene cláusula 'para...') y escenario Gherkin sin datos concretos de rangos térmicos ni rechazo por pérdida de cadena de frío.",
+    "motivo_secundario": "",
+    "justificacion": "Omitiste por completo el 'para qué' en el enunciado de la historia (rechazar en muelle lotes que hayan roto la cadena de frío antes de ingresarlos a la cava), dejando V=0. Además, el escenario Gherkin no incluye ningún rango de grados centígrados (ej. 2 °C a 8 °C) ni qué hace el sistema si la lectura marca 15 °C."
+  },
+  {
+    "titulo_hu": "HU-49 Creación de enlaces de rastreo personalizados para clientes de catálogo",
+    "hu": "Como vendedor de catálogo externo quiero compartir con mi comprador final un enlace de seguimiento de su guía que muestre mi nombre comercial como remitente y oculte el valor mayorista de la factura original del proveedor para brindar trazabilidad del envío a mi cliente sin revelar mi margen de intermediación.",
+    "ca": "Escenario 1: Visualización de rastreo sin precios mayoristas\nDado que el pedido \"ORD-901\" tuvo un costo mayorista en bodega de $60.000 COP y fue vendido por el vendedor de catálogo \"Moda Express\" a su cliente final por $95.000 COP\nCuando el destinatario final abre el enlace público de seguimiento de la guía asociada\nEntonces la vista de rastreo muestra como remitente a \"Moda Express\", el estado actual del paquete y el valor a recaudar de $95.000 COP, ocultando por completo la factura mayorista de $60.000 COP.\n\nEscenario 2: Ocultamiento de datos de otros pedidos del mismo vendedor\nDado que el destinatario consulta el enlace público de su guía específica\nCuando intenta modificar el parámetro de la URL para ver otras guías sin el código de validación correspondiente\nEntonces el sistema deniega la consulta y solicita el par de validación (Número de guía + últimos 4 dígitos del teléfono del destinatario).",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "G": 2,
+    "errores": [],
+    "ruido_redaccion": [],
+    "motivo_principal": "Ninguno (cumple todos los criterios)",
+    "motivo_secundario": "",
+    "justificacion": "Excelente historia del modelo de venta por catálogo/dropshipping: entiende por qué es crítico ocultar el costo mayorista de bodega ante el destinatario final y lo verifica con datos concretos en Gherkin."
+  },
+  {
+    "titulo_hu": "HU 50 - Inventario general con drones y pistolas RFID",
+    "hu": "Como conductor repartidor de última milla quiero que el sistema escanee toda la bodega con drones autónomos DJI y antenas RFID UHF en C++, liquide la contabilidad de las devoluciones, arme las rutas de todo el país en un mapa 3D súper rápido y bonito para poder usar el sistema.",
+    "ca": "- Programar el SDK de los drones DJI en C++ para que vuelen por los pasillos.\n- Conectar las antenas RFID por puerto serial RS-232.\n- Que el mapa 3D se vea fluido, profesional y amigable.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "No",
+    "I": 2,
+    "N": 0,
+    "V": 1,
+    "E": 0,
+    "S": 0,
+    "T": 0,
+    "G": 0,
+    "errores": [
+      2,
+      6,
+      9,
+      10,
+      13,
+      17,
+      18
+    ],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "motivo_principal": "Historia inservible que acumula siete errores: rol incoherente con la tarea (un conductor de calle pidiendo hacer inventario interno de bodega y contabilidad), beneficio circular ('para poder usar el sistema'), épica de tres módulos, imposición de hardware/lenguaje (drones DJI, C++, RS-232), palabras subjetivas ('súper rápido, bonito, fluido, profesional') y CA redactados como lista técnica sin Gherkin.",
+    "motivo_secundario": "",
+    "justificacion": "Esta historia falla en absolutamente todos los criterios de la rúbrica: el conductor repartidor no hace inventarios de bodega ni contabilidad, el beneficio 'para poder usar el sistema' es vacío (V=1) y mezclaste drones en C++, contabilidad y ruteo nacional 3D en una sola épica (N=0, S=0, E=0). Además, tus criterios de aceptación no usan Gherkin y piden cosas subjetivas como que el mapa 3D se vea 'fluido, profesional y amigable' (T=0, G=0)."
+  }
+]

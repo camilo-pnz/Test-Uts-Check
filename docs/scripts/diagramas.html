@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Diagramas HU-CHECK UTS</title>
+<style>
+  body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; background: #fff; color: #1c2b20; }
+  .lienzo { width: 1200px; padding: 32px; box-sizing: border-box; }
+  h2 { margin: 0 0 20px; font-size: 22px; }
+  .fila { display: flex; gap: 18px; align-items: stretch; }
+  .capa { border: 2px solid #2f6b3a; border-radius: 12px; padding: 14px 16px; flex: 1; background: #f4f8f1; }
+  .capa h3 { margin: 0 0 8px; font-size: 16px; color: #2f6b3a; }
+  .capa ul { margin: 0; padding-left: 18px; font-size: 13.5px; line-height: 1.45; }
+  .flecha { text-align: center; font-size: 13px; color: #555; margin: 8px 0; }
+  .flecha b { font-size: 22px; display: block; line-height: 1; color: #2f6b3a; }
+  .nucleo { background: #eef5d6; border-color: #8aa51c; }
+  .nucleo h3 { color: #5c7010; }
+  .opcional { border-style: dashed; background: #fafafa; }
+  .tablas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .tabla { border: 2px solid #2f6b3a; border-radius: 8px; overflow: hidden; font-size: 12.5px; }
+  .tabla b { display: block; background: #2f6b3a; color: #fff; padding: 6px 10px; font-size: 13.5px; }
+  .tabla div { padding: 3px 10px; border-top: 1px solid #dfe8db; }
+  .pk { color: #8a5a00; font-weight: 600; } .fk { color: #1f5aa6; }
+  .nota { font-size: 12.5px; color: #555; margin-top: 14px; }
+</style>
+</head>
+<body>
+<div class="lienzo" id="arquitectura">
+  <h2>Arquitectura de HU-CHECK UTS</h2>
+  <div class="fila">
+    <div class="capa"><h3>Usuario (navegador)</h3><ul><li>Estudiante · Docente · Visitante</li><li>Chrome / Edge / Firefox</li></ul></div>
+  </div>
+  <div class="flecha"><b>↓</b>HTTPS · puerto 80 (Nginx) o 5173 (Vite en desarrollo)</div>
+  <div class="fila">
+    <div class="capa"><h3>Frontend · React 18 + Vite + TypeScript</h3>
+      <ul><li>Vistas: Evaluador, Proyectos, Panel docente, Guía</li><li>Zustand (sesión, tema) · React Query (caché)</li><li>Axios <code>/api/v1</code> + JWT · Tailwind CSS</li><li>Modal de bloqueo de seguridad · Accesibilidad WCAG</li></ul></div>
+  </div>
+  <div class="flecha"><b>↓</b>REST JSON · Bearer JWT</div>
+  <div class="fila">
+    <div class="capa"><h3>Middlewares OWASP</h3><ul><li>Límite de cuerpo (413)</li><li>Rate limit por IP (429)</li><li>Cabeceras de seguridad</li><li>CORS</li></ul></div>
+    <div class="capa"><h3>API · FastAPI</h3><ul><li>auth · projects · stories</li><li>evaluate · semantic · analytics</li><li>reviews · exports · assistant</li><li>security (bloqueos y auditoría)</li></ul></div>
+    <div class="capa"><h3>Blindaje de entradas</h3><ul><li>Normalización (homoglifos, invisibles)</li><li>Texto aleatorio / sin sentido</li><li>Inyección de prompt y SQL</li><li>Registro y pausa por abuso</li></ul></div>
+  </div>
+  <div class="flecha"><b>↓</b></div>
+  <div class="fila">
+    <div class="capa nucleo"><h3>Motor de evaluación NLP (núcleo)</h3><ul><li>spaCy <code>es_core_news_md</code></li><li>rules.py · gherkin.py · evaluator.py</li><li>Rúbrica v3 (YAML) por topes 0–2</li><li>5 dimensiones → puntaje 0–100 y banda</li></ul></div>
+    <div class="capa nucleo"><h3>Similitud semántica</h3><ul><li>Sentence Transformers</li><li>paraphrase-multilingual-MiniLM-L12-v2</li><li>Respaldo: vectores de spaCy</li><li>Matriz del backlog y duplicados</li></ul></div>
+    <div class="capa opcional"><h3>IA generativa (opcional)</h3><ul><li>Ollama (local) o Gemini</li><li>Respaldo heurístico offline</li><li>Prompts con <code>dato()</code> y salida validada</li><li>Cupo por usuario</li></ul></div>
+  </div>
+  <div class="flecha"><b>↓</b>SQLAlchemy 2 · Alembic</div>
+  <div class="fila">
+    <div class="capa"><h3>Base de datos</h3><ul><li>PostgreSQL 16 (producción / Docker)</li><li>SQLite (respaldo y pruebas)</li></ul></div>
+  </div>
+</div>
+
+<div class="lienzo" id="modelo">
+  <h2>Modelo de datos (tablas principales)</h2>
+  <div class="tablas">
+    <div class="tabla"><b>users</b><div class="pk">id</div><div>email (único)</div><div>hashed_password</div><div>full_name</div><div>role: ESTUDIANTE | DOCENTE | ADMIN</div><div>is_active · created_at</div></div>
+    <div class="tabla"><b>projects</b><div class="pk">id</div><div>name · description</div><div>status</div><div class="fk">owner_id → users</div><div class="fk">docente_id → users</div><div class="fk">estudiante_id → users</div><div>created_at · updated_at</div></div>
+    <div class="tabla"><b>user_stories</b><div class="pk">id</div><div>title · text</div><div>version</div><div>status: DRAFT | SUBMITTED | EVALUATED | APPROVED | REJECTED</div><div class="fk">project_id → projects</div><div class="fk">author_id → users</div><div class="fk">last_editor_id → users</div><div class="fk">requirement_id → project_requirements</div></div>
+    <div class="tabla"><b>acceptance_criteria</b><div class="pk">id</div><div class="fk">story_id → user_stories</div><div>description</div><div>order</div><div>by_teacher</div></div>
+    <div class="tabla"><b>evaluation_results</b><div class="pk">id</div><div class="fk">story_id → user_stories</div><div class="fk">evaluator_id → users</div><div>score_global · banda</div><div>scores_dimensiones (JSON)</div><div>hallazgos (JSON)</div><div>rubrica_version · evaluated_at</div></div>
+    <div class="tabla"><b>expert_reviews</b><div class="pk">id</div><div class="fk">story_id → user_stories</div><div class="fk">evaluator_id → users</div><div>score_experto · banda_experto</div><div>comentarios</div><div>scores_dimensiones (JSON)</div><div>criterios_evaluados (JSON)</div></div>
+    <div class="tabla"><b>project_criteria</b><div class="pk">id</div><div class="fk">project_id → projects</div><div>description · order</div><div class="fk">created_by_id → users</div></div>
+    <div class="tabla"><b>project_requirements</b><div class="pk">id</div><div class="fk">project_id → projects</div><div>code (RF-01 / RNF-01, único por proyecto)</div><div>type · priority · order</div><div>title · description</div><div class="fk">created_by_id → users</div></div>
+    <div class="tabla"><b>security_blocks</b><div class="pk">id</div><div class="fk">user_id → users (nulo si anónimo)</div><div>ip · tipo · campo · ruta</div><div>fragmento</div><div>estado · apelacion_motivo</div><div class="fk">resuelto_por_id → users</div></div>
+  </div>
+  <div class="nota">Además: <b>teams</b> y <b>team_members</b> (equipos por proyecto). Un proyecto tiene muchos requerimientos (Sprint 8) y muchas historias; cada historia puede desglosar un requerimiento; una historia tiene muchos criterios, evaluaciones (una por versión o reevaluación) y valoraciones docentes.</div>
+</div>
+</body>
+</html>

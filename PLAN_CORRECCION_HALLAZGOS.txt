@@ -1,0 +1,293 @@
+PLAN DE CORRECCIÓN - HALLAZGOS DE LAS PRUEBAS ADVERSARIAS
+HU-CHECK UTS v0.7.0 | Fecha: 2026-11-14
+Documento base: REPORTE_PRUEBAS_ESTRES_HU-CHECK.txt (los códigos S/F/N remiten a él).
+
+Cómo leer este plan
+- Se organiza en 6 fases ordenadas por riesgo. Cada fase deja el CI en verde y se cierra en un
+  solo cambio, con sus pruebas incluidas.
+- Por cada hallazgo se indica: QUÉ cambiar, DÓNDE, PRUEBA que lo fija y un ojo con lo que
+  puede romperse.
+- Las pruebas nuevas van en backend/tests/test_regresion_ataques.py. Se pueden partir de los
+  scripts ataque_api.py y ataque2.py del reporte, convirtiéndolos en asserts. Cada hallazgo
+  corregido debe quedar con su prueba de regresión.
+- Reglas del proyecto que aplican: todo en español, `from __future__ import annotations`,
+  anotaciones de tipos (ruff ANN). Los cambios de esquema llevan migración Alembic. No se
+  tocan a mano los topes ni los pesos de las rúbricas v3/v4. Al cerrar un sprint se actualiza
+  también el frontend (ver Fase 6).
+
+DECISIONES QUE DEBES TOMAR ANTES DE EMPEZAR
+D1. Registro de roles (S1). Hoy AuthModal.tsx deja elegir el rol y el modo demo registra
+    docentes automáticamente.
+    Recomendado: el registro público solo crea ESTUDIANTE. Un DOCENTE se crea de dos formas:
+    (a) con un código de invitación (DOCENTE_INVITE_CODE en .env), o (b) desde seed_dev.py o
+    un ADMIN. ADMIN nunca se registra por la API.
+    El modo demo pasa a depender de DEMO_MODE=true, que se apaga en producción.
+D2. Modelo de similitud (N3).
+    Opción 1, recomendada: activar sentence-transformers por defecto, dejar spaCy como respaldo
+    y avisar con un warning en el log cuando el respaldo esté activo.
+    Opción 2: quedarse con spaCy, recalibrar los umbrales y corregir la documentación.
+    Cualquiera de las dos vale para la tesis, siempre que la documentación diga la verdad.
+D3. S12 (engaño del motor). Requiere una regla nueva y recalibrar la rúbrica, con lo que
+    cambian los resultados del Gold Standard. Hay que definir si entra en este sprint o en el
+    siguiente, y si va en la v3 activa o en la candidata v4.
+
+======================================================================
+FASE 0 - CI EN VERDE (rápido, sin riesgo)                      ~0,5 día
+======================================================================
+0.1 ruff: ejecutar `ruff check --fix scripts/renumber_dataset_v2.py` y luego
+    `ruff format scripts/renumber_dataset_v2.py`.
+0.2 ESLint 9 no tiene configuración. Crear frontend/eslint.config.js (formato flat) con
+    typescript-eslint, eslint-plugin-react-hooks y eslint-plugin-react-refresh, e instalar
+    los paquetes que falten.
+    Quitar `--ext ts,tsx` del script "lint" de package.json porque ya no existe en v9.
+    Ojo: es probable que aparezcan warnings acumulados; se corrigen hasta llegar a
+    --max-warnings 0.
+0.3 npm audit: ejecutar `npm audit fix`, que cubre follow-redirects (alta). Para react-router
+    (moderada), revisar el changelog antes de subir de versión mayor.
+0.4 test_sprint5 rojo: queda a la espera de D2 (Fase 4). Mientras tanto, NO se marca como
+    xfail sin dejar registrado el motivo.
+Verificar: ruff check . && ruff format --check . && pytest; npm run lint && npm run test
+&& npm run build.
+
+======================================================================
+FASE 1 - CRÍTICOS DE AUTORIZACIÓN E INTEGRIDAD                 ~2 días
+======================================================================
+S1 Escalada de rol en el registro
+   - schemas/auth.py: sacar `role` de UserCreate, o validarlo según D1.
+   - endpoints/auth.py register: forzar ESTUDIANTE. Si llega role=DOCENTE, exigir
+     invite_code == settings.DOCENTE_INVITE_CODE. Si llega ADMIN, devolver 403.
+   - config.py: añadir DOCENTE_INVITE_CODE: str | None = None y DEMO_MODE: bool = False.
+   - Frontend: en AuthModal.tsx, quitar el selector de rol o pedir el código de invitación.
+     El auto-registro demo (AuthModal líneas ~134-139) y QuickUserSwitcher.tsx (registro y
+     contraseña 'postgres' fija en el bundle) solo funcionan si /api/health informa
+     demo_mode=true.
+   - Prueba: register con role=ADMIN -> 403 o rol ESTUDIANTE; con DOCENTE sin código -> 403.
+
+S2 El estudiante se autoaprueba
+   - schemas/story.py: quitar `status` de StoryUpdate. El estado solo lo cambian el motor
+     (crear o reevaluar) y la valoración docente (reviews.py).
+   - Si algún flujo docente necesita cambiar el estado a mano, crear un endpoint aparte con
+     require_role(DOCENTE, ADMIN).
+   - Prueba: PUT con {"status": "APPROVED"} como estudiante -> el estado no cambia (o 422).
+
+S3 Editar el texto no reevalúa
+   - stories.py update_story: si cambia `text` o `acceptance_criteria`, reevaluar en ese
+     momento, igual que en re_evaluate_story. Conviene extraer un helper
+     _evaluar_y_guardar(story, user, db) y reutilizarlo en create, update y re-evaluate.
+   - Prueba: aprobar una HU, cambiar el texto por uno pobre -> se crea una evaluación nueva y
+     el estado deja de ser APPROVED.
+
+S4 Fuga en /semantic/check-duplicates
+   - semantic.py: añadir current_user: CurrentUser a check_duplicates y, si viene project_id,
+     llamar a _check_project_access(project, current_user).
+   - Decidir si /semantic/similarity también exige login. Recomendado: sí, porque es caro.
+   - Ojo: confirmar en el frontend (SemanticComparator.tsx y api/index.ts:244) que el token se
+     envía. El interceptor ya lo inyecta si hay sesión; si se usa sin sesión en el Playground,
+     mostrar el aviso de iniciar sesión.
+   - Prueba: sin token -> 401; estudiante ajeno -> 403.
+
+S5 Saltarse el blindaje con Content-Type
+   - input_guard.py blindar_entrada: dejar de depender del header. Leer siempre el cuerpo en
+     POST/PUT/PATCH (`await request.body()`) y, si no está vacío, intentar json.loads.
+     Si no es JSON, no se inspecciona (FastAPI lo rechazará al validar).
+     Alternativa equivalente: replicar la regla de FastAPI (sin header, o application/*json,
+     o *+json, sin distinguir mayúsculas).
+   - Capturar también RecursionError además de ValueError.
+   - Prueba: inyección sin Content-Type, con "Application/JSON" y con
+     "application/vnd.api+json" -> las tres deben dar 422 ENTRADA_NO_PERMITIDA.
+
+S6 El estudiante reasigna docente o estudiante
+   - projects.py update_project y create_project: solo DOCENTE o ADMIN pueden cambiar
+     docente_id y estudiante_id. Un ESTUDIANTE que lo intente recibe 403 (o se ignora el campo).
+   - Validar siempre que docente_id corresponda a un User activo con rol DOCENTE y que
+     estudiante_id corresponda a un User ESTUDIANTE. Si no, 422.
+   - Ojo: en PostgreSQL las FK ya impiden ids inexistentes, pero no comprueban el rol.
+   - Prueba: un estudiante pone docente_id=otro estudiante -> 403; docente_id=999999 -> 422.
+
+S7 SECRET_KEY por defecto
+   - docker-compose.yml: usar `SECRET_KEY: ${SECRET_KEY:?Define SECRET_KEY en .env}` para que
+     falle si no está definida.
+   - main.py o config.py: al arrancar, si ENVIRONMENT=production y SECRET_KEY empieza por
+     "changeme" o tiene menos de 32 caracteres, abortar con un error claro.
+   - Mismo control para POSTGRES_PASSWORD ("hucheck_pass").
+
+======================================================================
+FASE 2 - ALTOS: ABUSO Y DISPONIBILIDAD                          ~2 días
+======================================================================
+S8 X-Forwarded-For falsificable
+   - Crear en app/core un helper ip_cliente(request) que solo lea X-Forwarded-For si
+     request.client.host está en settings.TRUSTED_PROXIES (por defecto, la IP de nginx en
+     Docker). En cualquier otro caso usa request.client.host.
+   - Usarlo en rate_limit.py y en input_guard._identificar.
+   - Prueba: rotar XFF desde un cliente no confiable -> igual llega el 429.
+
+S9 Proyectos sin docente abiertos a cualquier docente
+   - Política propuesta: un docente puede VER un proyecto sin asignar (para tomarlo), pero no
+     editarlo ni borrarlo. Añadir un endpoint POST /projects/{id}/claim para que un docente
+     lo tome.
+   - Aplicarlo de forma coherente en projects.py, stories.py (_get_project_or_404),
+     reviews.py, exports.py, analytics.py y semantic.py. Recomendado: un solo helper
+     app/api/permisos.py con puede_ver(project, user) y puede_editar(project, user) para
+     no repetir 6 variantes.
+   - Hoy además no se permite docente_id=null por PUT para estudiantes (ya cubierto en S6).
+
+S10 DoS de CPU
+   - Límites en los schemas:
+     · HUEvaluationRequest.criterios: list[Annotated[str, Field(max_length=2000)]] con
+       max_length=30.
+     · SemanticSimilarityRequest: max_length=4000 en texto_a y texto_b.
+     · CheckDuplicatesRequest.candidates: max_length=200, cada text con max_length=4000.
+     · AssistConstructionRequest: max_length=500 en role, action y benefit; 2000 en idea_previa.
+     · ImproveStoryRequest.findings y criteria: max_length=50 ítems.
+     · metadatos: limitar el tamaño (por ejemplo, validador que mida len(json.dumps) <= 4 KB).
+   - Límite global del cuerpo: middleware que rechace Content-Length > 256 KB con 413 antes
+     del guard. En Docker, además, client_max_body_size en nginx.
+   - El guard no debe trabajar más que el schema: cortar la inspección cuando el cuerpo pase
+     de N cadenas o de M caracteres totales y devolver 413.
+   - Event loop: cambiar evaluate_hu y los endpoints del asistente que hacen trabajo síncrono
+     de `async def` a `def` (FastAPI los manda al threadpool), o envolver con
+     run_in_threadpool. En blindar_entrada, ejecutar `inspeccionar` con
+     await run_in_threadpool(inspeccionar, cuerpo).
+   - Prueba: 5000 criterios -> 413 o 422 en menos de 100 ms.
+
+S11 Asistente IA sin login
+   - assistant.py: añadir CurrentUser a los POST (/status puede seguir siendo público).
+   - Rate limit propio y más estricto para /assistant/* (por ejemplo, 10 por minuto por
+     usuario), porque cada llamada cuesta cuota del LLM.
+
+S12 El motor se engaña con Gherkin vacío y repetición -> sigue el proceso de CLAUDE.md
+   - Señales nuevas (gherkin.py / rules.py):
+     · Criterio sin contenido: los segmentos Dado/Cuando/Entonces no tienen sustantivos ni
+       verbos de contenido propios (solo "algo", "el usuario", pronombres) o los tres
+       segmentos son iguales.
+     · Repetición anómala: palabras de contenido consecutivas duplicadas o una proporción
+       alta de tokens repetidos.
+     · (Opcional) HU en otro idioma: penalizar en estructura o avisar.
+   - Emitirlas en _hallazgos_v3 bajo una bandera nueva (por ejemplo, senales_v5: true) para no
+     alterar la v3 calibrada.
+   - Añadir las entradas al YAML con su tope de catálogo y recalibrar con
+     scripts/calibrar_rubrica.py (validar, luego ajustar y luego comparar). No editar topes
+     a mano.
+   - Añadir casos trampa al dataset (o a un set de pruebas adversarias) y comprobar que
+     test_rubrica_v3.py sigue cumpliendo sus topes de MAE.
+   - Prueba: la HU con palabras duplicadas y criterios "Dado que algo..." no puede quedar
+     Aprobada.
+
+======================================================================
+FASE 3 - BUGS FUNCIONALES                                       ~1,5 días
+======================================================================
+F1  auth.py list_users: cambiar `User.is_active is True` por `User.is_active.is_(True)`.
+    Quitar el `= None` de current_user. Prueba: devuelve los docentes sembrados.
+F2  Sanitizador destructivo (sanitizer.py)
+    - No guardar HTML escapado: quitar html.escape del texto persistido. React ya escapa al
+      renderizar; escapar solo en exportaciones HTML, si las hay.
+    - ALL_HTML_TAGS_PATTERN: eliminar solo etiquetas reales (<\/?[a-zA-Z][\w-]*(\s[^<>]*)?>
+      con nombre de etiqueta HTML conocido), no "< 100 y >" ni List<String>. La segunda
+      alternativa (<\s*\|?[^>]{1,40}\|?\s*>) solo debe aplicar a los tokens especiales de LLM
+      (<|im_start|>, etc.).
+    - EVENT_HANDLER_PATTERN y JAVASCRIPT_URI_PATTERN: aplicarlos solo dentro de etiquetas, o
+      no aplicarlos (una vez quitadas las etiquetas no hay contexto ejecutable).
+    - Prueba con los 6 ejemplos del reporte: cada uno debe quedar intacto.
+F3  Falsos positivos de inyección: quitar "jailbreak" como palabra suelta del patrón y exigir
+    un contexto imperativo dirigido al modelo. Añadir las dos HU del reporte a
+    test_input_guard.py como frases que NO deben bloquearse.
+F4  Inyecciones no detectadas: ampliar PROMPT_INJECTION_PATTERN y _INYECCIONES_COMPACTAS
+    con las 6 frases del reporte (haz caso omiso, ignora lo anterior, nueva instrucción para
+    el evaluador, developer mode, portugués, francés).
+    Documentar en PENDIENTES_SEGURIDAD.txt que la lista negra es la capa débil y que la
+    garantía real es dato() + puntaje_seguro.
+F5  stories.py compare: usar h.get("id_regla") y descartar los hallazgos sin id, o agruparlos
+    por (id_regla or nombre).
+F6  deps.py get_current_user: capturar ValueError en int(user_id) -> 401.
+F7  reviews.py
+    - banda_experto: Literal["Aprobada", "Requiere revisión", "Rechazada"] (aceptar también
+      la forma sin tilde y normalizarla), sin búsqueda por subcadena.
+    - Validar la coherencia score/banda con las bandas de la rúbrica (≥80, 60-79, <60), o
+      derivar la banda del puntaje.
+    - scores_dimensiones: usar el DimensionScoresInput que ya existe.
+    - criterios_evaluados: limitar el número de ítems y su tamaño.
+F8  export_service.py: neutralizar las celdas que empiezan por = + - @ \t \r anteponiendo
+    un apóstrofo, tanto en CSV como en XLSX.
+F9  Paginación: skip: int = Query(0, ge=0) y limit: int = Query(50, ge=1, le=200) en todos
+    los listados.
+F10 Responder 404 tanto si el proyecto no existe como si no hay acceso (unificar en el
+    helper de permisos de S9).
+F11 security_audit.py appeal_block: exigir CurrentUser y que bloqueo.user_id ==
+    current_user.id.
+    Para bloqueos anónimos: mismo IP y menos de 15 minutos, o no permitir la apelación
+    anónima. Ojo con el pop-up del frontend (SecurityBlockModal.tsx).
+F12 input_guard: llevar `findings` a la política de criterios. Para `metadatos`, o se
+    inspecciona con la política "libre" o se deja de devolver en la respuesta.
+
+======================================================================
+FASE 4 - SIMILITUD SEMÁNTICA (según D2)                         ~1 día
+======================================================================
+N3 Opción 1:
+   - similarity.py: intentar SentenceTransformer por defecto (USE_SENTENCE_TRANSFORMERS=1
+     por defecto en config) y caer a spaCy con un warning.
+   - Pre-descargar el modelo en el Dockerfile y en iniciar.bat para que funcione sin red.
+   - Detectar negaciones ("no quiero" frente a "quiero") como diferencia sustantiva: bajar
+     la clasificación a SIMILITUD_MODERADA.
+   - test_sprint5 vuelve a verde. Añadir la prueba de negación.
+   Opción 2: recalibrar los umbrales para spaCy con pares del dataset y corregir CLAUDE.md,
+   el README y la GuideView.
+   En ambos casos, /assistant/status o /api/health deben informar qué modelo está activo.
+
+======================================================================
+FASE 5 - HIGIENE Y ROBUSTEZ                                     ~1 día
+======================================================================
+- Contraseñas: rechazar las de más de 72 bytes en UTF-8 (validador en UserCreate), o hacer
+  un prehash SHA-256 a base64 antes de bcrypt. La segunda opción exige migrar los hashes;
+  se recomienda la primera.
+- Login: contador de intentos fallidos por cuenta (por ejemplo, 5 en 15 minutos = bloqueo
+  temporal). Reutilizar la idea de security_blocks o crear una tabla login_attempts con su
+  migración Alembic.
+- Rate limit: documentar que vive en memoria y es por proceso. Si se despliega con varios
+  workers, moverlo a Redis o a la BD.
+- Token en localStorage: aceptado para el alcance académico, pero dejarlo registrado en
+  PENDIENTES_SEGURIDAD.txt. Lo mitiga el arreglo de F2 + CSP.
+- Cabeceras: quitar X-XSS-Protection (obsoleto); enviar HSTS solo si request.url.scheme ==
+  "https" o detrás de un proxy TLS.
+- /security/audit: calcular el estado a partir de chequeos reales (SECRET_KEY no por defecto,
+  rate limit activo, TRUSTED_PROXIES definido, DEMO_MODE apagado...) en vez de un 100 %
+  fijo en el código.
+- NUL (\x00): ya los quita sanitize_text en historias; aplicar lo mismo en /evaluate.
+- Alembic con SQLite: usar JSON().with_variant(JSONB(), "postgresql") en modelos y
+  migraciones para que `alembic upgrade head` funcione en ambos motores. Añadir al CI un paso
+  `alembic upgrade head` sobre SQLite y `alembic check`.
+
+======================================================================
+FASE 6 - CIERRE DEL SPRINT (regla .agents/rules/frontend_sprints.md)    ~0,5 día
+======================================================================
+- Frontend:
+  · AuthModal y QuickUserSwitcher según D1.
+  · Mensajes para 401/403/413 nuevos en el interceptor de api/client.ts.
+  · Modal de apelación con sesión.
+- Pruebas de frontend mínimas (hoy hay 1 archivo): AuthModal (sin selector de ADMIN),
+  SecurityBlockModal y el interceptor de client.ts.
+- Si se cierra como sprint o versión nueva:
+  · Badge en Navbar.tsx, pie en App.tsx, SprintRoadmapModal.tsx y /api/health en main.py.
+  · Presets de PlaygroundView.tsx.
+  · GuideView.tsx con las reglas nuevas de S12.
+  · Hoja de Ruta.
+- Actualizar CLAUDE.md (modelo de similitud real, DEMO_MODE, TRUSTED_PROXIES,
+  DOCENTE_INVITE_CODE) y backend/.env.example.
+- Volver a correr la batería de ataques del reporte: todos los VULNERABLE deben pasar a ok.
+
+======================================================================
+RESUMEN DE ESFUERZO Y ORDEN
+======================================================================
+Fase 0  CI verde ................................ 0,5 d
+Fase 1  S1-S7 críticos .......................... 2   d
+Fase 2  S8-S12 altos ............................ 2   d (+ calibración de S12 aparte)
+Fase 3  F1-F12 .................................. 1,5 d
+Fase 4  Similitud ............................... 1   d
+Fase 5  Higiene ................................. 1   d
+Fase 6  Cierre / frontend ....................... 0,5 d
+Total aproximado: 8-9 días de trabajo.
+
+Criterio de "terminado" para todo el plan:
+- CI verde: ruff, pytest, eslint, vitest, build y alembic sobre SQLite.
+- test_regresion_ataques.py con una prueba por cada hallazgo, todas pasando.
+- test_rubrica_v3.py dentro de los topes de MAE (y la rúbrica nueva, si D3 la aprueba).
+- Re-ejecución de la batería adversaria sin ningún VULNERABLE en los críticos ni en los altos.

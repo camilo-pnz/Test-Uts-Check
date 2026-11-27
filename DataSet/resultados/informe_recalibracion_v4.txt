@@ -1,0 +1,173 @@
+INFORME DE RECALIBRACION - RUBRICA v4 (2.1.0) CON LOS DATASETS v1 Y v2
+================================================================
+
+Rubrica anterior: rubrica_v3.yml (2.0.0)   Rubrica nueva: rubrica_v4.yml (2.1.0)
+Etiqueta humana: suma de criterios INVEST + C + G (0-2) llevada a 0-100.
+En v1 la etiqueta C viene de etiquetas_C_v1.json, por eso las cifras de v1 de la
+rubrica anterior no coinciden con las de informe_recalibracion_v2.txt (sin C).
+Escala de salida: 0-100; bandas: aprobada >= 80, revision 60-79, rechazada < 60.
+
+Dataset v2 — 20 % de PRUEBA (60 HU que el ajuste nunca vio)
+-----------------------------------------------------------
+  rubrica anterior       MAE=  7.60  RMSE=  9.31  sesgo= +2.25  Pearson=0.916  Spearman=0.684  acierto de banda=85.0 %
+  rubrica nueva          MAE=  7.61  RMSE=  9.72  sesgo= +3.00  Pearson=0.912  Spearman=0.721  acierto de banda=85.0 %
+
+  característica media ant media nue desv ant desv nue HU cambian  MAE ant  MAE nue  r ant  r nue
+  estructura          86.7      86.7     31.4     31.4          0     3.33     3.33  0.924  0.924
+  claridad            83.1      83.1     24.8     26.1          3     8.89    10.00  0.854  0.827
+  atomicidad          72.5      75.0     39.2     39.3          3    10.83     8.33  0.697  0.738
+  estimabilidad       87.9      87.9     18.5     18.5          0     7.50     7.50  0.646  0.646
+  criterios_ac        79.2      79.2     34.8     34.8          0     8.33     8.33  0.862  0.862
+  GLOBAL              81.9      82.7     22.5     22.6         45     7.60     7.61  0.916  0.912
+
+Dataset v1 — 20 % de PRUEBA (60 HU que el ajuste nunca vio)
+-----------------------------------------------------------
+  rubrica anterior       MAE=  5.68  RMSE=  9.98  sesgo= +1.66  Pearson=0.865  Spearman=0.790  acierto de banda=78.3 %
+  rubrica nueva          MAE=  5.52  RMSE=  9.82  sesgo= +2.03  Pearson=0.868  Spearman=0.790  acierto de banda=80.0 %
+
+  característica media ant media nue desv ant desv nue HU cambian  MAE ant  MAE nue  r ant  r nue
+  estructura          82.5      81.7     36.3     36.5          1     7.50     6.67  0.859  0.874
+  claridad            86.9      87.2     22.2     21.8          1     9.17     9.45  0.728  0.721
+  atomicidad          85.0      85.0     34.5     34.5          0     1.67     1.67  0.966  0.966
+  estimabilidad       92.9      92.9     15.9     15.9          0     6.25     6.25  0.747  0.747
+  criterios_ac        72.5      72.5     31.5     31.5          0     6.25     6.25  0.841  0.841
+  GLOBAL              83.6      84.0     18.9     18.4         41     5.68     5.52  0.865  0.868
+
+PRUEBA combinada (120 HU)
+-------------------------
+  rubrica anterior       MAE=  6.64  RMSE=  9.66  sesgo= +1.96  Pearson=0.892  Spearman=0.737  acierto de banda=81.7 %
+  rubrica nueva          MAE=  6.57  RMSE=  9.77  sesgo= +2.51  Pearson=0.891  Spearman=0.747  acierto de banda=82.5 %
+
+  característica media ant media nue desv ant desv nue HU cambian  MAE ant  MAE nue  r ant  r nue
+  estructura          84.6      84.2     34.0     34.1          1     5.42     5.00  0.888  0.896
+  claridad            85.0      85.1     23.6     24.1          4     9.03     9.72  0.798  0.782
+  atomicidad          78.8      80.0     37.5     37.3          3     6.25     5.00  0.817  0.838
+  estimabilidad       90.4      90.4     17.4     17.4          0     6.88     6.88  0.694  0.694
+  criterios_ac        75.8      75.8     33.4     33.4          0     7.29     7.29  0.854  0.854
+  GLOBAL              82.8      83.3     20.8     20.6         86     6.64     6.57  0.892  0.891
+
+Dataset v2 — 80 % de entrenamiento (240 HU)
+-------------------------------------------
+  rubrica anterior       MAE=  6.40  RMSE=  8.84  sesgo= +1.73  Pearson=0.900  Spearman=0.802  acierto de banda=82.9 %
+  rubrica nueva          MAE=  6.59  RMSE=  9.06  sesgo= +2.30  Pearson=0.898  Spearman=0.814  acierto de banda=82.9 %
+
+  característica media ant media nue desv ant desv nue HU cambian  MAE ant  MAE nue  r ant  r nue
+  estructura          86.0      86.0     30.7     30.7          0     2.71     2.71  0.930  0.930
+  claridad            84.1      83.9     21.9     22.0          6     8.68     8.89  0.779  0.774
+  atomicidad          77.3      80.4     35.9     35.5         15     6.25     6.04  0.830  0.830
+  estimabilidad       86.9      86.9     20.9     20.9          0     7.08     7.08  0.760  0.760
+  criterios_ac        78.3      78.3     32.7     32.7          0     5.73     5.73  0.901  0.901
+  GLOBAL              82.5      83.1     19.6     19.6        182     6.40     6.59  0.900  0.898
+
+Dataset v1 — 80 % de entrenamiento (240 HU)
+-------------------------------------------
+  rubrica anterior       MAE=  4.52  RMSE=  8.11  sesgo= -0.21  Pearson=0.932  Spearman=0.864  acierto de banda=83.3 %
+  rubrica nueva          MAE=  4.00  RMSE=  7.73  sesgo= +0.30  Pearson=0.937  Spearman=0.893  acierto de banda=85.0 %
+
+  característica media ant media nue desv ant desv nue HU cambian  MAE ant  MAE nue  r ant  r nue
+  estructura          83.1      81.0     34.1     34.5         10     8.54     6.46  0.768  0.818
+  claridad            85.1      85.3     25.9     25.5          4     6.81     6.94  0.843  0.840
+  atomicidad          85.4      87.9     32.8     31.9         12     3.75     1.25  0.906  0.960
+  estimabilidad       91.4      91.4     18.0     18.0          0     3.85     3.85  0.863  0.863
+  criterios_ac        70.4      70.4     34.3     34.3          0     2.92     2.92  0.949  0.949
+  GLOBAL              82.4      82.9     22.2     21.8        146     4.52     4.00  0.932  0.937
+
+CRITERIO DE ACEPTACION (fijado antes de medir la prueba)
+--------------------------------------------------------
+  [NO] prueba v2: MAE <= v3: 7.61 <= 7.60
+  [OK] prueba v2: banda >= 85 %: 85.00 >= 85.00
+  [OK] prueba v1: MAE < v3: 5.52 < 5.68
+  [NO] prueba v1: banda >= 84 %: 80.00 >= 84.00
+  Veredicto: NO se adopta; sigue la v3
+
+HU CON MAYOR CAMBIO DE CALIFICACION (600 HU)
+--------------------------------------------
+  HU10 Broker HL7 FHIR para monitores multiparámetro  [train_v1]
+     anterior 64.5 -> nuevo 79.4 (cambio +14.9); humano 62.5
+     dimensiones: claridad 50->67, atomicidad 50->100
+     reglas nuevas: ninguna
+     reglas que ya no aplican: A004, C011
+
+  HU-496 Bloqueo de importados sin sticker en español  [train_v2]
+     anterior 73.0 -> nuevo 60.7 (cambio -12.3); humano 68.8
+     dimensiones: claridad 100->67
+     reglas nuevas: C004 Imposición de tecnología o diseño técnico; E006 Rol técnico o de componente
+     reglas que ya no aplican: E005
+
+  HU-425 Inscripción a taller cultural  [train_v2]
+     anterior 82.3 -> nuevo 91.7 (cambio +9.3); humano 75.0
+     dimensiones: atomicidad 50->100
+     reglas nuevas: ninguna
+     reglas que ya no aplican: A004
+
+  HU-527 Fumigación de bodega de cacao seco  [train_v2]
+     anterior 82.3 -> nuevo 91.7 (cambio +9.3); humano 81.2
+     dimensiones: atomicidad 50->100
+     reglas nuevas: ninguna
+     reglas que ya no aplican: A004
+
+  HU10 - Ingesta MQTT de telemetría de estaciones agrometeorol  [train_v1]
+     anterior 57.8 -> nuevo 66.9 (cambio +9.1); humano 62.5
+     dimensiones: atomicidad 50->100
+     reglas nuevas: ninguna
+     reglas que ya no aplican: A004
+
+  HU-332 Tarjeta débito virtual  [train_v2]
+     anterior 87.7 -> nuevo 95.8 (cambio +8.2); humano 93.8
+     dimensiones: atomicidad 50->100
+     reglas nuevas: ninguna
+     reglas que ya no aplican: A004
+
+  HU-584 Permiso de padres para menor de edad  [train_v2]
+     anterior 87.7 -> nuevo 95.8 (cambio +8.2); humano 100.0
+     dimensiones: atomicidad 50->100
+     reglas nuevas: ninguna
+     reglas que ya no aplican: A004
+
+  HU-367 Módulo de esterilización  [test_v2]
+     anterior 24.5 -> nuevo 16.7 (cambio -7.8); humano 37.5
+     dimensiones: claridad 50->17
+     reglas nuevas: C004 Imposición de tecnología o diseño técnico; E006 Rol técnico o de componente
+     reglas que ya no aplican: E005
+
+  HU-347 Aviso previo de aumento de cuota de manejo  [train_v2]
+     anterior 93.5 -> nuevo 85.7 (cambio -7.8); humano 93.8
+     dimensiones: claridad 100->67
+     reglas nuevas: C004 Imposición de tecnología o diseño técnico; E006 Rol técnico o de componente
+     reglas que ya no aplican: E005
+
+  HU-431 Endpoint de ofertas de la bolsa de empleo  [train_v2]
+     anterior 59.5 -> nuevo 66.9 (cambio +7.4); humano 62.5
+     dimensiones: claridad 50->67
+     reglas nuevas: ninguna
+     reglas que ya no aplican: C011
+
+  HU10 - Creación de tabla de auditoría de notas  [train_v1]
+     anterior 59.5 -> nuevo 66.9 (cambio +7.4); humano 62.5
+     dimensiones: claridad 50->67
+     reglas nuevas: ninguna
+     reglas que ya no aplican: C011
+
+  HU-312 Declaración de origen de fondos en ventanilla  [test_v2]
+     anterior 93.0 -> nuevo 100.0 (cambio +7.0); humano 81.2
+     dimensiones: atomicidad 50->100
+     reglas nuevas: ninguna
+     reglas que ya no aplican: A004
+
+  HU-494 Lectura del QR de la estiba al cargar el camion  [test_v2]
+     anterior 93.0 -> nuevo 100.0 (cambio +7.0); humano 100.0
+     dimensiones: atomicidad 50->100
+     reglas nuevas: ninguna
+     reglas que ya no aplican: A004
+
+  HU-592 Aviso de No molestar por horas  [test_v2]
+     anterior 93.0 -> nuevo 100.0 (cambio +7.0); humano 100.0
+     dimensiones: atomicidad 50->100
+     reglas nuevas: ninguna
+     reglas que ya no aplican: A004
+
+  HU-329 Visita de verificación al negocio  [train_v2]
+     anterior 93.0 -> nuevo 100.0 (cambio +7.0); humano 93.8
+     dimensiones: atomicidad 50->100
+     reglas nuevas: ninguna
+     reglas que ya no aplican: A004

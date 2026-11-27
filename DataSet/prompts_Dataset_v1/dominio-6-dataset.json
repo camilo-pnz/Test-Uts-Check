@@ -1,0 +1,1169 @@
+[
+  {
+    "titulo_hu": "HU-01 Pre-registro y cargue de pasaporte para exencion de IVA",
+    "hu": "Como huesped vacacional con reserva internacional kiero subir la foto de mi pasaporte y el sello migratorio de ingreso al pais (PIP-5 o TP-11) antes de llegar al ecolodge para agilizar mi entrega de llaves en recepcion y aplicar a la exencion del 19% de IVA en alojamiento",
+    "ca": "Escenario 1: Aprobación de exención de IVA para turista extranjero no residente\nDado que la reserva \"RES-8810\" corresponde a un huésped con nacionalidad diferente a la colombiana y estadía de 4 noches por valor base de $1.000.000 COP\nCuando el huésped adjunta su pasaporte vigente y el sello de ingreso turístico emitido por Migración Colombia hace menos de 90 días\nEntonces el sistema marca el folio de alojamiento como \"Exento de IVA (0% - Decreto 297)\" manteniendo el saldo a pagar en $1.000.000 COP.\n\nEscenario 2: Cobro obligatorio de IVA del 19% por falta de sello de turismo\nDado que el huésped extranjero ingresa al país con visa de residente o sin sello de permiso turístico válido\nCuando se valida su documentación en el pre-registro\nEntonces el sistema aplica el 19% de IVA sobre el alojamiento actualizando el folio a $1.190.000 COP.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "G": 2,
+    "errores": [],
+    "ruido_redaccion": [
+      "ortografía",
+      "tildes omitidas",
+      "tecleos mal escritos",
+      "falta de puntuación"
+    ],
+    "motivo_principal": "Ninguno (cumple todos los criterios)",
+    "motivo_secundario": "",
+    "justificacion": "A pesar del 'kiero' y la omisión de tildes en el enunciado, la historia refleja con total precisión la norma tributaria hotelera en Colombia para turistas extranjeros y tiene escenarios Gherkin perfectamente verificables."
+  },
+  {
+    "titulo_hu": "HU02 - Registro de acompanantes en la Tarjeta de Registro Hotelero (TRA)",
+    "hu": "Como recepcionista de turno quiero registrar los datos de identificación, procedencia y motivo de viaje de todos los huéspedes que ingresan a una cabaña durante el check-in para registrar los datos de los huéspedes en el sistema del hotel.",
+    "ca": "Escenario 1: Check-in completo de grupo familiar con reporte al MinCIT\nDado que la reserva \"RES-402\" en la \"Cabaña Los Guayacanes\" es para 2 adultos y 1 menor de edad\nCuando el recepcionista registra los documentos de identidad de los 3 ocupantes junto con el parentesco o autorización de los padres del menor\nEntonces el sistema habilita el estado \"Ocupada (In-House)\" en la cabaña y encola las 3 Tarjetas de Registro de Alojamiento (TRA) para el Ministerio de Comercio, Industria y Turismo.\n\nEscenario 2: Bloqueo de ingreso de menor de edad sin padres ni permiso autenticado\nDado que un adulto intenta hacer check-in acompañado de un menor de edad sin ser su padre o madre biológico\nCuando el recepcionista marca que no presenta autorización autenticada de los padres (Ley 679 / prevención de ESCNNA)\nEntonces el sistema bloquea el check-in e instruye reportar la novedad a las autoridades de infancia y adolescencia.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 1,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "G": 2,
+    "errores": [
+      7
+    ],
+    "ruido_redaccion": [
+      "tildes omitidas",
+      "spanglish"
+    ],
+    "motivo_principal": "El beneficio ('para registrar los datos de los huéspedes en el sistema del hotel') repite con otras palabras la misma acción del 'quiero'.",
+    "motivo_secundario": "",
+    "justificacion": "Los escenarios de aceptación son excelentes y contemplan incluso la normativa colombiana de protección de menores (ESCNNA) y la TRA del MinCIT. Sin embargo, penalizo el criterio Valiosa (V=1) porque el 'para qué' simplemente repite que quieres registrar los datos en el sistema, sin explicar el valor real (cumplir con el reporte legal obligatorio al MinCIT/SIRE y controlar quién pernocta en las instalaciones)."
+  },
+  {
+    "titulo_hu": "HU_03_Liberacion_Habitacion_Limpia",
+    "hu": "Como ama de llaves de pisos quiero cambiar el estado de una cabaña de \"Sucia / Salida\" a \"Limpia e Inspeccionada\" tras verificar la lista de chequeo de aseo y dotación ecológica para habilitar de inmediato la entrega de la habitación en recepción a los huéspedes que esperan en el lobby.",
+    "ca": "Escenario 1: Liberación exitosa de cabaña tras completar lista de chequeo\nDado que la \"Cabaña 08\" se encuentra en estado \"Sucia - Check-out realizado\" y tiene asignada una llegada para hoy a las 15:00\nCuando el ama de llaves confirma los 6 puntos de inspección (tendido de cama, desinfección de baño, recarga de dispensadores biodegradables, toallas completas y ausencia de objetos olvidados) y cambia el estado a \"Limpia e Inspeccionada\"\nEntonces la \"Cabaña 08\" aparece disponible en tiempo real en el tablero de recepción para realizar el check-in.\n\nEscenario 2: Bloqueo de liberación si se reporta daño de mantenimiento grave\nDado que durante la inspección de salida en la \"Cabaña 08\" el ama de llaves detecta que el calentador solar de agua tiene una fuga activa\nCuando registra la novedad crítica \"Fuga en ducha / calentador\"\nEntonces el sistema cambia automáticamente la cabaña a estado \"Fuera de Orden (Out of Order)\" e impide que recepción la asigne a un nuevo huésped.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "G": 2,
+    "errores": [],
+    "ruido_redaccion": [
+      "spanglish"
+    ],
+    "motivo_principal": "Ninguno (cumple todos los criterios)",
+    "motivo_secundario": "",
+    "justificacion": "Excelente historia de operación hotelera: conecta el trabajo del ama de llaves con la disponibilidad real en recepción e incluye el bloqueo automático 'Out of Order' cuando hay una avería."
+  },
+  {
+    "titulo_hu": "HU-04 Control de capacidad de carga en senderos ecoturísticos",
+    "hu": "Como guía turístico certificado quiero registrar los cupos de mi grupo antes de ingresar a un sendero de reserva natural para no superar la capacidad de carga diaria del ecosistema y cumplir con la regulación ambiental de Parques Nacionales.",
+    "ca": "Escenario: Reserva de cupo, caminata y regreso al restaurante\nDado que el sendero \"Cascada del Silencio\" tiene una capacidad de carga máxima de 40 visitantes por día y ya cuenta con 32 cupos reservados para el sábado\nCuando el guía turístico registra una salida ecológica con un grupo de 6 huéspedes para el sábado a las 07:00 AM\nEntonces el sistema aprueba el ingreso actualizando el aforo ocupado del sendero a 38 de 40 cupos\nY cuando el guía camina 4 horas por la montaña con los turistas avistando tucanes\nY cuando regresan al mediodía al restaurante del hotel y el cajero les cobra los almuerzos\nEntonces el tour queda finalizado.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Parcial",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "G": 1,
+    "errores": [
+      19
+    ],
+    "ruido_redaccion": [],
+    "motivo_principal": "El escenario Gherkin encadena dos cláusulas 'Y cuando' adicionales después del 'Entonces', mezclando el control de aforo del sendero con la caminata física y el cobro de almuerzos por otro rol.",
+    "motivo_secundario": "Omite el escenario de rechazo cuando el grupo supera los 2 cupos restantes del sendero.",
+    "justificacion": "El enunciado de la historia delimita muy bien el control de capacidad de carga ambiental del sendero. El error está en el Gherkin: después del primer 'Entonces' agregaste dos 'Y cuando' narrando la caminata por la montaña y el cobro de almuerzos en el restaurante, mezclando flujos y actores distintos en un mismo escenario."
+  },
+  {
+    "titulo_hu": "HU 5 - Bloqueo de habitaciones para grupos corporativos (Allotment)",
+    "hu": "Como administrador de reservas corporativas quiero bloquear un cupo de 15 habitaciones con tarifa negociada para una empresa cliente con fecha límite de liberación automática (cut-off) para garantizar disponibilidad al grupo sin quedarme con habitaciones vacías si no confirman la lista de nombres a tiempo.",
+    "ca": "Escenario: Configuración de bloqueo corporativo\nDado que el administrador crea un bloqueo de grupo para la empresa \"EcoIngeniería SAS\"\nCuando guarda las fechas y condiciones del convenio\nEntonces el calendario de bloqueos se ve súper claro, rápido, intuitivo y con un diseño moderno para gestionar todo bien.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 0,
+    "G": 1,
+    "errores": [
+      18,
+      20
+    ],
+    "ruido_redaccion": [
+      "tildes omitidas",
+      "spanglish"
+    ],
+    "motivo_principal": "El resultado esperado en el 'Entonces' es completamente subjetivo y no verificable ('súper claro, rápido, intuitivo y con un diseño moderno').",
+    "motivo_secundario": "Ignora por completo la regla de liberación automática (cut-off) prometida en el enunciado.",
+    "justificacion": "El enunciado plantea una necesidad real del segmento corporativo (el bloqueo con fecha de cut-off para liberar inventario no confirmado), pero en el Gherkin desperdiciaste el escenario pidiendo que el calendario 'se vea súper claro, rápido, intuitivo y moderno' (T=0, G=1). Debiste verificar que al cumplirse la fecha de cut-off las habitaciones sin lista de huéspedes (rooming list) vuelvan automáticamente al inventario público."
+  },
+  {
+    "titulo_hu": "HU-06 Cargo de consumos de restaurante a la cuenta de la habitación (Room Charge)",
+    "hu": "Como cajero de restaurante de hotel quiero cargar la comanda de alimentos y bebidas al folio de la habitación del huésped verificando su firma y que tenga habilitado el crédito interno para consolidar todos sus consumos en una sola factura al momento del check-out sin manejar efectivo en las mesas.",
+    "ca": "Escenario 1: Cargo exitoso a habitación con crédito interno abierto\nDado que el huésped de la \"Cabaña 12\" se encuentra en estado \"In-House\" con garantía de tarjeta de crédito registrada por $1.500.000 COP\nCuando el cajero del restaurante selecciona transferir la cuenta de consumo \"COM-904\" por $185.000 COP al folio de la \"Cabaña 12\" adjuntando la firma digital del huésped\nEntonces el sistema agrega el cargo de $185.000 COP al estado de cuenta de la \"Cabaña 12\" y descuenta el monto del cupo de crédito interno disponible.\n\nEscenario 2: Bloqueo de cargo a habitación con restricción \"Solo Efectivo / Sin Crédito\"\nDado que la reserva de la \"Cabaña 03\" fue registrada en recepción con la marca \"Sin crédito para consumos (No Post)\"\nCuando el cajero intenta cargar una cuenta de bar por $60.000 COP a la \"Cabaña 03\"\nEntonces el sistema rechaza el traspaso al folio de la habitación e informa \"Habitación sin crédito habilitado: solicite pago directo en caja del punto de venta\".",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "G": 2,
+    "errores": [],
+    "ruido_redaccion": [
+      "spanglish"
+    ],
+    "motivo_principal": "Ninguno (cumple todos los criterios)",
+    "motivo_secundario": "",
+    "justificacion": "Muy buena historia de integración entre POS de restaurante y PMS hotelero: maneja la marca estándar 'No Post' (huésped sin garantía para cargos a la habitación) con escenarios Gherkin totalmente verificables."
+  },
+  {
+    "titulo_hu": "HU7 Programacion de recogida en aeropuerto (Transfer In)",
+    "hu": "Como operador de traslados turísticos quiero agrupar en una misma van a los huéspedes cuyos vuelos aterricen con menos de 30 minutos de diferencia en el aeropuerto local",
+    "ca": "Escenario 1: Consolidación de pasajeros en un mismo despacho de van\nDado que la reserva \"RES-101\" (2 pasajeros, vuelo AV9420 aterrizando a las 14:10) y la reserva \"RES-105\" (3 pasajeros, vuelo LA4102 aterrizando a las 14:25) solicitaron traslado aeropuerto-hotel\nY la van asignada tiene capacidad para 8 pasajeros con equipaje\nCuando el operador genera la planilla de recogida para la franja de las 14:00 a 14:30\nEntonces el sistema agrupa a los 5 pasajeros en una única orden de servicio fijando la hora de encuentro a las 14:35.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 0,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "G": 2,
+    "errores": [
+      5
+    ],
+    "ruido_redaccion": [
+      "tildes omitidas",
+      "falta de punto final"
+    ],
+    "motivo_principal": "Beneficio ausente en el enunciado de la HU (olvidó incluir la cláusula 'para...').",
+    "motivo_secundario": "",
+    "justificacion": "El escenario Gherkin explica con mucha claridad cómo se consolidan los vuelos cercanos sin superar el cupo de la van. Sin embargo, dejaste el enunciado de la HU sin el 'para qué' (p. ej., optimizar el uso de los vehículos y reducir costos de combustible y emisiones de carbono), lo cual deja el criterio Valiosa en 0."
+  },
+  {
+    "titulo_hu": "HU-08Cotizacion y bloqueo de salon de eventos con montaje",
+    "hu": "Como coordinador de eventos y salones quiero bloquear un salón de conferencias dejando al menos 2 horas de colchón entre un evento que termina y el siguiente utilizando un componente FullCalendar en Vue 3 con barras moradas #8E24AA y guardando en MongoDB para dar tiempo al equipo de montaje de cambiar las mesas de formato auditorio a banquete.",
+    "ca": "Escenario 1: Reserva exitosa respetando las 2 horas de alistamiento y desmontaje\nDado que el \"Salón Guane\" tiene confirmado un desayuno empresarial de 08:00 a 11:00 en montaje tipo escuela\nY el reglamento operativo exige 2 horas de transición para desarme, aseo y nuevo montaje (bloqueo técnico hasta las 13:00)\nCuando el coordinador agenda un segundo evento en el \"Salón Guane\" iniciando a las 14:00\nEntonces el sistema confirma la reserva del salón y bloquea automáticamente la franja de 11:00 a 13:00 como \"Tiempo de Montaje\".\n\nEscenario 2: Rechazo por cruce con el tiempo mínimo de montaje\nDado que el primer evento en el \"Salón Guane\" finaliza a las 12:00\nCuando el coordinador intenta agendar otro evento con montaje diferente iniciando a las 12:30 en el mismo salón\nEntonces el sistema impide la reserva y advierte \"Cruce con ventana obligatoria de desmontaje y limpieza (mínimo 2 horas)\".",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 0,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "G": 2,
+    "errores": [
+      9,
+      14
+    ],
+    "ruido_redaccion": [
+      "espaciado descuidado"
+    ],
+    "motivo_principal": "Impone librería frontend, framework, código de color hexadecimal y base de datos ('FullCalendar en Vue 3 con barras moradas #8E24AA y guardando en MongoDB') dentro del enunciado de la HU.",
+    "motivo_secundario": "Exceso de detalle de implementación en el enunciado.",
+    "justificacion": "La regla de negocio de las 2 horas de transición para desmontar y cambiar el formato del salón (de escuela a banquete) y sus escenarios Gherkin están impecables. Lamentablemente obtienes 0 en Negociable porque metiste FullCalendar, Vue 3, #8E24AA y MongoDB dentro del enunciado de la historia."
+  },
+  {
+    "titulo_hu": "HU 09 - Reserva de habitacion",
+    "hu": "Como cliente quiero reservar una habitación en el hotel para tener una habitación reservada.",
+    "ca": "Escenario: Reservar habitación\nDado que el cliente quiere ir al hotel\nCuando reserva una habitación en el sistema\nEntonces el sistema le reserva la habitación.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 1,
+    "E": 2,
+    "S": 2,
+    "T": 1,
+    "G": 1,
+    "errores": [
+      1,
+      7,
+      16,
+      22
+    ],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "motivo_principal": "Rol genérico ('cliente'), beneficio tautológico ('reservar una habitación... para tener una habitación reservada') y escenario Gherkin que solo repite el enunciado sin datos concretos.",
+    "motivo_secundario": "",
+    "justificacion": "Usar 'cliente' no aclara si es un huésped vacacional directo o un administrador de cuentas corporativas (V=1), y decir 'quiero reservar para tener una habitación reservada' es un beneficio circular que no aporta valor. Además, el escenario Gherkin es una copia vacía sin fechas de check-in/check-out, tipo de acomodación ni validación de disponibilidad."
+  },
+  {
+    "titulo_hu": "HU10 - Sincronización XML SOAP OTA con el Channel Manager de Booking y Expedia",
+    "hu": "Como demonio sincronizador en Redis y RabbitMQ quiero hacer polling cada 30 segundos al endpoint SOAP OTA_HotelAvailNotifRQ usando certificados TLS 1.3 para actualizar la tabla tbl_inventario_ota en PostgreSQL.",
+    "ca": "1. Construir el parser XML JAXB para el estándar OpenTravel Alliance (OTA).\n2. Configurar la cola dead-letter en RabbitMQ si Booking devuelve HTTP 503.\n3. Hacer un UPSERT en tbl_inventario_ota con bloqueo pesimista SELECT FOR UPDATE.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "No",
+    "I": 2,
+    "N": 0,
+    "V": 1,
+    "E": 2,
+    "S": 2,
+    "T": 1,
+    "G": 0,
+    "errores": [
+      2,
+      8,
+      17
+    ],
+    "ruido_redaccion": [
+      "spanglish"
+    ],
+    "motivo_principal": "Rol técnico equivocado ('Como demonio sincronizador en Redis y RabbitMQ'), tarea pura de integración backend disfrazada de HU y criterios de aceptación redactados como lista de tareas de programación.",
+    "motivo_secundario": "No utiliza formato Gherkin.",
+    "justificacion": "Un demonio de Redis/RabbitMQ no es un actor humano del hotel y escribir parsers XML o hacer SELECT FOR UPDATE son tareas técnicas de desarrollo, no historias de usuario (N=0, V=1). Si el objetivo era evitar sobreventas (overbooking) al vender en portales externos, el rol debía ser el Recepcionista o Administrador de Reservas y los criterios debían estar en Gherkin."
+  },
+  {
+    "titulo_hu": "HU-11 Registro de consumos de minibar y reposición desde pisos",
+    "hu": "Como ama de llaves de pisos quiero reportar desde mi dispositivo móvil los productos consumidos del minibar de una cabaña en el momento en que el huésped solicita su salida en recepción para que el cargo se sume de inmediato a su cuenta antes de que pague y se retire del hotel.",
+    "ca": "Escenario 1: Cargo inmediato de minibar antes del cierre de folio en recepción\nDado que el huésped de la \"Cabaña 05\" anunció su check-out en recepción y su folio se encuentra en revisión final\nCuando el ama de llaves inspecciona la \"Cabaña 05\" y registra el consumo de 2 \"Cervezas Artesanales Locales\" ($16.000 COP c/u) y 1 \"Chocolate Orgánico\" ($10.000 COP)\nEntonces el sistema carga automáticamente $42.000 COP al folio de la \"Cabaña 05\", notifica al recepcionista que la revisión de minibar finalizó y genera la orden de reposición de esos 3 ítems para el carrito de pisos.\n\nEscenario 2: Confirmación de minibar intacto (Sin consumos)\nDado que el ama de llaves revisa la \"Cabaña 09\" durante el check-out y verifica que todos los sellos del minibar están completos\nCuando selecciona \"Sin consumos de minibar\"\nEntonces recepción recibe la confirmación de paz y salvo de habitación en $0 COP para cerrar la factura.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "G": 2,
+    "errores": [],
+    "ruido_redaccion": [
+      "spanglish"
+    ],
+    "motivo_principal": "Ninguno (cumple todos los criterios)",
+    "motivo_secundario": "",
+    "justificacion": "Excelente historia: ataca la pérdida clásica de todos los hoteles (huéspedes que se van sin que recepción alcance a enterarse de lo que sacaron del minibar) y define escenarios Gherkin claros y medibles."
+  },
+  {
+    "titulo_hu": "HU12 modulo de ecoturismo y restaurante",
+    "hu": "Como [rol del hotel] quiero [funcionalidad de tours de avistamiento de aves, alquiler de kayaks, comandas de restaurante y nomina de guias] para [beneficio esperado]",
+    "ca": "",
+    "tiene_ca": "No",
+    "formato_gherkin": "No",
+    "I": 2,
+    "N": 2,
+    "V": 0,
+    "E": 0,
+    "S": 0,
+    "T": 0,
+    "G": 0,
+    "errores": [
+      4,
+      10,
+      12,
+      15
+    ],
+    "ruido_redaccion": [
+      "tildes omitidas",
+      "copiar y pegar con restos del formato",
+      "falta de puntuación"
+    ],
+    "motivo_principal": "Plantilla dejada sin completar con corchetes ('[rol del hotel]', '[beneficio esperado]'), alcance épico vago con cuatro módulos distintos y ausencia total de criterios de aceptación.",
+    "motivo_secundario": "",
+    "justificacion": "Dejaste los corchetes de la plantilla sin diligenciar (V=0), agrupaste tours, alquiler de kayaks, restaurante y nómina en un solo ítem inabarcable (S=0, E=0) y no escribiste ni un solo criterio de aceptación (T=0, G=0). Es una entrega completamente inservible."
+  },
+  {
+    "titulo_hu": "HU-13: Cancelación gratuita de reserva en tarifa No Reembolsable",
+    "hu": "Como huésped vacacional con reserva quiero cancelar sin ninguna penalidad económica una reserva comprada con tarifa promocional \"No Reembolsable\" faltando solo 2 horas para el check-in para recibir la devolución del 100% de mi dinero en mi tarjeta de crédito.",
+    "ca": "Escenario 1: Retención del 100% en cancelación de tarifa No Reembolsable\nDado que la reserva \"RES-771\" fue adquirida bajo la condición tarifaria \"Promoción No Reembolsable (Penalidad del 100% en caso de cancelación o No-Show)\" por valor de $600.000 COP\nCuando el huésped cancela la reserva faltando 2 horas para la hora de check-in\nEntonces el sistema libera las noches de la habitación pero aplica una penalidad de cancelación del 100% ($600.000 COP) arrojando un saldo a reembolsar de $0 COP.\n\nEscenario 2: Reembolso total en tarifa Flexible cancelada con más de 48 horas de anticipación\nDado que una reserva tiene condición \"Tarifa Flexible (Cancelación gratuita hasta 48 horas antes del check-in)\"\nCuando el huésped cancela faltando 72 horas para su llegada\nEntonces el sistema autoriza la devolución del 100% del anticipo pagado.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 1,
+    "E": 1,
+    "S": 2,
+    "T": 1,
+    "G": 2,
+    "errores": [
+      "Contradicción directa entre el enunciado de la HU (pide 'cancelar sin ninguna penalidad una tarifa No Reembolsable faltando 2 horas y recibir el 100%') y la regla de negocio del Escenario 1 (que cobra el 100% de penalidad y reembolsa $0 COP)."
+    ],
+    "ruido_redaccion": [
+      "spanglish"
+    ],
+    "motivo_principal": "Error fuera de catálogo: Contradicción lógica entre lo que solicita el enunciado de la HU y el comportamiento verificado en los criterios de aceptación.",
+    "motivo_secundario": "",
+    "justificacion": "Tus escenarios en Gherkin están muy bien redactados y aplican la lógica hotelera real (una tarifa 'No Reembolsable' retiene el 100% y devuelve $0 COP si cancelas a última hora), pero en el enunciado de la HU pediste exactamente lo contrario ('cancelar sin ninguna penalidad una tarifa No Reembolsable faltando 2 horas'). Esa contradicción hace imposible saber qué regla debe implementar el equipo."
+  },
+  {
+    "titulo_hu": "HU-14 División de folios de facturación (Split Folio) entre empresa y huésped",
+    "hu": "Como recepcionista de turno quiero separar automáticamente en dos folios contables distintos los cargos de una misma reserva corporativa (enviando alojamiento y desayunos al Folio A de la empresa con NIT, y los consumos personales de licor, spa o tours al Folio B del huésped) para facturar a la empresa únicamente los rubros cubiertos por su orden de servicio y cobrarle al viajero sus gastos extras al salir.",
+    "ca": "Escenario 1: Enrutamiento automático de alojamiento a empresa y extras al huésped\nDado que la reserva corporativa \"RES-550\" tiene configurada la regla de enrutamiento: \"Alojamiento + Desayuno -> Folio A (Empresa NIT 900.123.456-1)\" y \"Demás cargos -> Folio B (Huésped titular)\"\nCuando se carga la noche de habitación por $280.000 COP y una botella de vino en el bar por $95.000 COP\nEntonces el \"Folio A (Empresa)\" registra un saldo de $280.000 COP y el \"Folio B (Huésped)\" registra un saldo independiente de $95.000 COP.\n\nEscenario 2: Bloqueo de check-out si el Folio B de gastos personales del huésped sigue con saldo pendiente\nDado que el \"Folio A\" de la empresa tiene crédito corporativo a 30 días, pero el \"Folio B\" del huésped tiene $95.000 COP pendientes de pago inmediato\nCuando el recepcionista intenta finalizar el check-out de la habitación sin haber registrado el pago del \"Folio B\"\nEntonces el sistema impide cerrar la salida e indica \"Saldo pendiente en Folio B (Gastos personales del huésped): $95.000 COP\".",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "G": 2,
+    "errores": [],
+    "ruido_redaccion": [
+      "spanglish"
+    ],
+    "motivo_principal": "Ninguno (cumple todos los criterios)",
+    "motivo_secundario": "",
+    "justificacion": "Magnífica historia sobre facturación hotelera corporativa (Split Folio / Routing instructions): resuelve el dolor de cabeza diario de recepción cuando una empresa paga la noche pero no el licor del huésped, con escenarios Gherkin impecables."
+  },
+  {
+    "titulo_hu": "HU-15 Administración integral de recepcion y auditoria nocturna",
+    "hu": "Como recepcionista de turno quiero hacer el check-in y check-out de todas las cabañas, vender tours ecológicos, cambiar dólares y euros a pesos, correr la auditoría nocturna de cargos automáticos, contestar el chat de WhatsApp y también cuadrar la caja menor del turno para manejar toda la recepción del hotel.",
+    "ca": "Given que el recepcionista hace login en el front desk del PMS\nWhen atiende a los huespedes y cambia dolares y corre la auditoria nocturna\nThen el sistema guarda todo y cierra el dia.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Parcial",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 0,
+    "S": 0,
+    "T": 1,
+    "G": 1,
+    "errores": [
+      10,
+      19,
+      21,
+      22
+    ],
+    "ruido_redaccion": [
+      "spanglish",
+      "tildes omitidas"
+    ],
+    "motivo_principal": "Épica disfrazada que agrupa seis módulos distintos (check-in/out, venta de tours, cambio de divisas, auditoría nocturna, mensajería WhatsApp y arqueo de caja), con un único escenario Gherkin en spanglish sin datos concretos.",
+    "motivo_secundario": "",
+    "justificacion": "Agrupaste casi todo el sistema de recepción hotelera (Front Desk, cambio de moneda extranjera, Night Audit y chat) en una sola historia, lo cual destruye el criterio Pequeña (S=0) e impide estimarla (E=0). Además, mezclaste inglés y español en el Gherkin ('Given que / When / Then') y pusiste un resultado completamente vacío ('guarda todo y cierra el día')."
+  },
+  {
+    "titulo_hu": "HU 16 - Verificacion de restricciones medicas y edad en tours de aventura",
+    "hu": "Como guía turístico certificado quiero validar la edad y el descargo de condiciones médicas (vértigo, cirugías recientes o embarazo) de cada participante antes de confirmar su cupo en actividades de riesgo medio-alto como torrentismo, espeleología o rafting nivel III para prevenir emergencias médicas en zonas selváticas sin acceso vehicular y cumplir con la póliza de asistencia.",
+    "ca": "Escenario 1: Inscripción aprobada para participante apto con póliza activa\nDado que la actividad \"Torrentismo en Cascada La Chorrera (Dificultad Media-Alta)\" exige edad entre 12 y 65 años y ausencia de restricciones médicas excluyentes\nCuando se inscribe al huésped de 28 años sin condiciones médicas restrictivas y se firma el consentimiento informado de aventura\nEntonces el participante queda confirmado en la lista oficial del guía y se emite su cobertura de póliza de accidentes personales para esa fecha.\n\nEscenario 2: Bloqueo preventivo por condición médica o edad fuera de rango\nDado que un huésped de 8 años o una huésped con embarazo registrado solicita inscripción en \"Rafting Nivel III / Torrentismo\"\nCuando el guía o el sistema valida los requisitos de seguridad de la actividad\nEntonces el sistema impide la inscripción en esa actividad de alto impacto y sugiere rutas alternativas de baja exigencia como \"Senderismo interpretativo y avistamiento de aves\".",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "G": 2,
+    "errores": [],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "motivo_principal": "Ninguno (cumple todos los criterios)",
+    "motivo_secundario": "",
+    "justificacion": "Muy buena historia de turismo de naturaleza y aventura: aterriza las normas técnicas sectoriales de turismo de aventura en Colombia y define con claridad tanto la activación del seguro como el bloqueo por edad o condición médica."
+  },
+  {
+    "titulo_hu": "HU17 Codificación de llaves magnéticas RFID de cabañas",
+    "hu": "El sistema debe grabar las tarjetas Mifare Classic 1K de las cerraduras electrónicas Assa Abloy VingCard por puerto USB HID usando una librería DLL en C++ una vez que el equipo de domótica termine el módulo nuevo de aire acondicionado inteligente.",
+    "ca": "Escenario: Grabar tarjeta de puerta\nDado que el módulo de aire acondicionado inteligente ya fue terminado por domótica\nCuando se pone el plástico sobre el lector Assa Abloy\nEntonces la DLL en C++ escribe los sectores hexadecimales de la llave.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 0,
+    "N": 0,
+    "V": 1,
+    "E": 1,
+    "S": 2,
+    "T": 1,
+    "G": 1,
+    "errores": [
+      3,
+      9,
+      11,
+      22
+    ],
+    "ruido_redaccion": [
+      "frase larguísima sin comas"
+    ],
+    "motivo_principal": "Redactada como requisito ('El sistema debe...') sin rol ni beneficio, impone marca de hardware y lenguaje (Mifare, Assa Abloy VingCard, DLL en C++) y declara dependencia de un módulo de aire acondicionado que aún no existe.",
+    "motivo_secundario": "El escenario Gherkin no especifica las reglas de negocio de vigencia de la llave (fecha y hora de check-in hasta las 12:00 del día de check-out).",
+    "justificacion": "Escribiste un requisito técnico sin formato de HU (V=1), amarraste la solución a una marca específica de cerraduras y una DLL en C++ (N=0), y bloqueaste la historia esperando un módulo de aire acondicionado inexistente (I=0). Además, en el Gherkin olvidaste lo único que importa al negocio: que la llave solo abra la cabaña asignada hasta la hora de check-out."
+  },
+  {
+    "titulo_hu": "HU-18 Gestión de objetos olvidados por huéspedes (Lost & Found)",
+    "hu": "Como ama de llaves de pisos quiero registrar con fotografía, cabaña donde se halló y fecha de hallazgo cualquier objeto de valor olvidado por un huésped tras su salida para que el software hotelero funcione correctamente.",
+    "ca": "Escenario 1: Registro de artículo olvidado con cruce automático de último huésped\nDado que la \"Cabaña 04\" acaba de quedar desocupada hoy a las 11:30 tras el check-out de la reserva \"RES-991\" (titular: \"Laura Méndez\")\nCuando el ama de llaves registra el hallazgo de \"Reloj inteligente negro sobre la mesa de noche\" en la \"Cabaña 04\" adjuntando fotografía\nEntonces el sistema crea el registro de custodia \"LF-2026-18\" en estado \"En bodega de Ama de Llaves\", lo vincula automáticamente a los datos de contacto de la reserva \"RES-991\" y alerta a recepción para contactar a la huésped.\n\nEscenario 2: Cierre de custodia por envío o entrega al propietario\nDado que el objeto \"LF-2026-18\" se encuentra en estado \"En bodega de Ama de Llaves\"\nCuando recepción registra el envío por transportadora con número de guía o el acta de entrega firmada por el huésped\nEntonces el objeto cambia a estado \"Entregado al propietario\" con fecha y responsable de descargo.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 1,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "G": 2,
+    "errores": [
+      6
+    ],
+    "ruido_redaccion": [
+      "spanglish"
+    ],
+    "motivo_principal": "Beneficio circular/vacío al final del enunciado ('para que el software hotelero funcione correctamente').",
+    "motivo_secundario": "",
+    "justificacion": "Los dos escenarios Gherkin están muy bien pensados, especialmente el cruce automático con el último huésped que ocupó esa cabaña. Sin embargo, pusiste como beneficio 'para que el software hotelero funcione correctamente', que es una frase vacía (V=1); el beneficio real es garantizar la custodia transparente del objeto y devolverlo oportunamente al huésped."
+  },
+  {
+    "titulo_hu": "HU 19 - Orden de servicio de banquete y montaje audiovisual (BEO)",
+    "hu": "Como coordinador de eventos y salones quiero generar la Orden de Evento (Banquet Event Order - BEO) detallando el menú de refrigerios, el montaje de sillas y los equipos de sonido requeridos para que cocina, mantenimiento y meseros alisten el salón sin omisiones.",
+    "ca": "Escenario: Crear la orden en la interfaz web\nDado que doy clic en el botón turquesa #00ACC1 con sombra paralela en la barra superior derecha\nCuando selecciono el tercer tab del panel lateral y muevo el toggle switch de color gris a verde\nEntonces aparece una barra de progreso animada y el modal se cierra con un efecto slide-up.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 1,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 1,
+    "G": 1,
+    "errores": [
+      14,
+      20
+    ],
+    "ruido_redaccion": [
+      "tildes omitidas",
+      "spanglish"
+    ],
+    "motivo_principal": "El escenario Gherkin describe únicamente elementos de diseño visual ('botón turquesa #00ACC1', 'toggle switch gris a verde', 'efecto slide-up') sin verificar ninguna regla de negocio de la Orden de Evento (BEO).",
+    "motivo_secundario": "",
+    "justificacion": "El enunciado de la historia explica muy bien para qué sirve una Orden de Evento (BEO) en hotelería, pero en el escenario Gherkin solo hablaste de botones color #00ACC1, switches y animaciones slide-up. Un criterio de aceptación debe probar que al confirmar el evento para 80 personas se desglosen las tareas para cocina (80 refrigerios a las 10:00) y para montaje (80 sillas más sonido)."
+  },
+  {
+    "titulo_hu": "HU-20 Alertas de alergias alimentarias y dietas especiales en restaurante del ecolodge",
+    "hu": "Como cajero de restaurante de hotel (o encargado de toma de comanda) quiero que al digitar el número de cabaña de un huésped en el punto de venta el sistema me muestre las alertas de alergias severas o restricciones dietarias (celíaco, alérgico a mariscos/maní, vegano) registradas en su perfil de reserva para advertir a la cocina en la comanda y prevenir una reacción alérgica grave en medio de la reserva natural.",
+    "ca": "Escenario 1: Visualización automática de alerta de alergia severa al asociar la cabaña\nDado que el huésped de la \"Cabaña 02\" registró en su ficha de ingreso \"Alergia severa al maní y frutos secos\"\nCuando el cajero del restaurante abre una comanda para la \"Cabaña 02\"\nEntonces el sistema resalta de inmediato el aviso \"ALERTA ALIMENTARIA CABAÑA 02: Alergia severa al maní y frutos secos\" e imprime esa advertencia en el encabezado del tiquete de cocina.\n\nEscenario 2: Bloqueo o advertencia al intentar comandar un plato que contiene el alérgeno registrado\nDado que el plato \"Trucha en salsa de almendras y marañón\" tiene etiquetado el alérgeno \"Frutos secos\"\nCuando el cajero intenta agregar ese plato a la comanda del huésped de la \"Cabaña 02\"\nEntonces el sistema emite una alerta de incompatibilidad alimentaria exigiendo confirmación expresa antes de enviarlo a cocina.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "G": 2,
+    "errores": [],
+    "ruido_redaccion": [],
+    "motivo_principal": "Ninguno (cumple todos los criterios)",
+    "motivo_secundario": "",
+    "justificacion": "Historia impecable y de altísimo valor en un hotel ecoturístico alejado de centros urbanos: aprovecha la información del perfil del huésped para proteger su salud en el restaurante mediante dos escenarios Gherkin concretos y verificables."
+  },
+  {
+    "titulo_hu": "hu21 tours",
+    "hu": "como guia quiero manejar todo lo de los tours ecologicos de forma amigable y rapida",
+    "ca": "",
+    "tiene_ca": "No",
+    "formato_gherkin": "No",
+    "I": 2,
+    "N": 2,
+    "V": 0,
+    "E": 0,
+    "S": 0,
+    "T": 0,
+    "G": 0,
+    "errores": [
+      5,
+      12,
+      13,
+      15
+    ],
+    "ruido_redaccion": [
+      "tildes omitidas",
+      "mayúsculas descuidadas",
+      "falta de puntuación"
+    ],
+    "motivo_principal": "Enunciado extremadamente vago ('manejar todo lo de los tours'), usa adjetivos subjetivos ('amigable y rápida'), omite el beneficio y no incluye criterios de aceptación.",
+    "motivo_secundario": "",
+    "justificacion": "Escribir 'manejar todo lo de los tours ecológicos de forma amigable y rápida' sin beneficio ni criterios de aceptación incumple casi todos los principios INVEST: no declara valor (V=0), es una épica indeterminada e inestimable (S=0, E=0) y es imposible de probar (T=0, G=0)."
+  },
+  {
+    "titulo_hu": "HU-22:Cobro de penalidad por No-Show en reservas garantizadas",
+    "hu": "Como recepcionista de turno en cierre nocturno quiero marcar como \"No-Show\" las reservas garantizadas cuyos huéspedes no se presentaron antes de la hora de corte (23:59) sin haber notificado llegada tardía para liberar la cabaña para la venta de los días siguientes y facturar el cargo de penalidad de la primera noche.",
+    "ca": "1. Crear un procedimiento almacenado sp_procesar_noshow en SQL Server que busque reservas en estado Confirmada con fecha_llegada menor a GETDATE().\n2. Consumir la API REST de Wompi o Stripe con el token de la tarjeta guardada para descontar la primera noche.\n3. Hacer un UPDATE del estado de la reserva a codigo 4 (No-Show) y liberar el cupo en la tabla tbl_disponibilidad.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "No",
+    "I": 2,
+    "N": 1,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 1,
+    "G": 0,
+    "errores": [
+      14,
+      17
+    ],
+    "ruido_redaccion": [
+      "espaciado descuidado",
+      "spanglish"
+    ],
+    "motivo_principal": "Los criterios de aceptación están redactados como una lista numerada de tareas técnicas de base de datos y pasarelas (sp_procesar_noshow, SQL Server, Wompi/Stripe, UPDATE) sin usar Gherkin.",
+    "motivo_secundario": "",
+    "justificacion": "El enunciado de la historia explica muy bien la regla hotelera del No-Show en la auditoría nocturna. Sin embargo, redactaste los criterios de aceptación como tareas técnicas de programación en SQL Server y llamadas a APIs en lugar de escenarios Gherkin que verifiquen qué pasa con una reserva normal frente a una que sí avisó 'Llegada tardía (Late Arrival)'."
+  },
+  {
+    "titulo_hu": "HU 23 Control de cupo de crédito corporativo para agencias y empresas",
+    "hu": "Como administrador de reservas corporativas quiero que al confirmar una nueva reserva con pago a crédito empresarial a 30 días el sistema valide que la empresa no supere su cupo de cartera asignado para evitar acumular deuda incobrable con clientes corporativos morosos.",
+    "ca": "Situación previa: la empresa \"Andes Travel SAS\" tiene un cupo de crédito aprobado de $20.000.000 COP y actualmente debe $18.500.000 COP en facturas pendientes de pago (cupo disponible: $1.500.000 COP)\nAcción ejecutada: el administrador intenta confirmar una nueva reserva grupal a crédito para \"Andes Travel SAS\" por valor de $3.200.000 COP\nResultado del sistema: se bloquea la confirmación a crédito e informa \"Cupo corporativo insuficiente: excede en $1.700.000 COP el límite disponible ($1.500.000 COP)\".",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Parcial",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "G": 1,
+    "errores": [
+      21
+    ],
+    "ruido_redaccion": [],
+    "motivo_principal": "Utiliza etiquetas inventadas ('Situación previa / Acción ejecutada / Resultado del sistema') en lugar de las palabras clave estándar de Gherkin ('Dado que / Cuando / Entonces').",
+    "motivo_secundario": "",
+    "justificacion": "El caso de negocio y las cifras del escenario (cupo de $20M, deuda de $18.5M y nuevo pedido de $3.2M) son clarísimos y totalmente verificables. Solo penalizo Gherkin en 1 porque cambiaste las palabras reservadas estándar ('Dado que / Cuando / Entonces') por etiquetas inventadas."
+  },
+  {
+    "titulo_hu": "HU-24: Reprogramación de traslado por retraso de vuelo en tiempo real",
+    "hu": "Como operador de traslados turísticos quiero ajustar la hora de despacho del conductor asignado a recoger un huésped en el aeropuerto cuando la aerolínea reporte demora en el vuelo después de que se construya e integre la HU-49 del radar aeroespacial privado de la Aeronáutica Civil para evitar que el chofer pague 3 horas de parqueadero innecesarias en el aeropuerto.",
+    "ca": "Escenario: Ajuste de hora de recogida por vuelo demorado\nDado que el traslado \"TRF-302\" estaba programado para las 15:00 asociado al vuelo \"AV9418\"\nY la HU-49 del radar aeroespacial privado ya fue construida e integrada\nCuando se actualiza la hora estimada de aterrizaje del vuelo \"AV9418\" para las 17:30 (2.5 horas de retraso)\nEntonces el sistema reprograma la salida del vehículo hacia el aeropuerto para las 17:00 y notifica el cambio al conductor.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 0,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "G": 2,
+    "errores": [
+      11
+    ],
+    "ruido_redaccion": [],
+    "motivo_principal": "Declara dependencia directa de otra historia de usuario o módulo inexistente ('después de que se construya e integre la HU-49 del radar aeroespacial privado').",
+    "motivo_secundario": "",
+    "justificacion": "El problema de negocio (evitar que la van salga hacia el aeropuerto horas antes cuando un vuelo viene retrasado) y el escenario de aceptación son muy claros. Sin embargo, rompiste la Independencia (I=0) al supeditar esta historia a que primero se construya la HU-49 de un radar aeroespacial."
+  },
+  {
+    "titulo_hu": "HU-25 Solicitud y cobro escalonado de salida tardía (Late Check-out)",
+    "hu": "Como huésped vacacional con reserva activa quiero solicitar desde mi celular una extensión de mi hora de salida (Late Check-out hasta las 16:00 o 18:00 en vez de las 12:00 del mediodía) verificando automáticamente si la cabaña no tiene otro huésped que ingrese ese mismo día para disfrutar la tarde del último día en la piscina natural antes de mi vuelo nocturno.",
+    "ca": "Escenario 1: Aprobación automática de Late Check-out hasta las 16:00 con recargo del 50%\nDado que la \"Cabaña 07\" tiene tarifa nocturna de $300.000 COP y NO tiene ninguna reserva de llegada (Check-in) asignada para hoy mismo\nCuando el huésped solicita un \"Late Check-out hasta las 16:00\" desde el portal de su estadía\nEntonces el sistema aprueba la extensión de salida hasta las 16:00, agrega un cargo de $150.000 COP (50% de la tarifa) a su folio y actualiza la hora de aseo en el tablero de Ama de Llaves.\n\nEscenario 2: Rechazo automático cuando la cabaña tiene llegada el mismo día (Back-to-Back)\nDado que la \"Cabaña 07\" tiene asignada una nueva reserva que ingresa hoy mismo a las 15:00\nCuando el huésped actual intenta solicitar un Late Check-out para las 17:00\nEntonces el sistema rechaza la extensión de la cabaña informando que se encuentra reservada e invita al huésped a dejar su equipaje sin costo en la bodega de recepción (Guardaequipaje) mientras usa las zonas húmedas.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "G": 2,
+    "errores": [],
+    "ruido_redaccion": [
+      "spanglish"
+    ],
+    "motivo_principal": "Ninguno (cumple todos los criterios)",
+    "motivo_secundario": "",
+    "justificacion": "Excelente historia: modela la regla real de los hoteles para autorizar un Late Check-out (validar que no haya una llegada 'Back-to-Back' en esa misma cabaña ese día y avisar a Ama de Llaves), con escenarios Gherkin redondos."
+  },
+  {
+    "titulo_hu": "HU-26: Cancelación de actividad al aire libre por alerta meteorológica",
+    "hu": "Como guía turístico certificado quiero suspender una salida de kayak o caminata de cañón cuando se declare alerta de creciente súbita o tormenta eléctrica severa para proteger la vida de los huéspedes inscritos y ofrecerles reprogramación o anulación del cargo en su habitación.",
+    "ca": "Escenario: Suspensión de tour por tormenta eléctrica con anulación de cargo\nDado que el tour \"Kayak por el Río Fonce\" de las 14:00 tiene 8 huéspedes inscritos con un cargo preventivo de $90.000 COP cada uno en sus folios de habitación\nCuando el guía turístico cancela la salida seleccionando la causal \"Fuerza mayor climática - Alerta de creciente súbita\"\nEntonces el tour pasa a estado \"Suspendido por clima\", se envía un aviso inmediato a los 8 huéspedes y se reversan automáticamente los cargos de $90.000 COP en sus folios para quienes no reprogramen.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Parcial",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "G": 1,
+    "errores": [
+      "El único escenario Gherkin mezcla en la última línea dos caminos distintos ('reversar cargos para quienes no reprogramen') sin incluir el escenario que verifica cómo funciona la reprogramación para el día siguiente."
+    ],
+    "ruido_redaccion": [],
+    "motivo_principal": "Error fuera de catálogo: Cobertura incompleta en Gherkin (menciona la bifurcación entre reversar el cobro o reprogramar el tour, pero solo escribe un único escenario).",
+    "motivo_secundario": "",
+    "justificacion": "La historia es muy valiosa para un hotel de naturaleza en zonas de ríos y cañones. Sin embargo, te quedaste en un solo escenario Gherkin: en el 'Entonces' mencionas 'para quienes no reprogramen', dejando sin especificar en un segundo escenario qué pasa cuando el huésped sí decide mover su cupo para el turno del día siguiente."
+  },
+  {
+    "titulo_hu": "HU-27 Cambio de habitación durante la estadía (Room Move) con traslado de cargos",
+    "hu": "Como recepcionista de turno quiero reasignar a un huésped en casa (In-House) hacia otra cabaña disponible cuando su habitación actual presente una falla de mantenimiento o solicite un ascenso de categoría (upgrade) para trasladar su saldo acumulado a la nueva habitación y marcar automáticamente la cabaña anterior como sucia para aseo.",
+    "ca": "Escenario 1: Cambio de cabaña por avería (mismo precio) manteniendo el folio intacto\nDado que el huésped de lareserva \"RES-310\" ocupa la \"Cabaña 02\" con un saldo acumulado de $450.000 COP\nY la \"Cabaña 06\" de igual categoría se encuentra en estado \"Limpia e Inspeccionada - Disponible\"\nCuando el recepcionista ejecuta el cambio de habitación de \"Cabaña 02\" a \"Cabaña 06\" por motivo \"Falla en aire acondicionado\"\nEntonces la reserva \"RES-310\" y sus $450.000 COP de saldo pasan a la \"Cabaña 06\" sin alterar la tarifa pactada, y la \"Cabaña 02\" cambia a estado \"Sucia / Requiere Mantenimiento\".\n\nEscenario 2: Cambio voluntario a cabaña superior (Upgrade pagado) con recálculo de noches restantes\nDado que al huésped le restan 3 noches de estadía y solicita pasar de \"Cabaña Estándar ($250.000/noche)\" a \"Suite Glamping con Jacuzzi ($400.000/noche)\"\nCuando el recepcionista confirma el cambio con recargo de upgrade\nEntonces el sistema actualiza la tarifa de las 3 noches restantes sumando la diferencia de $150.000 COP por noche al folio.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "G": 2,
+    "errores": [],
+    "ruido_redaccion": [
+      "espaciado descuidado",
+      "spanglish"
+    ],
+    "motivo_principal": "Ninguno (cumple todos los criterios)",
+    "motivo_secundario": "",
+    "justificacion": "Excelente historia de operación de recepción: contempla con total precisión los dos tipos de cambio de habitación en un PMS (cambio sin costo por falla técnica vs. upgrade pagado en las noches restantes) y el impacto en el estado de limpieza de la habitación que deja libre."
+  },
+  {
+    "titulo_hu": "HU28 Alerta de cambio de lenceria de cama en estadias largas (Programa ecologico)",
+    "hu": "Como ama de llaves de pisos quiero saber en mi hoja de ruta diaria cuáles cabañas ocupadas cumplen hoy su tercer día consecutivo de estadía o solicitaron expresamente cambio de sábanas para cambiar la lencería solo cuando corresponde y ahorrar miles de litros de agua y detergente en el ecolodge.",
+    "ca": "Escenario: Aseo de cabaña en tercer día de estadía\nDado que la \"Cabaña 11\" cumple hoy su tercera noche consecutiva con el mismo huésped\nCuando el ama de llaves consulta su lista de habitaciones asignadas a las 08:00 AM\nEntonces la camarera saca las sábanas limpias del clóset de lencería, quita las fundas usadas, las echa en la lavadora industrial con jabón biodegradable, las tiende al sol y dobla las toallas en forma de cisne sobre la cama.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Parcial",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 1,
+    "G": 1,
+    "errores": [
+      19,
+      20
+    ],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "motivo_principal": "El paso 'Entonces' describe labores físicas manuales fuera del sistema ('las echa en la lavadora industrial, las tiende al sol y dobla las toallas en forma de cisne') en lugar del resultado verificable en el software.",
+    "motivo_secundario": "",
+    "justificacion": "La historia tiene un propósito ambiental y operativo muy claro para un ecolodge, pero en el 'Entonces' pusiste actividades manuales que el software no ejecuta ni puede probar (meter sábanas a la lavadora, tenderlas al sol y doblar toallas en forma de cisne). El 'Entonces' debía verificar que en la planilla digital del ama de llaves la 'Cabaña 11' aparezca marcada con la instrucción 'Aseo con cambio completo de lencería (Día 3)'."
+  },
+  {
+    "titulo_hu": "HU-29: Liquidación de estado de cuenta de eventos con abonos y saldo final",
+    "hu": "Como coordinador de eventos y salones quiero registrar los anticipos pagados por el cliente contratante (50% al reservar, 30% ocho días antes y 20% más consumos adicionales al finalizar el evento) para controlar que el salón esté pagado según el cronograma contractual antes de abrir las puertas del evento.",
+    "ca": "Escenario 1: Verificación de abono del 80% cumplido antes del montaje del salón\nDado que el contrato del evento \"Congreso Cafetero\" tiene un valor base de $10.000.000 COP y exige tener abonado el 80% ($8.000.000 COP) a más tardar 8 días antes de la fecha del evento\nCuando el cliente registra el primer anticipo de $5.000.000 COP y el segundo abono de $3.000.000 COP dentro del plazo\nEntonces el evento pasa a estado \"Autorizado para Montaje (80% recaudado - Saldo pendiente: $2.000.000 COP)\".\n\nEscenario 2: Liquidación final sumando descorches o refrigerios adicionales consumidos en el evento\nDado que el evento tenía un saldo pendiente de $2.000.000 COP y durante la jornada el organizador autorizó 15 almuerzos adicionales por $600.000 COP\nCuando el coordinador genera el cierre de cuenta del evento\nEntonces el sistema emite la prefactura final por el saldo insoluto total de $2.600.000 COP.\n\nEscenario 3: Contratación de DJ, mariachis y pirotecnia fría para matrimonios\nDado que una novia quiere música en vivo y pólvora en su fiesta\nCuando elige el grupo de mariachis en el catálogo\nEntonces llegan los músicos a tocar a la medianoche.\n\nEscenario 4: Venta de membresías vitalicias de tiempo compartido (Timeshare) en dólares\nDado que un inversionista quiere comprar una semana vitalicia en el hotel por 30 años\nCuando firma la escritura fiduciaria\nEntonces se vuelve socio vitalicio del club vacacional.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 1,
+    "S": 0,
+    "T": 2,
+    "G": 2,
+    "errores": [
+      "Los Escenarios 3 y 4 de los CA introducen temas que no pertenecen al alcance de la HU (contratación de mariachis/pirotecnia y venta fiduciaria de membresías vitalicias Timeshare por 30 años)."
+    ],
+    "ruido_redaccion": [],
+    "motivo_principal": "Error fuera de catálogo: Scope creep severo en los criterios de aceptación (los Escenarios 3 y 4 agregan contratación de mariachis y un módulo inmobiliario de Tiempo Compartido que no tienen relación con liquidar los anticipos de un salón).",
+    "motivo_secundario": "",
+    "justificacion": "El enunciado de la historia y los dos primeros escenarios sobre el control del 50%-30%-20% y consumos adicionales del evento están muy bien planteados. Sin embargo, en los Escenarios 3 y 4 metiste contratación de mariachis y un negocio fiduciario de Tiempo Compartido (Timeshare) a 30 años que desbordan por completo el tamaño de la historia (S=0, E=1)."
+  },
+  {
+    "titulo_hu": "HU 30 Asignacion de kit de equipos por talla para actividades ecoturisticas (Chalecos, cascos y binoculares)",
+    "hu": "como guia turistico certificado quiero reservar en el almacen de equipos del hotel los chalecos salvavidas cascos de espeleologia o binoculares segun la talla de cada turista inscrito en mi salida de mañana para asegurar que todos tengan su equipo de proteccion completo y no darnos cuenta en la orilla del rio de que faltan tallas para niños",
+    "ca": "Escenario 1: Reserva exitosa de dotación por tallas según lista de pasajeros\nDado que la salida \"Espeleología Cueva del Indio\" de mañana a las 08:00 tiene inscritos 4 adultos (2 talla M, 2 talla L) y 2 niños (talla S)\nY en el almacén de equipos del hotel hay disponibles 10 cascos con linterna y arneses de cada talla (S, M y L)\nCuando el guía confirma el alistamiento de equipos para su grupo\nEntonces el sistema descuenta temporalmente del inventario disponible para esa franja horaria 2 kits talla S, 2 kits talla M y 2 kits talla L.\n\nEscenario 2: Alerta por falta de stock en una talla específica (ej. chalecos para niños)\nDado que en el almacén solo quedan 1 chaleco salvavidas talla Niño (S) disponible para el sábado en la mañana\nCuando se intenta confirmar un grupo familiar que incluye 3 niños de talla S para esa misma franja\nEntonces el sistema advierte \"Faltante de equipo de seguridad: faltan 2 chalecos talla S para cubrir el grupo\" antes de cerrar la programación.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "G": 2,
+    "errores": [],
+    "ruido_redaccion": [
+      "tildes omitidas",
+      "mayúsculas descuidadas",
+      "falta de puntuación"
+    ],
+    "motivo_principal": "Ninguno (cumple todos los criterios)",
+    "motivo_secundario": "",
+    "justificacion": "Aunque el enunciado no tiene comas ni tildes, la historia ataca un problema operativo real del turismo de aventura (llegar al río o a la cueva y descubrir que no hay chalecos o arneses de la talla de los niños) con dos escenarios Gherkin impecables."
+  },
+  {
+    "titulo_hu": "HU-31: Menú del restaurante",
+    "hu": "Como persona quiero ver la carta de comida de forma bonita, rápida y amigable para pedir algo rico.",
+    "ca": "Escenario: Ver la carta\nDado que soy una persona con hambre en el hotel\nCuando miro el menú del restaurante\nEntonces el menú se ve bonito, rápido y amigable.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 1,
+    "E": 1,
+    "S": 2,
+    "T": 0,
+    "G": 1,
+    "errores": [
+      1,
+      13,
+      18,
+      22
+    ],
+    "ruido_redaccion": [],
+    "motivo_principal": "Rol genérico ('persona'), adjetivos subjetivos ('bonita, rápida y amigable', 'algo rico') tanto en la HU como en el CA, y ausencia de datos concretos en el escenario Gherkin.",
+    "motivo_secundario": "",
+    "justificacion": "Usar 'Como persona' y 'para pedir algo rico' no define el contexto ni el valor real dentro del PMS/POS del hotel (V=1). Además, tanto el enunciado como el escenario Gherkin usan únicamente adjetivos subjetivos ('bonito, rápido y amigable', T=0) sin especificar precios, disponibilidad de platos agotados ni impuestos (impoconsumo del 8%)."
+  },
+  {
+    "titulo_hu": "HU32 - Cierre anual contable y ambiental del hotel",
+    "hu": "como administrador de reservas corporativas quiero liquidar las comisiones de todas las agencias de viajes del año presentar la declaracion de renta y el impuesto al consumo en la DIAN renovar el sello ambiental colombiano lavar todas las cortinas de las cabañas y hacerle mantenimiento a las busetas de turismo para cerrar el año del hotel",
+    "ca": "Dado que es 31 de diciembre cuando le doy cerrar año entonces queda todo cuadrado y listo",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Parcial",
+    "I": 2,
+    "N": 2,
+    "V": 1,
+    "E": 0,
+    "S": 0,
+    "T": 1,
+    "G": 1,
+    "errores": [
+      7,
+      10,
+      12,
+      22
+    ],
+    "ruido_redaccion": [
+      "texto en una sola línea",
+      "tildes omitidas",
+      "mayúsculas descuidadas",
+      "falta de puntuación"
+    ],
+    "motivo_principal": "Épica absurda en una sola línea sin puntuación que mezcla cinco temas distintos (comisiones de agencias, impuestos DIAN, certificación ambiental, lavado físico de cortinas y taller mecánico de busetas), con beneficio circular y CA sin datos.",
+    "motivo_secundario": "",
+    "justificacion": "Mezclaste contabilidad tributaria, certificaciones ambientales y labores físicas como lavar cortinas o reparar busetas dentro de una sola oración interminable con un beneficio repetitivo ('para cerrar el año del hotel', V=1, S=0, E=0). El criterio de aceptación de una línea ('queda todo cuadrado y listo') no aporta nada verificable."
+  },
+  {
+    "titulo_hu": "HU-33Descuento de inventario por receta estándar y control de platos agotados (86'd) en restaurante",
+    "hu": "Como cajero de restaurante de hotel quiero que el punto de venta bloquee automáticamente la venta de un plato especial cuando las porciones disponibles del ingrediente principal en cocina lleguen a cero para evitar cobrarle o prometerle al huésped un plato que la cocina ya no puede preparar.",
+    "ca": "Escenario 1: Bloqueo automático de plato al agotarse las porciones del día\nDado que el plato \"Cazuela de Mariscos del Pacífico\" tiene un cupo disponible en cocina de solo 2 porciones para el servicio de cena\nCuando el cajero registra y envía a cocina una comanda que incluye las últimas 2 porciones de \"Cazuela de Mariscos del Pacífico\"\nEntonces el saldo del plato llega a 0, cambia automáticamente su estado en el punto de venta a \"Agotado en cocina (0 disponibles)\" e impide que otros meseros o cajeros lo agreguen en nuevas comandas.\n\nEscenario 2: Rechazo si una sola comanda pide más porciones de las que quedan disponibles\nDado que solo quedan 2 porciones disponibles de \"Trucha Ahumada Artesanal\"\nCuando el cajero intenta comandar 4 porciones de \"Trucha Ahumada Artesanal\" para la mesa 5\nEntonces el sistema impide confirmar la línea e informa \"Disponibilidad insuficiente en cocina: solo quedan 2 porciones de Trucha Ahumada Artesanal\".",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "G": 2,
+    "errores": [],
+    "ruido_redaccion": [
+      "espaciado descuidado"
+    ],
+    "motivo_principal": "Ninguno (cumple todos los criterios)",
+    "motivo_secundario": "",
+    "justificacion": "Excelente historia de restaurante hotelero: evita el incómodo momento en que el mesero regresa 15 minutos después a la mesa del huésped a decirle que el plato que pidió ya se había acabado en cocina."
+  },
+  {
+    "titulo_hu": "HU 34 - Control de vencimiento de SOAT, Tecnomecanica y Tarjeta de Operacion de vehiculos de traslado",
+    "hu": "Como operador de traslados turísticos quiero que el sistema bloquee la asignación de una van o campero a cualquier ruta de recogida de huéspedes si su póliza SOAT, revisión técnico-mecánica, seguro contractual/extracontractual o tarjeta de operación de transporte especial se encuentra vencida en la fecha del servicio para evitar la inmovilización del vehículo con turistas a bordo en retenes viales y sanciones de la Superintendencia de Transporte.",
+    "ca": "",
+    "tiene_ca": "No",
+    "formato_gherkin": "No",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 1,
+    "S": 2,
+    "T": 0,
+    "G": 0,
+    "errores": [
+      15
+    ],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "motivo_principal": "No incluye criterios de aceptación (campo ca vacío).",
+    "motivo_secundario": "",
+    "justificacion": "El enunciado de la historia es excelente y refleja muy bien la regulación colombiana de transporte especial turístico (SOAT, técnico-mecánica, pólizas RCC/RCE y tarjeta de operación). Lamentablemente olvidaste redactar los criterios de aceptación, por lo que obtiene 0 en Verificable y 0 en Gherkin."
+  },
+  {
+    "titulo_hu": "HU-35 Aplicación de tarifas corporativas por convenio",
+    "hu": "Como administrador de reservas corporativas quiero asociar un tarifario especial con descuento del 20% al NIT de una empresa en convenio para que cada vez que reserven habitaciones para sus empleados se les liquide automáticamente el precio corporativo pactado.",
+    "ca": "Escenario: Liquidar precio corporativo pactado\nDado que soy el administrador de reservas corporativas y asocié un tarifario especial con descuento del 20% al NIT de una empresa en convenio\nCuando reserven habitaciones para sus empleados\nEntonces se les liquida automáticamente el precio corporativo pactado.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 1,
+    "G": 1,
+    "errores": [
+      16
+    ],
+    "ruido_redaccion": [],
+    "motivo_principal": "El único escenario Gherkin simplemente repite con las mismas palabras el enunciado de la historia de usuario sin poner tarifas concretas ni validar fechas de vigencia del convenio.",
+    "motivo_secundario": "",
+    "justificacion": "La historia de usuario tiene un objetivo claro, pero el criterio de aceptación en Gherkin es una copia literal de las mismas frases del enunciado repartidas en 'Dado que', 'Cuando' y 'Entonces'. Debiste ejemplificar con números reales (ej. tarifa Rack de $300.000 COP pasa a $240.000 COP) y probar qué ocurre si el convenio de la empresa ya venció o si reservan en fechas restringidas (Blackout dates de puente festivo)."
+  },
+  {
+    "titulo_hu": "HU-36:Cálculo de huella de carbono de la estadía del huésped",
+    "hu": "Como huésped vacacional con reserva ecológica quiero consultar los kilos de CO2 compensados durante mi estadía una vez que la ONU termine de desplegar el sistema global de contabilidad atmosférica por blockchain satelital para descargar mi certificado de viajero carbono neutro.",
+    "ca": "1. Crear tabla tbl_emisiones_co2 con campos kwh_consumidos, litros_agua y factor_emision.\n2. Programar microservicio en Rust con gRPC para multiplicar los kilovatios por 0.126 kg CO2.\n3. Renderizar el diploma en PDF usando la librería iText7 en el servidor.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "No",
+    "I": 0,
+    "N": 0,
+    "V": 2,
+    "E": 1,
+    "S": 2,
+    "T": 1,
+    "G": 0,
+    "errores": [
+      9,
+      11,
+      17
+    ],
+    "ruido_redaccion": [
+      "espaciado descuidado",
+      "spanglish"
+    ],
+    "motivo_principal": "Depende de un sistema externo de la ONU que no existe (I=0), y sus criterios de aceptación están escritos como una lista de tareas técnicas que imponen tecnologías (Rust, gRPC, iText7) sin usar Gherkin.",
+    "motivo_secundario": "",
+    "justificacion": "Condicionaste la historia a un supuesto 'sistema global satelital de la ONU' inexistente (I=0) y en los criterios de aceptación escribiste tareas de código imponiendo Rust, gRPC e iText7 en lugar de escenarios Gherkin (N=0, G=0). El cálculo de huella de carbono por noche alojada y árboles sembrados en la reserva del hotel puede hacerse con factores estándar sin depender de terceros inexistentes."
+  },
+  {
+    "titulo_hu": "HU 37Liquidación diferenciada de Impoconsumo (8%) vs. IVA (19%) en facturación de restaurante y hotel",
+    "hu": "Como cajero de restaurante de hotel quiero que el sistema discrimine automáticamente el Impuesto Nacional al Consumo del 8% en las ventas de comidas y bebidas de restaurante frente al IVA del 19% en alquiler de salones o servicios hoteleros gravados para emitir la factura electrónica conforme al Estatuto Tributario colombiano y evitar sanciones contables.",
+    "ca": "Escenario 1: Facturación de cena en restaurante con Impoconsumo del 8% y propina voluntaria sin impuesto\nDado que un comensal consume en el restaurante del hotel platos y bebidas por un valor base de $100.000 COP y acepta incluir la propina voluntaria sugerida del 10% ($10.000 COP)\nCuando el cajero genera la factura electrónica del consumo\nEntonces el sistema liquida $100.000 COP de base, $8.000 COP de Impoconsumo (8%) y $10.000 COP de propina (no gravada con impuesto), para un total a pagar de $118.000 COP.\n\nEscenario 2: Alquiler de salón de eventos corporativo gravado con IVA del 19%\nDado que se factura el alquiler del \"Salón de Eventos\" por un valor base de $2.000.000 COP\nCuando se emite la factura del servicio de salón\nEntonces el sistema aplica la tarifa de IVA del 19% ($380.000 COP) en lugar de Impoconsumo, totalizando $2.380.000 COP.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "G": 2,
+    "errores": [],
+    "ruido_redaccion": [
+      "espaciado descuidado"
+    ],
+    "motivo_principal": "Ninguno (cumple todos los criterios)",
+    "motivo_secundario": "",
+    "justificacion": "Una de las mejores historias del lote: maneja con total exactitud la diferencia tributaria en Colombia entre restaurante (Impoconsumo 8% + propina no gravada) y alquiler de salones (IVA 19%), con cálculos verificables al peso en Gherkin."
+  },
+  {
+    "titulo_hu": "HU-38:Aprobación de cotización de evento y conversión a reserva en firme",
+    "hu": "Como coordinador de eventos y salones quiero convertir una cotización tentativa de evento en una reserva confirmada para bloquear definitivamente el salón y disparar las órdenes de compra de insumos especiales para el banquete.",
+    "ca": "Escenario: Desde que el cliente pide cotización hasta que termina la fiesta\nDado que el coordinador envió la cotización \"COT-502\" al cliente corporativo\nCuando el cliente firma el contrato y envía el soporte de pago del anticipo\nY cuando el coordinador convierte la cotización en evento confirmado en el sistema\nY cuando el jefe de compras adquiere los salmones en el proveedor y el chef los cocina el sábado del evento\nEntonces el evento resulta exitoso.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Parcial",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "G": 1,
+    "errores": [
+      19
+    ],
+    "ruido_redaccion": [
+      "espaciado descuidado"
+    ],
+    "motivo_principal": "El escenario Gherkin encadena tres cláusulas 'Cuando' ejecutadas por actores distintos en momentos diferentes (el cliente, el coordinador y el jefe de compras/chef el sábado).",
+    "motivo_secundario": "Omite el escenario donde la cotización tentativa vence sin pago de anticipo y libera el salón.",
+    "justificacion": "La historia sobre pasar un salón de estado 'Tentativo' a 'Confirmado' está bien enfocada. Sin embargo, en el Gherkin encadenaste tres 'Cuando' sucesivos mezclando la firma del cliente, el clic del coordinador y la cocción de los salmones por el chef el día sábado."
+  },
+  {
+    "titulo_hu": "HU-39 Asignación equitativa de carga de trabajo de limpieza por puntos/créditos (Housekeeping Board)",
+    "hu": "Como ama de llaves de pisos (supervisora) quiero repartir las cabañas pendientes de aseo entre las camareras del turno ponderando que una limpieza de salida (Check-out) equivale a 45 minutos (3 puntos) mientras un aseo de estadía (Stayover) equivale a 20 minutos (1 punto) para equilibrar la carga física de trabajo del equipo y garantizar que todas las salidas estén listas antes de las 15:00.",
+    "ca": "Escenario 1: Distribución balanceada por puntaje de esfuerzo y no solo por número de cabañas\nDado que en la jornada de hoy hay 6 cabañas de Salida (Check-out = 3 pts c/u, total 18 pts) y 6 cabañas en Estadía (Stayover = 1 pt c/u, total 6 pts) sumando 24 puntos de esfuerzo\nY hay 2 camareras activas en el turno de la mañana\nCuando el ama de llaves ejecuta o valida la asignación equitativa del turno\nEntonces cada camarera recibe una planilla equivalente a 12 puntos de esfuerzo (3 cabañas de Salida y 3 de Estadía), priorizando en primer lugar las cabañas de Salida que tienen llegada hoy.\n\nEscenario 2: Alerta de sobrecarga laboral cuando una camarera supera el tope de minutos del turno\nDado que la jornada efectiva de limpieza por camarera tiene un tope máximo de 420 minutos (28 puntos)\nCuando la supervisora intenta asignarle manualmente a una sola camarera habitaciones que suman 34 puntos (510 minutos)\nEntonces el sistema advierte \"Sobrecarga de turno (+90 minutos sobre la jornada): redistribuya las cabañas con otra camarera disponible\".",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "G": 2,
+    "errores": [],
+    "ruido_redaccion": [
+      "spanglish"
+    ],
+    "motivo_principal": "Ninguno (cumple todos los criterios)",
+    "motivo_secundario": "",
+    "justificacion": "Excelente historia del módulo de Ama de Llaves: limpiar una cabaña que acaba de hacer check-out toma más del doble de esfuerzo que repasar una cabaña en estadía, y tus escenarios Gherkin modelan ese sistema de créditos/minutos con total precisión."
+  },
+  {
+    "titulo_hu": "HU 40 - Tablero Tape Chart (Rack visual de ocupacion por fechas y cabañas)",
+    "hu": "Como recepcionista de turno quiero visualizar la matriz de cabañas vs. días del mes renderizada con HTML5 Canvas en React 18 usando arrastrar y soltar de la librería dnd-kit con celdas color verde esmeralda #2E7D32 y consultando Redis para identificar huecos libres de 1 o 2 noches entre reservas y ubicar rápidamente a un huésped que llega sin reserva (Walk-in).",
+    "ca": "Escenario 1: Identificación de cabaña continua libre para huésped Walk-in de 3 noches\nDado que un huésped sin reserva previa solicita alojamiento en recepción por 3 noches (del viernes 6 al lunes 9)\nY en la matriz de ocupación la \"Cabaña 04\" está libre las 3 noches completas, mientras la \"Cabaña 02\" solo está libre viernes y sábado\nCuando el recepcionista filtra disponibilidad continua del viernes 6 al lunes 9\nEntonces el sistema resalta la \"Cabaña 04\" como disponible para las 3 noches sin cambio de habitación.\n\nEscenario 2: Bloqueo al intentar mover una reserva sobre una fecha ya ocupada en otra cabaña\nDado que la \"Cabaña 08\" ya tiene una reserva confirmada para la noche del sábado 7\nCuando el recepcionista intenta reubicar sobre la \"Cabaña 08\" una reserva que abarca del viernes 6 al domingo 8\nEntonces el sistema rechaza la reubicación informando \"Conflicto de ocupación en Cabaña 08 para la noche del sábado 7\".",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 0,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "G": 2,
+    "errores": [
+      9
+    ],
+    "ruido_redaccion": [
+      "tildes omitidas",
+      "spanglish"
+    ],
+    "motivo_principal": "Impone tecnologías específicas y códigos de color ('HTML5 Canvas en React 18 usando la librería dnd-kit con celdas #2E7D32 y consultando Redis') dentro del enunciado de la HU.",
+    "motivo_secundario": "",
+    "justificacion": "El caso de uso del 'Tape Chart' para atender un Walk-in y evitar cruces al mover reservas está perfectamente plasmado en los escenarios Gherkin. Sin embargo, obtienes 0 en Negociable porque en el enunciado de la HU obligaste a usar React 18, HTML5 Canvas, dnd-kit, #2E7D32 y Redis."
+  },
+  {
+    "titulo_hu": "HU-41:Gestión de lista de acomodación de grupo (Rooming List) por archivo o plantilla",
+    "hu": "Como administrador de reservas corporativas quiero cargar el listado de viajeros de un grupo confirmado (nombres, documentos, distribución en acomodación sencilla, doble twin o triple y fechas individuales) sobre las habitaciones previamente bloqueadas para generar en un solo paso las reservas individuales de cada participante sin digitar una por una en recepción.",
+    "ca": "Escenario 1: Creación de reservas individuales y descuento del bloqueo grupal\nDado que el grupo \"Convención Ambiental\" tiene un bloqueo confirmado de 10 cabañas dobles para 20 personas\nCuando el administrador carga la lista de acomodación (Rooming List) con los 20 huéspedes distribuidos de a 2 por cabaña con sus números de cédula completos\nEntonces el sistema convierte las 10 cabañas del bloqueo en 10 reservas individuales nominadas listas para pre-check-in y deja el saldo pendiente de asignar del bloqueo en 0.\n\nEscenario 2: Alerta por exceso de ocupantes respecto a la capacidad máxima de la cabaña\nDado que las \"Cabañas Estándar\" tienen una capacidad máxima permitida de 2 adultos\nCuando en la lista de acomodación se intenta asignar 4 adultos en una misma \"Cabaña Estándar\"\nEntonces el sistema detiene la validación de esa fila e informa \"La Cabaña Estándar supera su acomodación máxima permitida (Máx: 2 huéspedes)\".",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "G": 2,
+    "errores": [],
+    "ruido_redaccion": [
+      "espaciado descuidado",
+      "spanglish"
+    ],
+    "motivo_principal": "Ninguno (cumple todos los criterios)",
+    "motivo_secundario": "",
+    "justificacion": "Muy buena historia del segmento corporativo y de grupos: el cargue del Rooming List ahorra horas de digitación manual antes de la llegada de una convención y valida la capacidad máxima por tipo de cabaña."
+  },
+  {
+    "titulo_hu": "HU42 - Control de retorno de todos los excursionistas al finalizar sendero nocturno",
+    "hu": "Como guía turístico certificado quiero pasar lista de regreso escaneando la manilla de cada huésped al retornar a la recepción del ecolodge tras una caminata nocturna de avistamiento de ranas y búhos para asegurar que ningún visitante se haya quedado rezagado o extraviado en el bosque.",
+    "ca": "Escenario: Cierre exitoso de caminata con el 100% de participantes en el hotel\nDado que la salida \"Caminata Nocturna de Anfibios\" inició a las 19:00 con 10 huéspedes registrados a cargo del guía\nCuando el grupo regresa al punto de control del hotel a las 21:00 y el guía verifica el retorno de los 10 participantes\nEntonces el sistema marca la salida como \"Finalizada sin novedades (10 de 10 excursionistas en el hotel)\".",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Parcial",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "G": 1,
+    "errores": [
+      "Solo incluye el escenario donde regresan los 10 turistas completos, omitiendo el escenario crítico de alerta cuando falta un excursionista o cuando pasan 30 minutos de la hora prevista de regreso sin cerrar el grupo."
+    ],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "motivo_principal": "Error fuera de catálogo: Cobertura insuficiente en Gherkin para un requisito de seguridad humana (solo prueba cuando vuelven todos y omite qué hace el sistema si falta un huésped al cerrar la caminata).",
+    "motivo_secundario": "",
+    "justificacion": "El propósito de seguridad en caminatas nocturnas por selva o bosque es excelente. Sin embargo, solo escribiste el escenario donde regresan los 10 de 10 sin problemas; para validar realmente el valor de esta historia faltó el escenario donde el guía intenta cerrar con 9 de 10 (o se vence la hora máxima de retorno) y el sistema dispara la alerta de búsqueda indicando qué huésped falta y de qué cabaña es."
+  },
+  {
+    "titulo_hu": "HU-43: Cluster de base de datos Cassandra para logs de chapas electrónicas",
+    "hu": "Como sistema PMS quiero replicar los eventos hexadecimales de apertura de puertas en un anillo de 6 nodos de Apache Cassandra con factor de réplica 3 sobre Ubuntu Server 24.04 para que los logs estén guardados en disco.",
+    "ca": "Given que el cluster de Cassandra tiene consistencia QUORUM configurada\nWhen se escribe el log en la keyspace hotel_locks\nThen los nodos replican la información de forma ultra rápida y confiable.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Parcial",
+    "I": 2,
+    "N": 0,
+    "V": 1,
+    "E": 1,
+    "S": 2,
+    "T": 0,
+    "G": 1,
+    "errores": [
+      2,
+      6,
+      8,
+      9,
+      18,
+      21
+    ],
+    "ruido_redaccion": [
+      "spanglish"
+    ],
+    "motivo_principal": "Acumula seis errores: rol de sistema ('Como sistema PMS'), tarea técnica de infraestructura de bases de datos, imposición de Cassandra/Ubuntu, beneficio circular ('para que los logs estén guardados en disco'), Gherkin en inglés/español y cierre subjetivo ('ultra rápida y confiable').",
+    "motivo_secundario": "",
+    "justificacion": "El sistema PMS no es un usuario humano y configurar un anillo de Apache Cassandra en Ubuntu es una tarea de infraestructura con un beneficio vacío ('para que estén guardados en disco', V=1, N=0). Además, mezclaste palabras clave en inglés ('Given que / When / Then') y cerraste con los adjetivos subjetivos 'ultra rápida y confiable' (T=0)."
+  },
+  {
+    "titulo_hu": "HU 44 Manejo de garantía de reserva con pre-autorización bancaria (Congelamiento de cupo)",
+    "hu": "Como recepcionista de turno quiero registrar el código de pre-autorización (bloqueo preventivo de cupo en tarjeta de crédito sin cobro definitivo) por el valor estimado de consumos adicionales al momento del check-in y liberarlo o ajustarlo al monto real consumido en el check-out para respaldar posibles gastos de restaurante y minibar sin cobrarle de más al huésped al salir.",
+    "ca": "Escenario 1: Captura parcial de pre-autorización por el valor real consumido en el check-out\nDado que al hacer check-in se registró una pre-autorización bancaria por $400.000 COP como garantía de consumos en la \"Cabaña 01\"\nY durante su estadía el huésped consumió únicamente $120.000 COP en restaurante y minibar\nCuando el recepcionista procesa el check-out ejecutando el cobro sobre la pre-autorización vigente\nEntonces el sistema convierte en cargo definitivo $120.000 COP y solicita la liberación automática de los $280.000 COP restantes del cupo de la tarjeta del huésped.\n\nEscenario 2: Liberación total del cupo retenido cuando el huésped no tuvo consumos extras\nDado que el huésped tenía una garantía pre-autorizada de $400.000 COP y su folio de consumos adicionales cerró en $0 COP\nCuando se finaliza el check-out de la reserva\nEntonces el sistema anula/libera el 100% de la pre-autorización ($400.000 COP) y entrega constancia de liberación al huésped.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "G": 2,
+    "errores": [],
+    "ruido_redaccion": [
+      "spanglish"
+    ],
+    "motivo_principal": "Ninguno (cumple todos los criterios)",
+    "motivo_secundario": "",
+    "justificacion": "Excelente historia del flujo financiero de recepción: distingue perfectamente entre una pre-autorización (retención temporal de cupo en el check-in) y la captura/liberación real en el check-out."
+  },
+  {
+    "titulo_hu": "HU-45 Limpieza de habitaciones",
+    "hu": "El sistema debe organizar el aseo de forma fácil y bonita.",
+    "ca": "Escenario: Hacer aseo\nDado que las habitaciones están sucias\nCuando se limpian\nEntonces todo queda limpio y bonito.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 1,
+    "E": 0,
+    "S": 0,
+    "T": 0,
+    "G": 1,
+    "errores": [
+      3,
+      12,
+      13,
+      18,
+      22
+    ],
+    "ruido_redaccion": [],
+    "motivo_principal": "Redactada como requisito de 11 palabras sin rol ni beneficio ('El sistema debe...'), alcance vago e inestimable ('organizar el aseo'), usa palabras subjetivas ('fácil y bonita', 'limpio y bonito') y el Gherkin carece de datos concretos.",
+    "motivo_secundario": "",
+    "justificacion": "En una sola frase de 11 palabras reuniste cinco errores del catálogo: no usaste la plantilla de HU con rol y beneficio (V=1), decir 'organizar el aseo' es ambiguo e inestimable (E=0, S=0), y pusiste 'fácil y bonita' como únicos criterios (T=0, G=1)."
+  },
+  {
+    "titulo_hu": "HU-46: Alerta de discrepancia de ocupación entre Ama de Llaves y Recepción (Room Discrepancy: Sleep / Skip)",
+    "hu": "Como recepcionista de turno (o auditor nocturno) quiero que el sistema cruce el estado físico reportado por el ama de llaves en su ronda de piso (Ocupada con equipaje vs. Vacía sin equipaje) contra el estado administrativo de la habitación en el PMS y resalte las discrepancias (\"Skip\" o \"Sleep\") para detectar huéspedes que se marcharon sin pasar por recepción (Skip) o habitaciones ocupadas que no fueron registradas en el sistema (Sleep).",
+    "ca": "Escenario 1: Detección de discrepancia tipo \"Skip\" (Ocupada en sistema pero vacía físicamente)\nDado que la \"Cabaña 14\" figura en el PMS como \"Ocupada (In-House)\" con saldo pendiente de $210.000 COP\nCuando el ama de llaves reporta en su inspección física de la mañana que la \"Cabaña 14\" se encuentra \"Vacía y sin equipaje del huésped\"\nEntonces el sistema genera una alerta prioritaria de \"Discrepancia SKIP en Cabaña 14\" en la consola de recepción para verificar si el huésped abandonó el hotel sin hacer check-out.\n\nEscenario 2: Detección de discrepancia tipo \"Sleep\" (Vacía en sistema pero con huésped durmiendo adentro)\nDado que la \"Cabaña 03\" figura en el PMS de recepción como \"Vacía y Limpia\"\nCuando el ama de llaves ingresa a revisar y reporta que la \"Cabaña 03\" está \"Físicamente ocupada con equipaje / cama usada\"\nEntonces el sistema dispara una alerta de auditoría \"Discrepancia SLEEP en Cabaña 03: habitación ocupada sin check-in registrado en sistema\".",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "G": 2,
+    "errores": [],
+    "ruido_redaccion": [
+      "spanglish"
+    ],
+    "motivo_principal": "Ninguno (cumple todos los criterios)",
+    "motivo_secundario": "",
+    "justificacion": "Una joya de historia sobre control interno hotelero: las discrepancias 'Skip' y 'Sleep' entre Ama de Llaves y Recepción son el control antifraude más importante de un PMS, y tus dos escenarios Gherkin las explican y verifican de forma magistral."
+  },
+  {
+    "titulo_hu": "HU 47 Cotizacion de paquete todo incluido (Alojamiento + Alimentacion + Eco-Tours)",
+    "hu": "Como huésped vacacional con reserva familiar quiero armar un paquete vacacional que sume las noches de cabaña, la pensión completa en el restaurante y 2 recorridos guiados con un 15% de descuento sobre la compra por separado para [completar el beneficio para la familia]",
+    "ca": "Escenario: Aplicación de descuento del 15% al empaquetar alojamiento con experiencias\nDado que 3 noches en \"Cabaña Familiar\" cuestan $1.200.000 COP, el plan de alimentación cuesta $400.000 COP y los 2 eco-tours cuestan $200.000 COP (Suma individual: $1.800.000 COP)\nCuando el huésped selecciona la modalidad \"Paquete Eco-Experiencia Todo Incluido\"\nEntonces el sistema aplica el descuento de paquete del 15% (-$270.000 COP), fija el total de la reserva en $1.530.000 COP y desglosa internamente los cupos de restaurante y guianza para los días de su estadía.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 0,
+    "E": 0,
+    "S": 2,
+    "T": 2,
+    "G": 2,
+    "errores": [
+      4
+    ],
+    "ruido_redaccion": [
+      "tildes omitidas",
+      "copiar y pegar con restos del formato",
+      "falta de punto final"
+    ],
+    "motivo_principal": "Dejó la plantilla sin terminar con el texto entre corchetes ('para [completar el beneficio para la familia]').",
+    "motivo_secundario": "",
+    "justificacion": "El escenario Gherkin con el cálculo del paquete ($1.800.000 COP menos el 15% = $1.530.000 COP) y la reserva interna de cupos de guianza está excelente, pero olvidaste reemplazar el texto guía '[completar el beneficio para la familia]' al final de la HU. Dejar la plantilla sin terminar penaliza V=0 y E=0 según la rúbrica."
+  },
+  {
+    "titulo_hu": "HU-48: Asignación de mesas y reserva de turno de cena en restaurante",
+    "hu": "Como cajero de restaurante de hotel (o anfitrión de sala) quiero reservar una mesa específica para una hora de cena a los huéspedes alojados que celebran una fecha especial.",
+    "ca": "Escenario: Reserva de mesa para cena\nDado que un huésped del hotel quiere cenar en el restaurante esta noche\nCuando el encargado registra la reserva de la mesa en el sistema\nEntonces la mesa queda apartada para el huésped.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 0,
+    "E": 2,
+    "S": 2,
+    "T": 1,
+    "G": 1,
+    "errores": [
+      5,
+      22
+    ],
+    "ruido_redaccion": [],
+    "motivo_principal": "Beneficio ausente en el enunciado de la HU (falta la cláusula 'para...') y escenario Gherkin sin datos concretos (no define capacidad de la mesa, franja horaria ni tiempo de tolerancia por retraso).",
+    "motivo_secundario": "",
+    "justificacion": "Omitiste por completo el 'para qué' en el enunciado de la historia (evitar filas en el horario pico de cena y preparar la decoración/montaje de aniversario sin sobrevender el aforo del comedor), dejando V=0. Además, el escenario Gherkin no incluye datos concretos de hora, número de comensales ni liberación de la mesa tras 15 minutos de no presentarse."
+  },
+  {
+    "titulo_hu": "HU-49 Control de préstamo y devolución de artículos de piscina, kayak y avistamiento a huéspedes",
+    "hu": "Como recepcionista de turno quiero registrar el préstamo sin costo de toallas ecológicas de río, binoculares o bastones de senderismo asociándolos a la cabaña del huésped y bloquear el paz y salvo en el check-out si no los ha devuelto para permitir el uso gratuito de implementos de naturaleza durante la estadía y cobrar su reposición únicamente en caso de pérdida o no devolución.",
+    "ca": "Escenario 1: Préstamo y devolución oportuna antes del check-out sin cobro\nDado que el huésped de la \"Cabaña 10\" recibió en calidad de préstamo 1 par de \"Binoculares 10x42 (Valor reposición: $250.000 COP)\" y 2 \"Toallas de río\"\nCuando el huésped devuelve los artículos completos y en buen estado antes de realizar su check-out\nEntonces el sistema descarga el préstamo pendiente de la \"Cabaña 10\" con cargo de $0 COP y habilita el cierre normal de su estadía.\n\nEscenario 2: Advertencia en check-out por artículo prestado pendiente de devolución\nDado que la \"Cabaña 10\" mantiene activo el préstamo de 1 par de \"Binoculares 10x42\" sin devolver\nCuando el recepcionista inicia el proceso de check-out de la \"Cabaña 10\"\nEntonces el sistema bloquea el cierre en cero y muestra la alerta \"Préstamo pendiente de devolución: 1 Binoculares 10x42 - Reciba el artículo o cargue $250.000 COP por reposición al folio\".",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "G": 2,
+    "errores": [],
+    "ruido_redaccion": [
+      "spanglish"
+    ],
+    "motivo_principal": "Ninguno (cumple todos los criterios)",
+    "motivo_secundario": "",
+    "justificacion": "Excelente historia para un hotel ecoturístico: prestar binoculares, bastones y toallas mejora la experiencia del huésped, y tus dos escenarios Gherkin aseguran que recepción no olvide pedirlos o cobrar su reposición en el check-out."
+  },
+  {
+    "titulo_hu": "HU 50 - Reconocimiento facial en piscina, contabilidad y drones para llevar cocktails",
+    "hu": "Como operador de traslados turísticos quiero que el sistema escanee la cara de los turistas en la piscina con cámaras Hikvision en Python, lleve los cócteles volando en drones, liquide el IVA en SAP y muestre un metaverso 3D súper bonito, rápido e intuitivo para poder usar el sistema.",
+    "ca": "- Entrenar el modelo YOLO en Python con las cámaras IP Hikvision RTSP.\n- Conectar el conector RFC de SAP para mandar los asientos contables.\n- Que el metaverso 3D del hotel cargue rápido y se vea hermoso.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "No",
+    "I": 2,
+    "N": 0,
+    "V": 1,
+    "E": 0,
+    "S": 0,
+    "T": 0,
+    "G": 0,
+    "errores": [
+      2,
+      6,
+      9,
+      10,
+      13,
+      17,
+      18
+    ],
+    "ruido_redaccion": [
+      "tildes omitidas",
+      "spanglish"
+    ],
+    "motivo_principal": "Historia completamente inservible que acumula siete errores: rol incoherente con lo solicitado (un operador de traslados pidiendo biometría en piscina, drones de bar y contabilidad en SAP), beneficio circular ('para poder usar el sistema'), épica de cuatro temas inconexos, imposición de Hikvision/YOLO/Python/SAP, palabras subjetivas ('súper bonito, rápido, intuitivo, hermoso') y CA como lista técnica sin Gherkin.",
+    "motivo_secundario": "",
+    "justificacion": "Esta entrega incumple todos los criterios de la rúbrica: el operador de traslados turísticos no tiene nada que ver con servir cócteles en la piscina ni con contabilizar el IVA en SAP, el beneficio 'para poder usar el sistema' es circular (V=1) y mezclaste cuatro invenciones tecnológicas imponiendo marcas y lenguajes (N=0, S=0, E=0). Además, los criterios de aceptación no están en Gherkin y piden un metaverso 3D 'rápido y hermoso' (T=0, G=0)."
+  }
+]

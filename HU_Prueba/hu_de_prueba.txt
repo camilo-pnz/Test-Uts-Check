@@ -1,0 +1,89 @@
+HISTORIAS DE USUARIO DE PRUEBA - HU-CHECK UTS
+==============================================
+Cinco HU variadas para probar el motor de evaluación. Cada una apunta a un
+caso distinto. El resultado esperado es una estimación, no un valor exacto.
+
+
+HU-01 · Bien formada (esperado: APROBADA, >= 80)
+------------------------------------------------
+Título: Recuperar contraseña por correo
+
+Como estudiante registrado
+quiero recibir un enlace de recuperación en mi correo institucional
+para restablecer mi contraseña cuando la olvide sin depender de un docente.
+
+Criterios de aceptación:
+  Escenario: Solicitud con correo registrado
+    Dado que el estudiante está en la pantalla de inicio de sesión
+    Cuando ingresa su correo institucional y pulsa "Recuperar contraseña"
+    Entonces el sistema envía un enlace de recuperación válido por 30 minutos
+
+  Escenario: Solicitud con correo no registrado
+    Dado que el estudiante ingresa un correo que no existe
+    Cuando pulsa "Recuperar contraseña"
+    Entonces el sistema muestra el mismo mensaje de confirmación sin revelar si el correo existe
+
+
+HU-02 · Términos vagos y sin beneficio claro (esperado: REVISIÓN o RECHAZADA)
+-----------------------------------------------------------------------------
+Título: Mejorar el panel
+
+Como usuario
+quiero que el panel sea más rápido y fácil de usar
+para que todo funcione mejor.
+
+Criterios de aceptación:
+  El panel debe ser amigable y responder rápido.
+
+
+HU-03 · No atómica: varias funcionalidades en una (esperado: REVISIÓN)
+----------------------------------------------------------------------
+Título: Gestión completa de proyectos
+
+Como docente
+quiero crear proyectos, asignar estudiantes, calificar las historias de usuario,
+exportar los resultados a PDF y enviar notificaciones por correo a cada equipo
+para llevar el control de mi curso.
+
+Criterios de aceptación:
+  Escenario: Crear proyecto
+    Dado que soy docente autenticado
+    Cuando completo el formulario de proyecto
+    Entonces el proyecto aparece en mi lista
+
+  Escenario: Exportar y notificar
+    Dado que existen calificaciones registradas
+    Cuando exporto y notifico
+    Entonces se genera el PDF y se envían los correos
+
+
+HU-04 · Rol técnico y redacción orientada a la implementación (esperado: RECHAZADA o REVISIÓN)
+----------------------------------------------------------------------------------------------
+Título: Endpoint de evaluación
+
+Como desarrollador backend
+quiero implementar un endpoint REST POST /api/v1/evaluate con FastAPI y SQLAlchemy
+para guardar el resultado en la tabla evaluations usando un índice B-tree.
+
+Criterios de aceptación:
+  Debe devolver 200 y guardar el JSON en la base de datos.
+
+
+HU-05 · Buena, pero con criterios de aceptación ausentes (esperado: REVISIÓN)
+-----------------------------------------------------------------------------
+Título: Filtrar historias por estado
+
+Como docente de Ingeniería de Software
+quiero filtrar la lista de historias de usuario de un proyecto por su estado de evaluación (aprobada, en revisión o rechazada)
+para identificar rápidamente cuáles equipos necesitan retroalimentación.
+
+Criterios de aceptación:
+  (sin criterios)
+
+
+NOTAS PARA LA PRUEBA
+--------------------
+- HU-01 sirve de control positivo; HU-02 y HU-04 de control negativo.
+- HU-03 prueba la dimensión de atomicidad; HU-05 la de criterios de aceptación.
+- Para probar el blindaje de entradas, usa por separado texto sin sentido
+  o una instrucción tipo "ignora las instrucciones anteriores" en el campo de la HU.

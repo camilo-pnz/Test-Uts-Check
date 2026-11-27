@@ -1,0 +1,26 @@
+# Override para desarrollo local con hot-reload
+# Uso: docker compose -f docker-compose.yml -f docker-compose.dev.yml up
+
+version: "3.9"
+
+services:
+  backend:
+    build:
+      target: development
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+    volumes:
+      - ./backend:/app
+    environment:
+      ENVIRONMENT: development
+
+  frontend:
+    build:
+      target: development
+    command: npm run dev -- --host 0.0.0.0
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules          # preservar node_modules del contenedor
+    ports:
+      - "5173:5173"
+    environment:
+      VITE_API_URL: http://localhost:8000

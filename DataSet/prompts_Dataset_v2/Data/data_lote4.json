@@ -1,0 +1,2142 @@
+[
+  {
+    "titulo_hu": "HU-51 Ingreso del auxiliar a la terminal portatil al iniciar turno",
+    "hu": "Como auxiliar de picking quiero ingresar a la terminal portatil con mi usuario y contraseña al iniciar el turno, para que las tareas de alistamiento que confirme queden registradas a mi nombre y no a nombre del compañero que la uso antes",
+    "ca": "Escenario 1: Ingreso exitoso\nDado que la terminal TP-07 no tiene ninguna sesion abierta y el auxiliar \"jperez\" esta programado en el turno de la mañana\nCuando ingresa el usuario \"jperez\" con su contraseña correcta\nEntonces la terminal muestra las tareas de alistamiento asignadas a \"jperez\" y cada tarea que confirme queda registrada con el usuario \"jperez\"\n\nEscenario 2: Contraseña incorrecta\nDado que la terminal TP-07 no tiene ninguna sesion abierta\nCuando se ingresa el usuario \"jperez\" con una contraseña incorrecta\nEntonces no se abre la sesion y se muestra el mensaje \"Usuario o contraseña incorrectos\"\n\nEscenario 3: Terminal con sesion de otro auxiliar\nDado que la terminal TP-07 tiene abierta la sesion de \"mgomez\"\nCuando \"jperez\" ingresa su usuario y contraseña correctos\nEntonces se cierra la sesion de \"mgomez\" y las tareas que se confirmen desde ese momento quedan a nombre de \"jperez\"",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "C": 2,
+    "G": 2,
+    "errores": [],
+    "evidencias": [],
+    "trampas": [
+      "'y' legitimo: 'usuario y contraseña' une dos sustantivos, no dos funcionalidades",
+      "Varios escenarios (exito, rechazo, sesion ajena) que cubren el mismo objetivo"
+    ],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "perfil_estudiante": "el juicioso que siguio al pie de la letra el ejemplo visto en clase",
+    "foco_lote": "claridad",
+    "hu_corregida": "",
+    "motivo_principal": "HU correcta: rol concreto, un solo objetivo, beneficio claro y escenarios verificables",
+    "motivo_secundario": "",
+    "justificacion": "Rol del dominio, objetivo unico y beneficio que se sigue de la funcionalidad. Los tres escenarios son casos del mismo objetivo con datos concretos, asi que no afectan S ni G. El 'y' de 'usuario y contraseña' no une funcionalidades."
+  },
+  {
+    "titulo_hu": "HU-52 Bloqueo de ubicaciones del rack en mantenimiento",
+    "hu": "Como jefe de bodega quiero poder bloquear las ubicaciones del rack que estan en mantenimiento y que mientras sigan asi no le aparezcan a ellos ni para guardar ni para sacar mercancia, para evitar que alguien suba una estiba a un nivel que esta sin vigas",
+    "ca": "Escenario 1: Ubicacion bloqueada no se sugiere para almacenar\nDado que la ubicacion R04-N3-P2 esta bloqueada por mantenimiento\nCuando un montacarguista pide ubicaciones disponibles para almacenar en el pasillo R04\nEntonces la ubicacion R04-N3-P2 no aparece en la lista\n\nEscenario 2: Ubicacion bloqueada no se usa para alistar\nDado que la ubicacion R04-N3-P2 esta bloqueada por mantenimiento y tiene 2 estibas de arroz de 25 kg\nCuando se generan las tareas de alistamiento del turno\nEntonces ninguna tarea de alistamiento toma mercancia de R04-N3-P2",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "C": 1,
+    "G": 2,
+    "errores": [
+      23
+    ],
+    "evidencias": [
+      {
+        "error": 23,
+        "donde": "hu",
+        "fragmento": "no le aparezcan a ellos",
+        "sutil": true
+      }
+    ],
+    "trampas": [],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "perfil_estudiante": "el que escribe como habla y da por hecho que lo entienden",
+    "foco_lote": "claridad",
+    "hu_corregida": "Como jefe de bodega quiero poder bloquear las ubicaciones del rack que estan en mantenimiento y que mientras sigan asi no les aparezcan a los montacarguistas ni a los auxiliares de picking ni para guardar ni para sacar mercancia, para evitar que alguien suba una estiba a un nivel que esta sin vigas",
+    "motivo_principal": "Referencia sin referente: 'ellos' no apunta a nadie mencionado en la HU",
+    "motivo_secundario": "",
+    "justificacion": "En la HU no se sabe quienes son 'ellos' (¿montacarguistas, auxiliares, el sistema de sugerencias?). Queda en 1 y no en 0 porque los escenarios dejan entrever que son montacarguistas y alistadores, y el resto del requisito es inequivoco."
+  },
+  {
+    "titulo_hu": "HU-53 Mercancia en cuarentena por calidad",
+    "hu": "Como analista de inventarios kiero manejar la mercancia en cuarentena para q no se despache producto que calidad todavia no ha liberado",
+    "ca": "Escenario: producto en cuarentena\nDado que el lote L-2291 de shampoo 400 ml esta en cuarentena\nCuando el coordinador de despacho intenta incluirlo en el pedido P-5520",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Parcial",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 1,
+    "S": 2,
+    "T": 1,
+    "C": 1,
+    "G": 1,
+    "errores": [
+      32,
+      60
+    ],
+    "evidencias": [
+      {
+        "error": 32,
+        "donde": "hu",
+        "fragmento": "kiero manejar la mercancia en cuarentena",
+        "sutil": true
+      },
+      {
+        "error": 60,
+        "donde": "ca",
+        "fragmento": "",
+        "sutil": false
+      }
+    ],
+    "trampas": [],
+    "ruido_redaccion": [
+      "tecleos abreviados (kiero, q)",
+      "tildes omitidas"
+    ],
+    "perfil_estudiante": "el que usa verbos comodin porque 'todo el mundo sabe que es manejar'",
+    "foco_lote": "claridad",
+    "hu_corregida": "Como analista de inventarios kiero marcar un lote como en cuarentena para q no se despache producto que calidad todavia no ha liberado",
+    "motivo_principal": "Verbo comodin 'manejar' sin operacion concreta",
+    "motivo_secundario": "Escenario sin 'Entonces': no dice que debe pasar",
+    "justificacion": "'Manejar' no dice si se marca, se traslada o se bloquea el lote, por eso C y E quedan en 1; el beneficio si orienta hacia el bloqueo, por eso no es 0. El escenario se corta en el 'Cuando' y no tiene resultado esperado, lo que deja T y G en 1."
+  },
+  {
+    "titulo_hu": "HU-54 Tiempo promedio de cargue por muelle",
+    "hu": "Como coordinador de transporte quiero consultar el tiempo promedio de cargue por muelle de los camiones de la transportadora contratada el mes pasado, para saber si esta cumpliendo los 45 minutos pactados en el contrato",
+    "ca": "Escenario 1: Promedio dentro de lo pactado\nDado que la transportadora TransAndes tiene 3 cargues registrados en el muelle 2 con duraciones de 40, 50 y 45 minutos\nCuando el coordinador consulta el tiempo promedio de cargue del muelle 2 para TransAndes\nEntonces el sistema muestra 45 minutos con el estado \"Dentro de lo pactado\"\n\nEscenario 2: Promedio por encima de lo pactado\nDado que TransAndes tiene 2 cargues en el muelle 4 con duraciones de 50 y 60 minutos\nCuando el coordinador consulta el tiempo promedio de cargue del muelle 4 para TransAndes\nEntonces el sistema muestra 55 minutos con el estado \"Fuera de lo pactado\"",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "C": 1,
+    "G": 2,
+    "errores": [
+      27
+    ],
+    "evidencias": [
+      {
+        "error": 27,
+        "donde": "hu",
+        "fragmento": "de los camiones de la transportadora contratada el mes pasado",
+        "sutil": true
+      }
+    ],
+    "trampas": [],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "perfil_estudiante": "el que se fija en los numeros pero no relee la frase completa",
+    "foco_lote": "claridad",
+    "hu_corregida": "Como coordinador de transporte quiero consultar el tiempo promedio de cargue por muelle, durante el mes pasado, de los camiones de la transportadora contratada, para saber si esta cumpliendo los 45 minutos pactados en el contrato",
+    "motivo_principal": "Frase con dos lecturas: no se sabe si 'el mes pasado' acota los cargues o la contratacion",
+    "motivo_secundario": "",
+    "justificacion": "Casi correcta: solo falla en que 'contratada el mes pasado' puede leerse como el periodo de los cargues o como la fecha del contrato, y los escenarios no lo resuelven. Es 1 y no 0 porque las dos lecturas son razonables y el resto del requisito se entiende sin dudas."
+  },
+  {
+    "titulo_hu": "HU-55 lo de las devoluciones a proveedores",
+    "hu": "como usuario necesito algo practico y moderno para lo de las devoluciones a los proveedores porque eso ahorita es un desorden",
+    "ca": "",
+    "tiene_ca": "No",
+    "formato_gherkin": "No",
+    "I": 2,
+    "N": 2,
+    "V": 1,
+    "E": 0,
+    "S": 0,
+    "T": 0,
+    "C": 0,
+    "G": 0,
+    "errores": [
+      34,
+      36,
+      1,
+      12,
+      15
+    ],
+    "evidencias": [
+      {
+        "error": 34,
+        "donde": "hu",
+        "fragmento": "algo practico y moderno",
+        "sutil": false
+      },
+      {
+        "error": 36,
+        "donde": "hu",
+        "fragmento": "lo de las devoluciones a los proveedores",
+        "sutil": false
+      },
+      {
+        "error": 1,
+        "donde": "hu",
+        "fragmento": "como usuario",
+        "sutil": false
+      },
+      {
+        "error": 12,
+        "donde": "hu",
+        "fragmento": "necesito algo practico y moderno para lo de las devoluciones",
+        "sutil": false
+      },
+      {
+        "error": 15,
+        "donde": "ca",
+        "fragmento": "",
+        "sutil": false
+      }
+    ],
+    "trampas": [],
+    "ruido_redaccion": [
+      "minusculas al inicio",
+      "tildes omitidas",
+      "registro oral (ahorita)"
+    ],
+    "perfil_estudiante": "el que escribe todo en una linea, como si mandara un audio",
+    "foco_lote": "claridad",
+    "hu_corregida": "como auxiliar de devoluciones a proveedor necesito registrar cada devolucion a un proveedor con el numero de la orden de compra, el producto, la cantidad y el motivo, para saber que se le ha devuelto a cada proveedor porque eso ahorita es un desorden",
+    "motivo_principal": "El nucleo de lo pedido es vago: 'algo practico y moderno'",
+    "motivo_secundario": "Epica sin conectores ('lo de las devoluciones'), rol generico y sin CA",
+    "justificacion": "Dos terminos vagos son el nucleo del pedido, por lo que C y T son 0, y 'lo de las devoluciones' abarca un proceso entero imposible de dimensionar (S y E en 0). El rol 'usuario' no dice quien devuelve; V queda en 1 y no en 0 porque al menos hay una razon de negocio (el desorden actual). Sin CA, G es 0."
+  },
+  {
+    "titulo_hu": "HU-56 Cambio de direccion antes de que el envio salga",
+    "hu": "Como agente de servicio al cliente quiero que se cambie la direccion de entrega de un envio cuando se solicite antes de que salga de la bodega, para no tener que llamar al conductor a pedirle que se desvie",
+    "ca": "Scenario: cambio antes del despacho\nGiven que la guia 7781-23 esta en estado \"En alistamiento\"\nCuando se registra la nueva direccion \"Cra 27 # 45-12, Bucaramanga\"\nThen la guia 7781-23 queda con la direccion \"Cra 27 # 45-12, Bucaramanga\"",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Parcial",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "C": 1,
+    "G": 1,
+    "errores": [
+      31,
+      21
+    ],
+    "evidencias": [
+      {
+        "error": 31,
+        "donde": "hu",
+        "fragmento": "quiero que se cambie la direccion de entrega de un envio cuando se solicite",
+        "sutil": true
+      },
+      {
+        "error": 21,
+        "donde": "ca",
+        "fragmento": "Given que la guia 7781-23",
+        "sutil": false
+      }
+    ],
+    "trampas": [],
+    "ruido_redaccion": [
+      "tildes omitidas",
+      "spanglish"
+    ],
+    "perfil_estudiante": "el que mezcla ingles porque asi lo vio en un tutorial",
+    "foco_lote": "claridad",
+    "hu_corregida": "Como agente de servicio al cliente quiero cambiar la direccion de entrega de un envio cuando el destinatario me lo solicite antes de que salga de la bodega, para no tener que llamar al conductor a pedirle que se desvie",
+    "motivo_principal": "Impersonal que oculta quien solicita y quien cambia la direccion",
+    "motivo_secundario": "Gherkin mezclado ingles-español",
+    "justificacion": "'Se cambie' y 'se solicite' no dicen si el que cambia es el agente o el sistema ni quien pide el cambio; C queda en 1 porque el objeto (direccion del envio) y el momento si estan claros. El escenario tiene datos verificables (T en 2) pero mezcla Scenario/Given/Then con 'Cuando', por eso G es 1."
+  },
+  {
+    "titulo_hu": "HU-57 Traslado de mercancia a la bodega de Giron",
+    "hu": "Como supervisor de bodega quiero crear la orden de traslado hacia la bodega de Giron con algunos productos y despues confirmar la recepcion del envio cuando llegue alla, para que el inventario de las dos sedes quede cuadrado",
+    "ca": "Escenario 1: Crear el traslado\nDado que la bodega principal tiene 50 cajas de aceite 1 L\nCuando el supervisor crea un traslado de 20 cajas de aceite 1 L hacia Giron\nEntonces se genera la orden TR-104 en estado \"En transito\" y la bodega principal queda con 30 cajas\n\nEscenario 2: Confirmar la llegada\nDado que existe la remision TR-104 con 20 cajas de aceite 1 L\nCuando el supervisor confirma en Giron que recibio las 20 cajas\nEntonces la remision TR-104 queda en estado \"Recibida\" y el inventario de Giron aumenta en 20 cajas",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 1,
+    "S": 1,
+    "T": 2,
+    "C": 1,
+    "G": 2,
+    "errores": [
+      28,
+      25,
+      38
+    ],
+    "evidencias": [
+      {
+        "error": 28,
+        "donde": "ca",
+        "fragmento": "Dado que existe la remision TR-104",
+        "sutil": true
+      },
+      {
+        "error": 25,
+        "donde": "hu",
+        "fragmento": "con algunos productos",
+        "sutil": false
+      },
+      {
+        "error": 38,
+        "donde": "hu",
+        "fragmento": "crear la orden de traslado hacia la bodega de Giron con algunos productos y despues confirmar la recepcion del envio",
+        "sutil": true
+      }
+    ],
+    "trampas": [],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "perfil_estudiante": "el que conoce cada area y usa el nombre que le da cada una",
+    "foco_lote": "claridad",
+    "hu_corregida": "Como supervisor de bodega quiero crear la orden de traslado hacia la bodega de Giron con los productos y cantidades que voy a enviar, para que el inventario de las dos sedes quede cuadrado",
+    "motivo_principal": "Vocabulario inconsistente: 'orden de traslado', 'envio' y 'remision' para lo mismo",
+    "motivo_secundario": "'algunos productos' impreciso y dos pasos separables (crear y confirmar recepcion)",
+    "justificacion": "El mismo documento aparece como orden de traslado, envio y remision, y 'algunos productos' no acota nada: C en 1 (no 0, porque el contexto permite deducir que es el mismo traslado) y E en 1. Crear el traslado y confirmar su llegada son pasos del mismo objetivo que se pueden entregar por separado, por eso S es 1."
+  },
+  {
+    "titulo_hu": "HU-58 Reingreso a bodega de paquetes no entregados",
+    "hu": "Como supervisor de recepcion quiero registrar el reingreso a bodega de los paquetes que el conductor no pudo entregar al cerrar su ruta, sin permitir reingresar una guia que ya figure como entregada, para que esos paquetes vuelvan a estar disponibles para despacharse al dia siguiente",
+    "ca": "Escenario 1: Reingreso de guia no entregada\nDado que el conductor de la ruta R-12 devuelve la guia 5530 en estado \"No entregada - destinatario ausente\"\nCuando el supervisor escanea la guia 5530 en el muelle de reingreso\nEntonces la guia 5530 pasa a estado \"En bodega\" y aparece disponible para la programacion del dia siguiente\n\nEscenario 2: Guia ya entregada\nDado que la guia 5531 figura como \"Entregada\"\nCuando el supervisor escanea la guia 5531 en el muelle de reingreso\nEntonces el sistema rechaza el reingreso y muestra \"La guia 5531 ya fue entregada\"",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "C": 2,
+    "G": 2,
+    "errores": [],
+    "evidencias": [],
+    "trampas": [
+      "Negacion simple y clara: 'sin permitir reingresar una guia que ya figure como entregada'",
+      "Pronombre con referente evidente: 'esos paquetes' remite a los paquetes no entregados de la misma frase"
+    ],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "perfil_estudiante": "el ordenado que relee todo antes de subirlo a la plataforma",
+    "foco_lote": "claridad",
+    "hu_corregida": "",
+    "motivo_principal": "HU correcta con restriccion clara y escenarios de exito y rechazo",
+    "motivo_secundario": "",
+    "justificacion": "La negacion es simple y se entiende a la primera, y 'esos paquetes' tiene el referente en la misma frase, asi que C se mantiene en 2. Los dos escenarios cubren el exito y el rechazo prometido con datos concretos."
+  },
+  {
+    "titulo_hu": "HU-59 Bloqueo de conductores con licencia vencida",
+    "hu": "Como coordinador de flota no quiero que se pueda dejar de bloquear a un conductor salvo cuando no tenga la licencia vencida, para no mandar a ruta a alguien a quien le inmovilicen el vehiculo en un reten",
+    "ca": "Escenario 1: Licencia vencida\nDado que el conductor Carlos Rueda tiene la licencia de conduccion vencida desde el 2026-10-30\nCuando el despachador intenta asignarlo a la ruta R-08 del 2026-11-11\nEntonces el sistema impide la asignacion y muestra \"Licencia vencida\"\n\nEscenario 2: Licencia vigente\nDado que la conductora Ana Pinto tiene la licencia vigente hasta el 2028-03-15\nCuando el despachador la asigna a la ruta R-08 del 2026-11-11\nEntonces la asignacion queda registrada",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "C": 0,
+    "G": 2,
+    "errores": [
+      24
+    ],
+    "evidencias": [
+      {
+        "error": 24,
+        "donde": "hu",
+        "fragmento": "no quiero que se pueda dejar de bloquear a un conductor salvo cuando no tenga la licencia vencida",
+        "sutil": false
+      }
+    ],
+    "trampas": [],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "perfil_estudiante": "el que redacta en negativo",
+    "foco_lote": "claridad",
+    "hu_corregida": "Como coordinador de flota quiero que el sistema impida asignar a ruta a un conductor que tenga la licencia vencida, para no mandar a ruta a alguien a quien le inmovilicen el vehiculo en un reten",
+    "motivo_principal": "Negacion multiple enredada en el enunciado",
+    "motivo_secundario": "",
+    "justificacion": "'No quiero que se pueda dejar de bloquear... salvo cuando no tenga' encadena cuatro negaciones y obliga a releer varias veces; ese es el caso de C = 0. Los escenarios si son claros y verificables, por eso T y G se mantienen en 2."
+  },
+  {
+    "titulo_hu": "HU-60 Asignacion de pedidos express a la ola de alistamiento",
+    "hu": "Como coordinador de alistamiento quiero que si el pedido es express pero entro despues de las 2 pm excepto cuando el cliente sea de cuenta empresarial o cuando la ola de la tarde ya este cerrada entonces pase a la primera ola del dia siguiente y si no que entre en la ola que este abierta para cumplir la promesa de entrega del mismo dia",
+    "ca": "Escenario: pedido express en la mañana\nDado que el pedido P-880 es express y entro a las 11:00\nCuando se arma la ola de las 12:00\nEntonces el pedido P-880 queda incluido en la ola de las 12:00",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 1,
+    "T": 2,
+    "C": 1,
+    "G": 1,
+    "errores": [
+      33,
+      58
+    ],
+    "evidencias": [
+      {
+        "error": 33,
+        "donde": "hu",
+        "fragmento": "si el pedido es express pero entro despues de las 2 pm excepto cuando el cliente sea de cuenta empresarial o cuando la ola de la tarde ya este cerrada",
+        "sutil": false
+      },
+      {
+        "error": 58,
+        "donde": "ca",
+        "fragmento": "Dado que el pedido P-880 es express y entro a las 11:00",
+        "sutil": true
+      }
+    ],
+    "trampas": [],
+    "ruido_redaccion": [
+      "frase larga sin comas",
+      "tildes omitidas"
+    ],
+    "perfil_estudiante": "el que escribe todo en una linea sin una sola coma",
+    "foco_lote": "claridad",
+    "hu_corregida": "Como coordinador de alistamiento quiero que los pedidos express se asignen a una ola segun estas reglas: los que entran antes de las 2 pm van a la ola que este abierta; los que entran despues de las 2 pm pasan a la primera ola del dia siguiente, salvo los de clientes de cuenta empresarial, que van a la ola abierta mientras la ola de la tarde no este cerrada, para cumplir la promesa de entrega del mismo dia",
+    "motivo_principal": "Condiciones encadenadas en una sola frase",
+    "motivo_secundario": "El unico escenario es el camino feliz; no prueba las excepciones",
+    "justificacion": "Las condiciones 'pero... excepto... o cuando... entonces... y si no' se pueden leer de mas de una forma y meten varias reglas en un objetivo: C y S en 1 (no 0, porque el objetivo de asignar pedidos express a olas si se identifica). El escenario solo prueba un pedido de la mañana y deja sin probar el paso al dia siguiente y la excepcion empresarial, por eso G es 1."
+  },
+  {
+    "titulo_hu": "HU-61 Cruce LPN contra ASN",
+    "hu": "Como [rol] quiero que el LPN cruce contra la ASN en el YMS antes del cut off para [beneficio]",
+    "ca": "",
+    "tiene_ca": "No",
+    "formato_gherkin": "No",
+    "I": 2,
+    "N": 0,
+    "V": 0,
+    "E": 0,
+    "S": 2,
+    "T": 0,
+    "C": 0,
+    "G": 0,
+    "errores": [
+      4,
+      30,
+      8,
+      15
+    ],
+    "evidencias": [
+      {
+        "error": 4,
+        "donde": "hu",
+        "fragmento": "Como [rol]",
+        "sutil": false
+      },
+      {
+        "error": 30,
+        "donde": "hu",
+        "fragmento": "el LPN cruce contra la ASN en el YMS",
+        "sutil": false
+      },
+      {
+        "error": 8,
+        "donde": "hu",
+        "fragmento": "quiero que el LPN cruce contra la ASN",
+        "sutil": true
+      },
+      {
+        "error": 15,
+        "donde": "ca",
+        "fragmento": "",
+        "sutil": false
+      }
+    ],
+    "trampas": [],
+    "ruido_redaccion": [
+      "spanglish (cut off)",
+      "restos de plantilla"
+    ],
+    "perfil_estudiante": "el que copio y pego del documento de la empresa de practica sin llenar la plantilla",
+    "foco_lote": "claridad",
+    "hu_corregida": "Como supervisor de recepcion quiero que al escanear la etiqueta (LPN) de cada estiba que llega el sistema verifique que esta incluida en el aviso de despacho (ASN) que mando el proveedor, antes de la hora de cierre de recepcion (cut off), para rechazar en el muelle las estibas que el proveedor no anuncio",
+    "motivo_principal": "Plantilla sin terminar: '[rol]' y '[beneficio]' sin llenar",
+    "motivo_secundario": "Siglas que impiden entender, tarea tecnica y sin CA",
+    "justificacion": "Inservible: deja '[rol]' y '[beneficio]' de la plantilla, lo que da V, E y C en 0, y las siglas LPN, ASN y YMS sin explicar ocultan lo que se pide. 'Que cruce contra' describe una operacion tecnica de integracion y no una necesidad, por eso N es 0. No tiene CA."
+  },
+  {
+    "titulo_hu": "HU-62 Franja horaria de entrega elegida por el cliente",
+    "hu": "Como cliente con cuenta registrada en la tienda quiero elegir una franja horaria de entrega de 2 horas entre las 8 am y las 6 pm, para estar en la casa cuando llegue el repartidor",
+    "ca": "- Las franjas disponibles son 8-10, 10-12, 12-2, 2-4 y 4-6 pm.\n- Si elijo una franja, el pedido se puede entregar en cualquier momento entre las 8 am y las 6 pm del dia elegido.\n- La franja elegida aparece en el correo de confirmacion del pedido.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "No",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 1,
+    "C": 0,
+    "G": 1,
+    "errores": [
+      26,
+      62
+    ],
+    "evidencias": [
+      {
+        "error": 26,
+        "donde": "ca",
+        "fragmento": "el pedido se puede entregar en cualquier momento entre las 8 am y las 6 pm del dia elegido",
+        "sutil": true
+      },
+      {
+        "error": 62,
+        "donde": "ca",
+        "fragmento": "- Las franjas disponibles son 8-10, 10-12, 12-2, 2-4 y 4-6 pm.",
+        "sutil": false
+      }
+    ],
+    "trampas": [
+      "Rol que suena generico pero esta acotado: 'cliente con cuenta registrada en la tienda'"
+    ],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "perfil_estudiante": "el que escribe los criterios de afan y no los relee contra la historia",
+    "foco_lote": "claridad",
+    "hu_corregida": "",
+    "motivo_principal": "Contradiccion: la HU promete una franja de 2 horas y un CA permite entregar en cualquier hora del dia",
+    "motivo_secundario": "CA en lista simple, sin Gherkin",
+    "justificacion": "El segundo criterio anula la franja que pide la historia, asi que C es 0 y T baja a 1 (los otros criterios si son comprobables). Los CA son una lista con datos, sin Gherkin, por eso G es 1. El rol esta acotado y no penaliza V."
+  },
+  {
+    "titulo_hu": "HU-63 Muestra aleatoria para auditoria de despacho",
+    "hu": "Como auditor de despachos quiero que me salga el 5 % al azar de cada turno para revisarlos antes de que se carguen al camion, y asi detectar errores de alistamiento antes de que lleguen al cliente",
+    "ca": "Escenario: muestra del turno\nDado que el turno de la mañana del 2026-11-12 tiene 200 pedidos alistados\nCuando el auditor solicita la muestra de ese turno\nEntonces el sistema le asigna 10 pedidos elegidos al azar y cada uno queda en estado \"En auditoria\"",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 1,
+    "S": 2,
+    "T": 2,
+    "C": 1,
+    "G": 2,
+    "errores": [
+      29
+    ],
+    "evidencias": [
+      {
+        "error": 29,
+        "donde": "hu",
+        "fragmento": "quiero que me salga el 5 % al azar de cada turno",
+        "sutil": true
+      }
+    ],
+    "trampas": [],
+    "ruido_redaccion": [
+      "tildes omitidas",
+      "registro oral (que me salga)"
+    ],
+    "perfil_estudiante": "el que da por hecho que el lector estuvo en la reunion con el cliente",
+    "foco_lote": "claridad",
+    "hu_corregida": "Como auditor de despachos quiero que me salga el 5 % de los pedidos alistados de cada turno, elegidos al azar, para revisarlos antes de que se carguen al camion, y asi detectar errores de alistamiento antes de que lleguen al cliente",
+    "motivo_principal": "Objeto omitido: '5 %' de que (pedidos, cajas, lineas)",
+    "motivo_secundario": "",
+    "justificacion": "Casi correcta: el enunciado no dice sobre que se calcula el 5 %, y no es lo mismo muestrear pedidos que cajas o lineas, por eso C y E quedan en 1. No es 0 porque el escenario sugiere que son pedidos y el resto de la historia es claro."
+  },
+  {
+    "titulo_hu": "HU-64 Insumos de empaque de la bodega",
+    "hu": "Como jefe de bodega quiero registrar, consultar, ajustar y dar de baja los insumos de empaque (cajas C3 y C5, stretch, cinta, esquineros) con su ROP por SKU y el consumo por OLA, y esto tiene que quedar listo antes del cierre de noviembre, para que no nos volvamos a quedar sin cajas en temporada",
+    "ca": "Escenario 1: Registrar un insumo\nDado que no existe el insumo \"Caja C5\"\nCuando el jefe de bodega registra \"Caja C5\" con 500 unidades y ROP de 150\nEntonces el insumo \"Caja C5\" queda creado con existencia de 500 unidades\n\nEscenario 2: Descontar el consumo de una ola\nDado que \"Caja C5\" tiene 500 unidades\nCuando se cierra la OLA 3, que uso 40 cajas C5\nEntonces la existencia de \"Caja C5\" queda en 460 unidades",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 1,
+    "V": 2,
+    "E": 2,
+    "S": 0,
+    "T": 2,
+    "C": 1,
+    "G": 2,
+    "errores": [
+      35,
+      30,
+      49
+    ],
+    "evidencias": [
+      {
+        "error": 35,
+        "donde": "hu",
+        "fragmento": "registrar, consultar, ajustar y dar de baja los insumos de empaque",
+        "sutil": false
+      },
+      {
+        "error": 30,
+        "donde": "hu",
+        "fragmento": "con su ROP por SKU y el consumo por OLA",
+        "sutil": true
+      },
+      {
+        "error": 49,
+        "donde": "hu",
+        "fragmento": "esto tiene que quedar listo antes del cierre de noviembre",
+        "sutil": false
+      }
+    ],
+    "trampas": [],
+    "ruido_redaccion": [
+      "siglas en mayusculas inconsistentes",
+      "tildes omitidas"
+    ],
+    "perfil_estudiante": "el que habla con las siglas del turno y le pone fecha a todo",
+    "foco_lote": "claridad",
+    "hu_corregida": "Como jefe de bodega quiero que el consumo de insumos de empaque (cajas C3 y C5, stretch, cinta, esquineros) de cada ola de alistamiento se descuente de su existencia, para que no nos volvamos a quedar sin cajas en temporada",
+    "motivo_principal": "Enumeracion de cuatro operaciones sobre los insumos",
+    "motivo_secundario": "Jerga (ROP, SKU, OLA) y plazo de entrega dentro de la HU",
+    "justificacion": "Registrar, consultar, ajustar y dar de baja son cuatro funcionalidades distintas: S = 0. 'ROP por SKU' y 'consumo por OLA' no se explican y quien no es del area no sabe que se calcula; C en 1 porque el tema general (insumos de empaque) si se entiende. Fijar 'antes del cierre de noviembre' es una decision de planeacion, por eso N es 1."
+  },
+  {
+    "titulo_hu": "HU-65 Canastas retornables en la visita al cliente",
+    "hu": "Como conductor de reparto quiero gestionar las canastas retornables de cada cliente registrando cuantas entrego llenas y cuantas recojo vacias en la misma visita, para que al cierre de ruta no me cobren canastas que si devolvi",
+    "ca": "Escenario 1: Entrega y recogida normal\nDado que el cliente \"Tienda La Esperanza\" tiene un saldo de 12 canastas en su poder\nCuando el conductor registra en la visita que entrego 5 canastas llenas y recogio 8 vacias\nEntonces el saldo del cliente queda en 9 canastas y el movimiento se guarda con la fecha y hora de la visita\n\nEscenario 2: Recoge mas de las que tiene el cliente\nDado que el cliente \"Tienda La Esperanza\" tiene un saldo de 3 canastas\nCuando el conductor registra que recogio 5 canastas vacias\nEntonces el sistema rechaza el registro y muestra \"No puede recoger mas canastas de las que tiene el cliente (3)\"",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "C": 2,
+    "G": 2,
+    "errores": [],
+    "evidencias": [],
+    "trampas": [
+      "'gestionar' acompañado de la operacion concreta (registrar canastas entregadas y recogidas)",
+      "'y' legitimo: 'fecha y hora' une dos sustantivos"
+    ],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "perfil_estudiante": "el que trabajo en una distribuidora y sabe de que habla",
+    "foco_lote": "claridad",
+    "hu_corregida": "",
+    "motivo_principal": "HU correcta: 'gestionar' esta concretado por la operacion que sigue",
+    "motivo_secundario": "",
+    "justificacion": "Aunque usa 'gestionar', la misma frase dice exactamente que se registra, asi que C se mantiene en 2. Los escenarios tienen saldos concretos (12 - 8 + 5 = 9) y un caso de rechazo con limite."
+  },
+  {
+    "titulo_hu": "HU-66 Sistematizacion de la bodega",
+    "hu": "Necesito sistematizar la bodega de producto terminado",
+    "ca": "",
+    "tiene_ca": "No",
+    "formato_gherkin": "No",
+    "I": 2,
+    "N": 2,
+    "V": 0,
+    "E": 0,
+    "S": 0,
+    "T": 0,
+    "C": 1,
+    "G": 0,
+    "errores": [
+      36,
+      3,
+      5,
+      12,
+      15
+    ],
+    "evidencias": [
+      {
+        "error": 36,
+        "donde": "hu",
+        "fragmento": "sistematizar la bodega de producto terminado",
+        "sutil": false
+      },
+      {
+        "error": 3,
+        "donde": "hu",
+        "fragmento": "Necesito sistematizar",
+        "sutil": false
+      },
+      {
+        "error": 5,
+        "donde": "hu",
+        "fragmento": "",
+        "sutil": false
+      },
+      {
+        "error": 12,
+        "donde": "hu",
+        "fragmento": "sistematizar la bodega",
+        "sutil": false
+      },
+      {
+        "error": 15,
+        "donde": "ca",
+        "fragmento": "",
+        "sutil": false
+      }
+    ],
+    "trampas": [],
+    "ruido_redaccion": [],
+    "perfil_estudiante": "el que quiere meter todo el proyecto en una historia",
+    "foco_lote": "atomicidad",
+    "hu_corregida": "Como jefe de bodega de producto terminado quiero registrar cada entrada de producto terminado que llega de la planta con referencia, lote y cantidad, para saber en todo momento cuantas unidades hay disponibles para despachar",
+    "motivo_principal": "Epica sin conectores: una frase que abarca toda una bodega",
+    "motivo_secundario": "Sin rol, sin beneficio y sin CA",
+    "justificacion": "Inservible: 'sistematizar la bodega' es el proyecto completo en seis palabras, por eso S y E son 0. No tiene rol ni beneficio (V = 0) ni criterios. C queda en 1 y no en 0 porque al menos se sabe de que bodega se habla, aunque no que se quiere hacer en ella."
+  },
+  {
+    "titulo_hu": "HU-67 Armado de kits promocionales",
+    "hu": "Como auxiliar de maquila quiero armar los kits promocionales a partir de sus componentes descontando cada componente del inventario, ademas imprimir el sticker del kit con su codigo y tambien poder desarmar los kits que sobren cuando termine la promocion, para que la bodega tenga cuadrados los componentes y los kits",
+    "ca": "Escenario: armar kits\nDado que la bodega tiene 40 bolsas de cafe de 250 g y 40 mugs disponibles\nCuando el jefe de produccion arma 15 kits \"Cafe + mug\"\nEntonces la bodega queda con 25 bolsas de cafe, 25 mugs y 15 kits \"Cafe + mug\"",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 1,
+    "S": 0,
+    "T": 2,
+    "C": 1,
+    "G": 2,
+    "errores": [
+      10,
+      "El actor del escenario (jefe de produccion) no es el rol de la HU (auxiliar de maquila)"
+    ],
+    "evidencias": [
+      {
+        "error": 10,
+        "donde": "hu",
+        "fragmento": "ademas imprimir el sticker del kit con su codigo y tambien poder desarmar los kits que sobren",
+        "sutil": false
+      },
+      {
+        "error": "El actor del escenario (jefe de produccion) no es el rol de la HU (auxiliar de maquila)",
+        "donde": "ca",
+        "fragmento": "Cuando el jefe de produccion arma 15 kits",
+        "sutil": true
+      }
+    ],
+    "trampas": [],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "perfil_estudiante": "el que va anotando todo lo que le dijo el cliente en la entrevista",
+    "foco_lote": "atomicidad",
+    "hu_corregida": "Como auxiliar de maquila quiero armar los kits promocionales a partir de sus componentes descontando cada componente del inventario, para que la bodega tenga cuadrados los componentes y los kits",
+    "motivo_principal": "Tres objetivos independientes unidos con 'ademas' y 'tambien'",
+    "motivo_secundario": "El escenario cambia de actor respecto a la HU (error fuera del catalogo)",
+    "justificacion": "Armar kits, imprimir stickers y desarmar sobrantes son tres funcionalidades que se entregan por separado: S = 0 y E = 1. El escenario pone a un 'jefe de produccion' a armar los kits, y ya no se sabe quien hace la operacion; C baja a 1 (no 0, porque la operacion si es clara)."
+  },
+  {
+    "titulo_hu": "HU-68 Seguro por valor declarado",
+    "hu": "Como emprendedor que envia sus productos con la transportadora quiero que, desde que declaro el valor de la mercancia al crear el envio, pasando por el cobro del seguro en la tarifa, hasta que me consignan la indemnizacion si el paquete se pierde, todo quede en la plataforma, para no tener que pelear cada perdida por correo",
+    "ca": "Escenario 1: Seguro incluido en la tarifa\nDado que el emprendedor crea un envio con valor declarado de $800.000\nCuando confirma el envio\nEntonces la tarifa incluye un seguro de $8.000 (1 % del valor declarado)\n\nEscenario 2: Indemnizacion por perdida\nDado que la guia 9912, con valor declarado de $800.000, fue marcada como \"Perdida\"\nCuando se cumplen 15 dias habiles desde esa marca\nEntonces queda registrada una indemnizacion de $800.000 a favor del emprendedor",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 1,
+    "S": 0,
+    "T": 2,
+    "C": 2,
+    "G": 2,
+    "errores": [
+      37
+    ],
+    "evidencias": [
+      {
+        "error": 37,
+        "donde": "hu",
+        "fragmento": "desde que declaro el valor de la mercancia al crear el envio, pasando por el cobro del seguro en la tarifa, hasta que me consignan la indemnizacion si el paquete se pierde",
+        "sutil": false
+      }
+    ],
+    "trampas": [],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "perfil_estudiante": "el que cuenta el proceso como una historia de principio a fin",
+    "foco_lote": "atomicidad",
+    "hu_corregida": "Como emprendedor que envia sus productos con la transportadora quiero declarar el valor de la mercancia al crear el envio, para que si el paquete se pierde la indemnizacion se calcule sobre ese valor y no tenga que pelear cada perdida por correo",
+    "motivo_principal": "Flujo de extremo a extremo en una sola HU",
+    "motivo_secundario": "",
+    "justificacion": "Declarar valor, cobrar seguro y pagar indemnizaciones son etapas de un flujo completo, por eso S = 0. E queda en 1 y no en 0 porque cada etapa esta descrita con suficiente detalle como para dimensionarla, y los escenarios son correctos."
+  },
+  {
+    "titulo_hu": "HU-69 Jaula de zona de reparto al escanear la guia",
+    "hu": "Como auxiliar de clasificacion del centro de distribucion de Bucaramanga quiero que al escanear la guia de cada paquete que baja de la banda el sistema me indique de forma rapida (en menos de 2 segundos) el numero de la jaula de la zona de reparto a la que pertenece segun el barrio de la direccion de entrega, porque en la noche pasan mas de 3.000 paquetes por turno y si me equivoco de jaula el paquete sale en la ruta que no es y se pierde un dia de entrega",
+    "ca": "Escenario 1: Barrio con zona asignada\nDado que el barrio \"Cabecera del Llano\" pertenece a la zona Z3, asignada a la jaula 7\nCuando el auxiliar escanea la guia 4410 con direccion en Cabecera del Llano\nEntonces el sistema muestra \"Jaula 7\" en menos de 2 segundos\n\nEscenario 2: Barrio sin zona\nDado que la \"Vereda El Pantano\" no pertenece a ninguna zona de reparto\nCuando el auxiliar escanea la guia 4411 con esa direccion\nEntonces el sistema muestra \"Sin zona - enviar a mesa de novedades\"",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "C": 2,
+    "G": 2,
+    "errores": [],
+    "evidencias": [],
+    "trampas": [
+      "Palabra con cara de vaga pero medida: 'de forma rapida (en menos de 2 segundos)'",
+      "HU larga y detallada que tiene un solo objetivo"
+    ],
+    "ruido_redaccion": [
+      "tildes omitidas",
+      "frase larga"
+    ],
+    "perfil_estudiante": "el perfeccionista que escribe mucho pero no se sale del objetivo",
+    "foco_lote": "atomicidad",
+    "hu_corregida": "",
+    "motivo_principal": "HU correcta, larga pero atomica y con requisito de tiempo medible",
+    "motivo_secundario": "",
+    "justificacion": "Pese a su extension, solo pide una cosa: indicar la jaula al escanear. 'Rapida' esta medida en segundos y se comprueba en el escenario, asi que T y C quedan en 2."
+  },
+  {
+    "titulo_hu": "HU-70 Precinto de seguridad del camion",
+    "hu": "Como despachador o como vigilante de porteria quiero registrar el numero del precinto de seguridad que se le pone al camion al terminar el cargue y verificar que sea el mismo cuando el camion sale por porteria, para que nadie abra la carga entre el muelle y la salida",
+    "ca": "Escenario 1: Registro del precinto\nDado que el camion SXT-123 termino el cargue en el muelle 3\nCuando el despachador registra el precinto N° 0045821\nEntonces el despacho del camion SXT-123 queda con el precinto 0045821\n\nEscenario 2: Precinto coincide en porteria\nDado que el camion SXT-123 tiene registrado el precinto 0045821\nCuando el vigilante digita el precinto 0045821 a la salida\nEntonces el sistema autoriza la salida del camion SXT-123",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 1,
+    "N": 2,
+    "V": 1,
+    "E": 2,
+    "S": 1,
+    "T": 2,
+    "C": 2,
+    "G": 2,
+    "errores": [
+      39,
+      38,
+      47
+    ],
+    "evidencias": [
+      {
+        "error": 39,
+        "donde": "hu",
+        "fragmento": "Como despachador o como vigilante de porteria",
+        "sutil": false
+      },
+      {
+        "error": 38,
+        "donde": "hu",
+        "fragmento": "registrar el numero del precinto de seguridad que se le pone al camion al terminar el cargue y verificar que sea el mismo cuando el camion sale por porteria",
+        "sutil": true
+      },
+      {
+        "error": 47,
+        "donde": "hu",
+        "fragmento": "verificar que sea el mismo cuando el camion sale por porteria",
+        "sutil": true
+      }
+    ],
+    "trampas": [],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "perfil_estudiante": "el que no se decide por un solo rol",
+    "foco_lote": "atomicidad",
+    "hu_corregida": "Como despachador quiero registrar el numero del precinto de seguridad que se le pone al camion al terminar el cargue, para que en porteria se pueda comprobar que nadie abrio la carga entre el muelle y la salida",
+    "motivo_principal": "Dos roles en una sola HU",
+    "motivo_secundario": "Registrar y verificar son pasos separables; la verificacion se solapa con la HU-73",
+    "justificacion": "Junta al despachador y al vigilante, cada uno con su accion: S y V en 1. Registrar en el muelle y verificar en porteria son pasos del mismo objetivo que se pueden entregar por separado. La verificacion en porteria es casi lo mismo que pide la HU-73, por eso I es 1 en ambas."
+  },
+  {
+    "titulo_hu": "HU-71 Aviso por WhatsApp del dia de entrega",
+    "hu": "Como coordinador de ultima milla quiero que a cada destinatario le llegue por WhatsApp, antes de las 9 am del dia de entrega, un mensaje con la franja estimada de llegada de su paquete, y que el envio de mensajes aguante sin caerse toda la temporada de Black Friday, para bajar las visitas fallidas por destinatario ausente",
+    "ca": "Escenario: mensaje del dia de entrega\nDado que la guia 6620 esta programada en la ruta R-05 del 2026-11-27 con franja estimada de 10:00 a 12:00 y el destinatario tiene el celular 3001234567\nCuando son las 8:00 am del 2026-11-27\nEntonces se envia un WhatsApp al 3001234567 con la franja \"10:00 - 12:00\"",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 1,
+    "T": 0,
+    "C": 2,
+    "G": 2,
+    "errores": [
+      42,
+      56
+    ],
+    "evidencias": [
+      {
+        "error": 42,
+        "donde": "hu",
+        "fragmento": "y que el envio de mensajes aguante sin caerse toda la temporada de Black Friday",
+        "sutil": false
+      },
+      {
+        "error": 56,
+        "donde": "hu",
+        "fragmento": "aguante sin caerse toda la temporada de Black Friday",
+        "sutil": false
+      }
+    ],
+    "trampas": [
+      "Tecnologia que es parte del negocio y no una imposicion: 'por WhatsApp'"
+    ],
+    "ruido_redaccion": [
+      "tildes omitidas",
+      "spanglish (Black Friday)"
+    ],
+    "perfil_estudiante": "el que mezcla lo que pidio el usuario con lo que pidio el gerente de TI",
+    "foco_lote": "atomicidad",
+    "hu_corregida": "Como coordinador de ultima milla quiero que a cada destinatario le llegue por WhatsApp, antes de las 9 am del dia de entrega, un mensaje con la franja estimada de llegada de su paquete, para bajar las visitas fallidas por destinatario ausente",
+    "motivo_principal": "Requisito funcional y no funcional en la misma HU",
+    "motivo_secundario": "'Aguante sin caerse' no tiene medida",
+    "justificacion": "El aviso por WhatsApp es funcional y la resistencia en temporada es no funcional: S = 1. 'Que aguante sin caerse' no tiene cifra de mensajes ni de disponibilidad, por eso T = 0 aunque el escenario del mensaje si sea comprobable. WhatsApp es el canal del negocio, no una imposicion tecnica."
+  },
+  {
+    "titulo_hu": "HU-72 Pesaje del camion en bascula camionera",
+    "hu": "Como jefe de patio quiero registrar el peso del camion en la bascula camionera cuando sale cargado, para compararlo con el peso del manifiesto, para que los conductores no se lleven mercancia de mas y tambien para cobrarle el sobrepeso al cliente y de paso cumplir con lo que exige el INVIAS en los pesajes de carretera",
+    "ca": "Escenario: pesaje\nDado que el camion SXT-123 entra vacio por porteria\nCuando se sube a la bascula de entrada\nCuando se registra el peso de 8.200 kg\nEntonces el sistema guarda el peso de entrada del camion SXT-123",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Parcial",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 1,
+    "T": 1,
+    "C": 0,
+    "G": 1,
+    "errores": [
+      40,
+      26,
+      19
+    ],
+    "evidencias": [
+      {
+        "error": 40,
+        "donde": "hu",
+        "fragmento": "para que los conductores no se lleven mercancia de mas y tambien para cobrarle el sobrepeso al cliente y de paso cumplir con lo que exige el INVIAS",
+        "sutil": false
+      },
+      {
+        "error": 26,
+        "donde": "ca",
+        "fragmento": "Dado que el camion SXT-123 entra vacio por porteria",
+        "sutil": true
+      },
+      {
+        "error": 19,
+        "donde": "ca",
+        "fragmento": "Cuando se registra el peso de 8.200 kg",
+        "sutil": true
+      }
+    ],
+    "trampas": [],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "perfil_estudiante": "el que le encuentra tres razones a todo",
+    "foco_lote": "atomicidad",
+    "hu_corregida": "Como jefe de patio quiero registrar el peso del camion en la bascula camionera cuando sale cargado, para compararlo con el peso del manifiesto y detectar si el conductor se lleva mercancia de mas",
+    "motivo_principal": "Varios beneficios sin relacion entre si",
+    "motivo_secundario": "El escenario prueba el pesaje de entrada en vacio (lo contrario de la HU) y tiene dos 'Cuando'",
+    "justificacion": "Control de robo, cobro de sobrepeso y cumplimiento del INVIAS son beneficios que no dependen uno del otro: S = 1. La HU pide pesar al salir cargado y el escenario pesa al entrar vacio, una contradiccion que deja C en 0 y T en 1. El escenario ademas tiene dos 'Cuando', por eso G es 1."
+  },
+  {
+    "titulo_hu": "HU-73 Verificacion del sello en porteria",
+    "hu": "Como vigilante de porteria quiero confirmar el numero de sello del camion contra el que quedo registrado en el muelle antes de abrirle la talanquera, para estar seguro de que la carga no fue manipulada",
+    "ca": "Escenario 1: Sello coincide\nDado que el camion SXT-123 tiene registrado en el muelle 3 el sello 0045821\nCuando el vigilante digita el sello 0045821 en porteria\nEntonces el sistema autoriza abrir la talanquera\n\nEscenario 2: Sello no coincide\nDado que el camion SXT-123 tiene registrado el sello 0045821\nCuando el vigilante digita el sello 0045899\nEntonces el sistema bloquea la salida y muestra \"Sello no coincide con el registrado en el muelle\"",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 1,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "C": 2,
+    "G": 2,
+    "errores": [
+      47
+    ],
+    "evidencias": [
+      {
+        "error": 47,
+        "donde": "hu",
+        "fragmento": "quiero confirmar el numero de sello del camion contra el que quedo registrado en el muelle",
+        "sutil": true
+      }
+    ],
+    "trampas": [],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "perfil_estudiante": "el que hizo su historia sin mirar la del compañero de equipo",
+    "foco_lote": "atomicidad",
+    "hu_corregida": "Como vigilante de porteria quiero confirmar el numero de sello del camion contra el que el despachador registro en el muelle antes de abrirle la talanquera, para estar seguro de que la carga no fue manipulada",
+    "motivo_principal": "Se solapa con la HU-70: ambas piden verificar el precinto/sello a la salida",
+    "motivo_secundario": "",
+    "justificacion": "Casi correcta por si sola, pero la HU-70 tambien pide verificar el precinto en porteria, y con dos historias para lo mismo no se sabe cual se construye: I = 1. No es 0 porque no espera a que otra historia este lista; el problema es la duplicidad, no un bloqueo."
+  },
+  {
+    "titulo_hu": "HU-74 Registro de peajes del viaje",
+    "hu": "Como conductor de ruta nacional quiero registrar desde el celular cada peaje que pago en el viaje con el valor y la foto del tiquete, para que me lo reconozcan en la legalizacion del anticipo sin tener que guardar los papelitos. De paso que me deje anotar tambien lo del parqueadero y la comida",
+    "ca": "Escenario 1: Registrar un peaje\nDado que el conductor tiene el viaje V-310 Bucaramanga - Bogota con un anticipo de $600.000\nCuando registra el peaje \"Los Curos\" por $16.800 con la foto del tiquete\nEntonces el gasto queda asociado al viaje V-310 y el saldo por legalizar baja a $583.200\n\nEscenario 2: Peaje sin foto\nDado que el conductor esta registrando un peaje del viaje V-310\nCuando intenta guardarlo sin foto del tiquete\nEntonces el sistema no guarda el gasto y muestra \"Adjunte la foto del tiquete\"",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 1,
+    "T": 2,
+    "C": 2,
+    "G": 2,
+    "errores": [
+      41
+    ],
+    "evidencias": [
+      {
+        "error": 41,
+        "donde": "hu",
+        "fragmento": "De paso que me deje anotar tambien lo del parqueadero y la comida",
+        "sutil": false
+      }
+    ],
+    "trampas": [
+      "'y' legitimo: 'el valor y la foto del tiquete' une dos datos del mismo registro"
+    ],
+    "ruido_redaccion": [
+      "tildes omitidas",
+      "registro oral (los papelitos)"
+    ],
+    "perfil_estudiante": "el que conoce bien el negocio y va agregando cosas de paso",
+    "foco_lote": "atomicidad",
+    "hu_corregida": "Como conductor de ruta nacional quiero registrar desde el celular cada peaje que pago en el viaje con el valor y la foto del tiquete, para que me lo reconozcan en la legalizacion del anticipo sin tener que guardar los papelitos",
+    "motivo_principal": "Requisito añadido como posdata (parqueadero y comida)",
+    "motivo_secundario": "",
+    "justificacion": "Casi correcta: el registro de peajes esta bien delimitado y probado, pero la posdata agrega otros tipos de gasto que nadie dimensiono, por eso S = 1. No es 0 porque los gastos añadidos son del mismo tipo de registro y no un objetivo totalmente distinto."
+  },
+  {
+    "titulo_hu": "HU-75 Checklist preoperacional del furgon",
+    "hu": "Como conductor de reparto quiero diligenciar el checklist preoperacional de mi furgon antes de salir a ruta (llantas, frenos, luces, botiquin y demas), para cumplir con el plan estrategico de seguridad vial de la empresa",
+    "ca": "Escenario 1: Todo en orden\nDado que el furgon WGT-418 no tiene checklist del 2026-11-12\nCuando el conductor marca todos los items como \"OK\" y lo envia\nEntonces el checklist queda registrado y el furgon WGT-418 queda habilitado para salir\n\nEscenario 2: Falla en frenos\nDado que el conductor marca \"Frenos: falla\" en el checklist del furgon WGT-418\nCuando lo envia\nEntonces se crea automaticamente una orden de mantenimiento en el taller y se le envia un correo al jefe de flota con el reporte\n\nEscenario 3: Mantenimiento por kilometraje\nDado que el furgon WGT-418 lleva 9.800 km desde su ultimo mantenimiento\nCuando el conductor envia el checklist\nEntonces el sistema programa el mantenimiento preventivo de los 10.000 km",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 1,
+    "S": 0,
+    "T": 2,
+    "C": 1,
+    "G": 1,
+    "errores": [
+      43,
+      25
+    ],
+    "evidencias": [
+      {
+        "error": 43,
+        "donde": "ca",
+        "fragmento": "Entonces se crea automaticamente una orden de mantenimiento en el taller y se le envia un correo al jefe de flota",
+        "sutil": true
+      },
+      {
+        "error": 25,
+        "donde": "hu",
+        "fragmento": "botiquin y demas",
+        "sutil": false
+      }
+    ],
+    "trampas": [
+      "Restriccion normativa que no es decision tecnica: cumplir el plan estrategico de seguridad vial"
+    ],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "perfil_estudiante": "el que escribe bien la historia pero en los escenarios se le sale todo lo que sabe del negocio",
+    "foco_lote": "atomicidad",
+    "hu_corregida": "Como conductor de reparto quiero diligenciar el checklist preoperacional de mi furgon antes de salir a ruta (llantas, frenos, luces, nivel de aceite, extintor y botiquin), para cumplir con el plan estrategico de seguridad vial de la empresa",
+    "motivo_principal": "Los CA prueban funciones que la HU no pide (ordenes de taller, correos, mantenimiento por km)",
+    "motivo_secundario": "Lista de items abierta con 'y demas'",
+    "justificacion": "La HU es atomica, pero los escenarios 2 y 3 meten ordenes de taller, correos al jefe y programacion de mantenimientos: S = 0 y G = 1. 'Y demas' deja abierta la lista de items del checklist, por eso C y E quedan en 1. Exigirlo por el plan de seguridad vial es norma del negocio y no baja N."
+  },
+  {
+    "titulo_hu": "HU-76 Acta de destruccion de mercancia vencida en PDF",
+    "hu": "Como analista de inventarios quiero descargar en PDF el acta de destruccion de mercancia vencida, con el listado de productos, lotes, cantidades y la firma del revisor fiscal, para entregarsela al area contable como soporte de la baja del inventario",
+    "ca": "Escenario 1: Acta aprobada\nDado que el acta AD-2026-014 tiene 3 productos destruidos (Yogur 1 L lote Y88, 120 und; Kumis 200 ml lote K12, 300 und; Avena 1 L lote A05, 80 und) y ya tiene la firma del revisor fiscal\nCuando el analista descarga el acta AD-2026-014\nEntonces se descarga un archivo PDF con los 3 productos, sus lotes, sus cantidades y la firma del revisor fiscal\n\nEscenario 2: Acta sin firma\nDado que el acta AD-2026-015 no tiene la firma del revisor fiscal\nCuando el analista intenta descargarla\nEntonces el sistema no genera el PDF y muestra \"El acta AD-2026-015 aun no tiene firma del revisor fiscal\"",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "C": 2,
+    "G": 2,
+    "errores": [],
+    "evidencias": [],
+    "trampas": [
+      "Tecnologia que es parte del negocio: 'descargar en PDF'",
+      "'y' legitimo: 'lotes, cantidades y la firma' enumera datos del documento, no funcionalidades"
+    ],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "perfil_estudiante": "el que conoce bien el proceso y se limita a lo que le pidieron",
+    "foco_lote": "atomicidad",
+    "hu_corregida": "",
+    "motivo_principal": "HU correcta: el PDF es el formato que pide contabilidad, no una imposicion",
+    "motivo_secundario": "",
+    "justificacion": "Un solo objetivo con un beneficio claro para el rol. El PDF es el formato del documento que se entrega y no una decision de construccion, por eso N se mantiene en 2."
+  },
+  {
+    "titulo_hu": "HU-77 Torre y apartamento en la guia",
+    "hu": "Como auxiliar de reparto quiero un campo de texto de 50 caracteres en color rojo para \"torre y apto\" en la guia, para no dar vueltas buscando al destinatario dentro de los conjuntos",
+    "ca": "- El campo acepta maximo 50 caracteres.\n- El texto se ve en rojo en la app del repartidor.\n- Si la guia tiene \"Torre 3 Apto 502\", eso aparece debajo de la direccion.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "No",
+    "I": 2,
+    "N": 0,
+    "V": 1,
+    "E": 1,
+    "S": 2,
+    "T": 2,
+    "C": 2,
+    "G": 1,
+    "errores": [
+      44,
+      9,
+      62
+    ],
+    "evidencias": [
+      {
+        "error": 44,
+        "donde": "hu",
+        "fragmento": "quiero un campo de texto de 50 caracteres",
+        "sutil": false
+      },
+      {
+        "error": 9,
+        "donde": "hu",
+        "fragmento": "en color rojo",
+        "sutil": false
+      },
+      {
+        "error": 62,
+        "donde": "ca",
+        "fragmento": "- El campo acepta maximo 50 caracteres.",
+        "sutil": false
+      }
+    ],
+    "trampas": [
+      "'y' legitimo: 'torre y apto' une dos datos de la direccion"
+    ],
+    "ruido_redaccion": [
+      "abreviatura (apto)",
+      "tildes omitidas"
+    ],
+    "perfil_estudiante": "el que piensa en la pantalla antes que en el problema",
+    "foco_lote": "atomicidad",
+    "hu_corregida": "Como auxiliar de reparto quiero ver en la guia la torre y el apartamento del destinatario cuando la entrega es en un conjunto, para no dar vueltas buscando al destinatario dentro de los conjuntos",
+    "motivo_principal": "Demasiado pequeña: un campo de texto no entrega valor por si solo",
+    "motivo_secundario": "Impone el color y el tamaño del campo; CA en lista",
+    "justificacion": "Pedir 'un campo' es una pieza de pantalla que sola no entrega nada: V y E en 1 (S se queda en 2). Fijar el color rojo es una decision de diseño que no le corresponde al rol, por eso N = 0. Los CA son comprobables pero no estan en Gherkin: G = 1."
+  },
+  {
+    "titulo_hu": "HU-78 Turnos de montacarguistas",
+    "hu": "Como gerente de operaciones quiero programar los turnos semanales de los montacarguistas y ademas aprobarles las horas extra, y que todo sea agil y flexible, para que la bodega no pare en temporada",
+    "ca": "Escenario: aprobar horas extra\nDado que el montacarguista Luis Mora tiene turno de 6:00 a 14:00 el lunes 2026-11-16\nCuando el gerente aprueba 2 horas extra para ese dia\nEntonces el turno de Luis Mora queda de 6:00 a 16:00 y las 2 horas quedan marcadas como \"Extra aprobada\"",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 1,
+    "S": 0,
+    "T": 0,
+    "C": 0,
+    "G": 2,
+    "errores": [
+      10,
+      34
+    ],
+    "evidencias": [
+      {
+        "error": 10,
+        "donde": "hu",
+        "fragmento": "programar los turnos semanales de los montacarguistas y ademas aprobarles las horas extra",
+        "sutil": false
+      },
+      {
+        "error": 34,
+        "donde": "hu",
+        "fragmento": "que todo sea agil y flexible",
+        "sutil": false
+      }
+    ],
+    "trampas": [],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "perfil_estudiante": "el que le pone adjetivos a todo para que suene completo",
+    "foco_lote": "atomicidad",
+    "hu_corregida": "Como gerente de operaciones quiero programar los turnos semanales de los montacarguistas, para que la bodega no pare en temporada",
+    "motivo_principal": "Dos objetivos independientes unidos con 'ademas'",
+    "motivo_secundario": "Dos terminos vagos ('agil y flexible') que no se pueden comprobar",
+    "justificacion": "Programar turnos y aprobar horas extra son funcionalidades distintas: S = 0 y E = 1. 'Agil y flexible' son dos terminos vagos que califican todo lo pedido, por eso C y T son 0. El escenario esta bien formado y tiene datos, asi que G se mantiene en 2."
+  },
+  {
+    "titulo_hu": "HU-79 Mercancia en consignacion de proveedores",
+    "hu": "Como analista de facturacion logistica quiero registrar, consultar, liquidar y devolver la mercancia que los proveedores nos dejan en consignacion, para pagarle a cada proveedor solo lo que efectivamente se vendio en el mes",
+    "ca": "Escenario: liquidacion mensual\nDado que el proveedor \"Lacteos del Valle\" dejo 300 unidades en consignacion el 2026-10-01 y al 2026-10-31 quedan 120\nCuando el analista liquida octubre para \"Lacteos del Valle\"\nEntonces la liquidacion registra 180 unidades vendidas a pagar",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 0,
+    "T": 2,
+    "C": 2,
+    "G": 2,
+    "errores": [
+      35
+    ],
+    "evidencias": [
+      {
+        "error": 35,
+        "donde": "hu",
+        "fragmento": "registrar, consultar, liquidar y devolver la mercancia",
+        "sutil": false
+      }
+    ],
+    "trampas": [],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "perfil_estudiante": "el que copia los verbos del CRUD que vio en programacion",
+    "foco_lote": "atomicidad",
+    "hu_corregida": "Como analista de facturacion logistica quiero liquidar al cierre de cada mes la mercancia que los proveedores nos dejan en consignacion, para pagarle a cada proveedor solo lo que efectivamente se vendio en el mes",
+    "motivo_principal": "Enumeracion de cuatro operaciones sobre la consignacion",
+    "motivo_secundario": "",
+    "justificacion": "Registrar, consultar, liquidar y devolver son cuatro funcionalidades distintas en una sola HU, por eso S = 0. Cada operacion se entiende y se puede dimensionar, asi que E y C se mantienen en 2; el escenario solo cubre la liquidacion, pero esta bien escrito."
+  },
+  {
+    "titulo_hu": "HU-80 Lineas por hora de cada auxiliar de picking",
+    "hu": "Como jefe de bodega quiero consultar las lineas alistadas por hora de cada auxiliar de picking, filtrando por turno y fecha, para identificar que auxiliares estan por debajo de la meta de 60 lineas por hora y enviarlos a reentrenamiento",
+    "ca": "Escenario 1: Auxiliar sobre la meta\nDado que el 2026-11-09, en el turno de la mañana (6:00 a 14:00), la auxiliar Diana Ruiz alisto 520 lineas\nCuando el jefe consulta el turno de la mañana del 2026-11-09\nEntonces el sistema muestra a Diana Ruiz con 65 lineas por hora\n\nEscenario 2: Auxiliar bajo la meta\nDado que en ese mismo turno el auxiliar Pedro Leal alisto 400 lineas\nCuando el jefe consulta el turno de la mañana del 2026-11-09\nEntonces Pedro Leal aparece con 50 lineas por hora y marcado \"Bajo meta (60)\"",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "C": 2,
+    "G": 2,
+    "errores": [],
+    "evidencias": [],
+    "trampas": [
+      "'y' legitimo: 'filtrando por turno y fecha' une dos criterios de filtro"
+    ],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "perfil_estudiante": "el que le pregunto al jefe de bodega que necesitaba de verdad",
+    "foco_lote": "atomicidad",
+    "hu_corregida": "",
+    "motivo_principal": "HU correcta con meta numerica y filtros simples",
+    "motivo_secundario": "",
+    "justificacion": "El 'y' une dos filtros de la misma consulta, no dos funcionalidades. Los escenarios calculan lineas por hora con datos concretos (520/8 = 65 y 400/8 = 50) y muestran el caso bajo meta."
+  },
+  {
+    "titulo_hu": "HU-81 tabla seriales_despacho",
+    "hu": "Como auxiliar de despacho quiero crear la tabla seriales_despacho (id, serial, guia_id FK) enlazada a la tabla despachos del modulo nuevo que esta haciendo el grupo 3, para registrar el serial de cada celular que sale en un pedido",
+    "ca": "Escenario: registro de seriales\nDado que el pedido P-1203 tiene 2 celulares Samsung A15\nCuando el auxiliar escanea los seriales R58W001 y R58W002\nEntonces la guia del pedido P-1203 queda con esos 2 seriales asociados",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 0,
+    "N": 0,
+    "V": 1,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "C": 2,
+    "G": 2,
+    "errores": [
+      8,
+      11
+    ],
+    "evidencias": [
+      {
+        "error": 8,
+        "donde": "hu",
+        "fragmento": "quiero crear la tabla seriales_despacho (id, serial, guia_id FK)",
+        "sutil": false
+      },
+      {
+        "error": 11,
+        "donde": "hu",
+        "fragmento": "enlazada a la tabla despachos del modulo nuevo que esta haciendo el grupo 3",
+        "sutil": true
+      }
+    ],
+    "trampas": [],
+    "ruido_redaccion": [
+      "tildes omitidas",
+      "nombres tecnicos en snake_case"
+    ],
+    "perfil_estudiante": "el que piensa como programador y escribe tareas tecnicas",
+    "foco_lote": "independencia y negociabilidad",
+    "hu_corregida": "Como auxiliar de despacho quiero registrar el serial de cada celular que sale en un pedido, asociado a la guia de despacho, para saber exactamente que equipo se le entrego a cada cliente",
+    "motivo_principal": "Tarea tecnica disfrazada de HU (crear una tabla)",
+    "motivo_secundario": "Depende de un modulo que otro grupo aun esta construyendo",
+    "justificacion": "Crear una tabla con sus columnas es trabajo del equipo, no una necesidad del auxiliar: N = 0 y V = 1 (no 0, porque el beneficio deja ver la necesidad real de rastrear seriales). Ademas se amarra a la tabla de un modulo que el grupo 3 no ha terminado, por eso I = 0."
+  },
+  {
+    "titulo_hu": "HU-82 Entrega a vecino autorizado",
+    "hu": "Como mensajero en moto quiero registrar la entrega de un paquete a un vecino que el destinatario autorizo al comprar, cuando el destinatario no esta, con un boton \"Entregar a vecino\" debajo del boton \"No entregado\" que abra un menu desplegable con los vecinos autorizados, para no devolver el paquete a la bodega",
+    "ca": "Escenario 1: Vecino autorizado\nDado que la guia 3320 tiene autorizada a la vecina \"Marta Diaz - Apto 302\"\nCuando el mensajero registra la entrega a Marta Diaz con la cedula 63.555.111\nEntonces la guia 3320 queda \"Entregada a tercero autorizado\" con el nombre y la cedula de Marta Diaz\n\nEscenario 2: Sin vecinos autorizados\nDado que la guia 3321 no tiene vecinos autorizados\nCuando el mensajero intenta registrar la entrega a un vecino\nEntonces el sistema no permite la entrega y la guia 3321 sigue \"En ruta\"",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 1,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "C": 2,
+    "G": 2,
+    "errores": [
+      48
+    ],
+    "evidencias": [
+      {
+        "error": 48,
+        "donde": "hu",
+        "fragmento": "con un boton \"Entregar a vecino\" debajo del boton \"No entregado\" que abra un menu desplegable con los vecinos autorizados",
+        "sutil": false
+      }
+    ],
+    "trampas": [],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "perfil_estudiante": "el diseñador frustrado que ya tiene la pantalla en la cabeza",
+    "foco_lote": "independencia y negociabilidad",
+    "hu_corregida": "Como mensajero en moto quiero registrar la entrega de un paquete a un vecino que el destinatario autorizo al comprar, cuando el destinatario no esta, para no devolver el paquete a la bodega",
+    "motivo_principal": "Dicta la interfaz (boton, posicion y menu desplegable)",
+    "motivo_secundario": "",
+    "justificacion": "Casi correcta: la necesidad y los escenarios estan muy bien, pero fija el boton, su posicion y el tipo de menu. N queda en 1 y no en 0 porque no impone tecnologia ni arquitectura, solo detalles de pantalla que se pueden renegociar."
+  },
+  {
+    "titulo_hu": "HU-83 Pago del flete con PSE",
+    "hu": "Como remitente de contado (sin contrato de credito con la transportadora) quiero pagar con PSE el valor del flete al generar la guia, para que mi envio quede habilitado para recogida el mismo dia sin tener que ir a pagar a una oficina",
+    "ca": "Escenario 1: Pago aprobado\nDado que el remitente \"Arepas Doña Rosa\" genero la guia 7701 con un flete de $14.500 el 2026-11-12\nCuando el pago por PSE es aprobado por el banco\nEntonces la guia 7701 pasa a \"Lista para recogida\" con fecha de recogida 2026-11-12\n\nEscenario 2: Pago rechazado\nDado que el remitente \"Arepas Doña Rosa\" genero la guia 7702 con un flete de $14.500\nCuando el pago por PSE es rechazado\nEntonces la guia 7702 queda \"Pendiente de pago\" y no se programa la recogida",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "C": 2,
+    "G": 2,
+    "errores": [],
+    "evidencias": [],
+    "trampas": [
+      "Tecnologia que es parte del negocio: 'pagar con PSE'",
+      "Rol que suena generico pero esta acotado: 'remitente de contado (sin contrato de credito)'"
+    ],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "perfil_estudiante": "el que aprendio a decir que se necesita y no como",
+    "foco_lote": "independencia y negociabilidad",
+    "hu_corregida": "",
+    "motivo_principal": "HU correcta: PSE es el medio de pago del negocio",
+    "motivo_secundario": "",
+    "justificacion": "PSE es el medio de pago que usan los clientes en Colombia, no una decision de construccion, por eso N = 2. El rol esta acotado por su condicion de contado y los escenarios cubren aprobacion y rechazo."
+  },
+  {
+    "titulo_hu": "HU-84 Fecha estimada de entrega sin domingos ni festivos",
+    "hu": "Como agente de servicio al cliente quiero que la fecha estimada de entrega que le doy al cliente descuente los domingos y los festivos, consumiendo el API de festivos de la Registraduria cuando nos den las credenciales, guardando los festivos en un arreglo en cache por 24 horas y recorriendo dia por dia con un while hasta completar los dias habiles de transito de la ruta, y que lo programe Andres esta semana, para no prometerle al cliente entregas en dias que no hay reparto",
+    "ca": "Escenario: envio creado antes de un puente festivo\nDado que la ruta Bucaramanga - Cucuta tiene 2 dias habiles de transito y el envio se crea el viernes 2026-11-13\nCuando se calcula la fecha estimada de entrega\nEntonces la fecha estimada es el martes 2026-11-17, porque cuentan el sabado 14 y el martes 17 y no cuentan el domingo 15 ni el lunes 16 (festivo)",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 1,
+    "N": 1,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "C": 2,
+    "G": 2,
+    "errores": [
+      14,
+      46,
+      49
+    ],
+    "evidencias": [
+      {
+        "error": 14,
+        "donde": "hu",
+        "fragmento": "guardando los festivos en un arreglo en cache por 24 horas y recorriendo dia por dia con un while",
+        "sutil": false
+      },
+      {
+        "error": 46,
+        "donde": "hu",
+        "fragmento": "consumiendo el API de festivos de la Registraduria cuando nos den las credenciales",
+        "sutil": true
+      },
+      {
+        "error": 49,
+        "donde": "hu",
+        "fragmento": "y que lo programe Andres esta semana",
+        "sutil": false
+      }
+    ],
+    "trampas": [
+      "'y' legitimo: 'los domingos y los festivos' une dos sustantivos"
+    ],
+    "ruido_redaccion": [
+      "tildes omitidas",
+      "spanglish (while, cache)"
+    ],
+    "perfil_estudiante": "el perfeccionista que sobreespecifica",
+    "foco_lote": "independencia y negociabilidad",
+    "hu_corregida": "Como agente de servicio al cliente quiero que la fecha estimada de entrega que le doy al cliente descuente los domingos y los festivos de Colombia, para no prometerle al cliente entregas en dias que no hay reparto",
+    "motivo_principal": "Detalle de implementacion que vuelve rigida la HU (cache, arreglo, while)",
+    "motivo_secundario": "Depende de credenciales de un tercero y fija responsable y plazo",
+    "justificacion": "La cache, el arreglo y el 'while' son decisiones de implementacion, y nombrar a Andres y 'esta semana' fija responsable y plazo: N = 1 (no 0, porque no impone una tecnologia o plataforma concreta). Depende de credenciales que un tercero aun no entrega, por eso I = 1; se podria avanzar con una lista de festivos propia."
+  },
+  {
+    "titulo_hu": "HU-85 Bloqueo de vehiculos con pico y placa",
+    "hu": "Como coordinador de transporte quiero que al armar el plan de rutas del dia el sistema no me deje asignar un vehiculo que tenga pico y placa en la ciudad de destino, usando la tabla de restricciones del modulo de normativa municipal (que todavia no se ha empezado) y hecho con un microservicio en Spring Boot con MongoDB, para no pagar comparendos ni dejar pedidos sin salir",
+    "ca": "Escenario: vehiculo con restriccion\nDado que el vehiculo WGT-418 tiene placa terminada en 8 y el miercoles 2026-11-18 en Bucaramanga tienen pico y placa los vehiculos terminados en 7 y 8\nCuando el coordinador intenta asignar el WGT-418 a una ruta de Bucaramanga para el 2026-11-18\nEntonces el sistema impide la asignacion y muestra \"Vehiculo con pico y placa en Bucaramanga\"",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 0,
+    "N": 0,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "C": 2,
+    "G": 2,
+    "errores": [
+      11,
+      9
+    ],
+    "evidencias": [
+      {
+        "error": 11,
+        "donde": "hu",
+        "fragmento": "usando la tabla de restricciones del modulo de normativa municipal (que todavia no se ha empezado)",
+        "sutil": false
+      },
+      {
+        "error": 9,
+        "donde": "hu",
+        "fragmento": "hecho con un microservicio en Spring Boot con MongoDB",
+        "sutil": false
+      }
+    ],
+    "trampas": [
+      "Negacion simple y clara: 'no me deje asignar un vehiculo que tenga pico y placa'"
+    ],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "perfil_estudiante": "el que ya eligio la tecnologia antes de entender el problema",
+    "foco_lote": "independencia y negociabilidad",
+    "hu_corregida": "Como coordinador de transporte quiero que al armar el plan de rutas del dia el sistema no me deje asignar un vehiculo que tenga pico y placa ese dia en la ciudad de destino, segun el calendario de pico y placa que registro para cada ciudad, para no pagar comparendos ni dejar pedidos sin salir",
+    "motivo_principal": "Depende de un modulo que todavia no se ha empezado",
+    "motivo_secundario": "Impone arquitectura y tecnologias (microservicio, Spring Boot, MongoDB)",
+    "justificacion": "La HU solo funciona con la tabla de un modulo que nadie ha empezado, por eso I = 0. Imponer microservicio, Spring Boot y MongoDB es decidir como se construye: N = 0. La negacion 'no me deje asignar' es simple y no baja C."
+  },
+  {
+    "titulo_hu": "HU-86 certificacion montacargas",
+    "hu": "Como operario de montacargas quiero [funcionalidad] de la certificacion de una forma facil para que funcione el sistema",
+    "ca": "",
+    "tiene_ca": "No",
+    "formato_gherkin": "No",
+    "I": 2,
+    "N": 2,
+    "V": 0,
+    "E": 0,
+    "S": 2,
+    "T": 0,
+    "C": 0,
+    "G": 0,
+    "errores": [
+      4,
+      6,
+      13,
+      15
+    ],
+    "evidencias": [
+      {
+        "error": 4,
+        "donde": "hu",
+        "fragmento": "[funcionalidad]",
+        "sutil": false
+      },
+      {
+        "error": 6,
+        "donde": "hu",
+        "fragmento": "para que funcione el sistema",
+        "sutil": false
+      },
+      {
+        "error": 13,
+        "donde": "hu",
+        "fragmento": "de una forma facil",
+        "sutil": false
+      },
+      {
+        "error": 15,
+        "donde": "ca",
+        "fragmento": "",
+        "sutil": false
+      }
+    ],
+    "trampas": [],
+    "ruido_redaccion": [
+      "tildes omitidas",
+      "restos de plantilla"
+    ],
+    "perfil_estudiante": "el que copio la plantilla del docente sin entenderla",
+    "foco_lote": "valor y estimabilidad",
+    "hu_corregida": "Como operario de montacargas quiero consultar la fecha de vencimiento de mi certificacion para operar montacargas, para renovarla antes de que se venza y no quedar inhabilitado para trabajar",
+    "motivo_principal": "Plantilla sin terminar: '[funcionalidad]' sin llenar",
+    "motivo_secundario": "Beneficio vacio, termino subjetivo y sin CA",
+    "justificacion": "Inservible: deja '[funcionalidad]' de la plantilla, asi que no se sabe que se pide (V, E y C en 0). El beneficio 'para que funcione el sistema' no es de nadie, 'de una forma facil' no se puede comprobar y no hay criterios: T y G en 0."
+  },
+  {
+    "titulo_hu": "HU-87 Calificacion del repartidor por el destinatario",
+    "hu": "Como destinatario de un envio quiero calificar de 1 a 5 estrellas al repartidor despues de recibir mi paquete, con un comentario opcional, para que los envios me salgan mas baratos",
+    "ca": "Escenario 1: Calificacion despues de la entrega\nDado que la guia 2210 fue entregada por el repartidor Jorge Vera el 2026-11-10\nCuando el destinatario califica con 4 estrellas y el comentario \"Muy amable\"\nEntonces la calificacion queda asociada a Jorge Vera y a la guia 2210\n\nEscenario 2: Paquete aun en ruta\nDado que la guia 2211 sigue \"En ruta\"\nCuando el destinatario intenta calificar al repartidor\nEntonces el sistema no lo permite y muestra \"Podra calificar cuando reciba su paquete\"",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 1,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "C": 2,
+    "G": 2,
+    "errores": [
+      51
+    ],
+    "evidencias": [
+      {
+        "error": 51,
+        "donde": "hu",
+        "fragmento": "para que los envios me salgan mas baratos",
+        "sutil": true
+      }
+    ],
+    "trampas": [],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "perfil_estudiante": "el que entiende el formato pero se equivoca en el beneficio",
+    "foco_lote": "valor y estimabilidad",
+    "hu_corregida": "Como destinatario de un envio quiero calificar de 1 a 5 estrellas al repartidor despues de recibir mi paquete, con un comentario opcional, para que la transportadora conozca como fue la atencion que recibi",
+    "motivo_principal": "Beneficio que no se sigue de la funcionalidad",
+    "motivo_secundario": "",
+    "justificacion": "Casi correcta: calificar al repartidor no abarata los envios, asi que el beneficio no se desprende de lo que se pide. V queda en 1 y no en 0 porque el rol es concreto y si hay un beneficio declarado, solo que mal conectado."
+  },
+  {
+    "titulo_hu": "HU-88 Prediccion de auxiliares temporales para diciembre",
+    "hu": "Como gerente de operaciones quiero que una inteligencia artificial me prediga cuantos auxiliares temporales voy a necesitar cada semana de la temporada de diciembre, y que la prediccion sea confiable, para contratar a tiempo con la empresa de servicios temporales",
+    "ca": "Escenario: sugerido semanal\nDado que el sistema tiene los pedidos diarios de diciembre de 2024 y de diciembre de 2025\nCuando el gerente solicita el sugerido para la semana del 2026-12-14\nEntonces el sistema muestra un numero entero de auxiliares temporales para esa semana y los pedidos diarios estimados con los que lo calculo",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 1,
+    "S": 2,
+    "T": 0,
+    "C": 2,
+    "G": 2,
+    "errores": [
+      54,
+      13
+    ],
+    "evidencias": [
+      {
+        "error": 54,
+        "donde": "hu",
+        "fragmento": "quiero que una inteligencia artificial me prediga cuantos auxiliares temporales voy a necesitar",
+        "sutil": false
+      },
+      {
+        "error": 13,
+        "donde": "hu",
+        "fragmento": "que la prediccion sea confiable",
+        "sutil": true
+      }
+    ],
+    "trampas": [],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "perfil_estudiante": "el que vio una charla de IA y la quiere meter en todo",
+    "foco_lote": "valor y estimabilidad",
+    "hu_corregida": "Como gerente de operaciones quiero que el sistema me sugiera cuantos auxiliares temporales voy a necesitar cada semana de la temporada de diciembre, calculado con el promedio de pedidos por dia de los dos diciembres anteriores y una productividad de 120 pedidos por auxiliar por turno, para contratar a tiempo con la empresa de servicios temporales",
+    "motivo_principal": "Pide una IA predictiva que el equipo tendria que investigar",
+    "motivo_secundario": "'Confiable' sin medida",
+    "justificacion": "Construir un modelo predictivo exige investigacion que el equipo no sabe dimensionar: E = 1 (no 0, porque el resultado esperado, un numero por semana, si esta claro). 'Confiable' no tiene margen de error ni medida, por eso T = 0 aunque el escenario si describa una salida observable."
+  },
+  {
+    "titulo_hu": "HU-89 Productos sin movimiento",
+    "hu": "Como analista de inventarios quiero consultar todos los productos sin movimiento de todas las bodegas y todas las regionales desde que existe la empresa, para saber cuales productos no han tenido movimiento",
+    "ca": "Escenario: producto sin movimiento\nDado que el producto \"Termo acero 1 L\" de la bodega Bucaramanga no registra entradas ni salidas desde el 2026-05-02\nCuando el analista consulta los productos sin movimiento por mas de 180 dias el 2026-11-10\nEntonces aparece \"Termo acero 1 L\" con 192 dias sin movimiento y 35 unidades en existencia",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 1,
+    "E": 1,
+    "S": 2,
+    "T": 2,
+    "C": 2,
+    "G": 2,
+    "errores": [
+      7,
+      53
+    ],
+    "evidencias": [
+      {
+        "error": 7,
+        "donde": "hu",
+        "fragmento": "para saber cuales productos no han tenido movimiento",
+        "sutil": false
+      },
+      {
+        "error": 53,
+        "donde": "hu",
+        "fragmento": "de todas las bodegas y todas las regionales desde que existe la empresa",
+        "sutil": true
+      }
+    ],
+    "trampas": [],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "perfil_estudiante": "el que escribe el beneficio repitiendo la funcionalidad para llenar el espacio",
+    "foco_lote": "valor y estimabilidad",
+    "hu_corregida": "Como analista de inventarios quiero consultar los productos que llevan mas de 180 dias sin movimiento en cada bodega, para proponer su liquidacion o traslado antes de que se venzan o se vuelvan obsoletos",
+    "motivo_principal": "El beneficio repite la funcionalidad",
+    "motivo_secundario": "Alcance sin limites (todas las bodegas, desde siempre)",
+    "justificacion": "'Para saber cuales no han tenido movimiento' es lo mismo que consultarlos, asi que no se ve el valor real: V = 1 (el rol si es concreto). 'Todas las bodegas desde que existe la empresa' no pone limites de periodo ni de volumen, por eso E = 1; el escenario de 180 dias muestra que si habia un umbral razonable."
+  },
+  {
+    "titulo_hu": "HU-90 Aprobacion de ajustes grandes por merma",
+    "hu": "Como auditor de inventarios quiero aprobar o rechazar los ajustes por merma que superen $2.000.000, de forma segura (solo con mi usuario y un codigo de verificacion enviado a mi celular), para que ningun ajuste grande baje el inventario sin que yo lo revise",
+    "ca": "Escenario 1: Aprobacion con codigo correcto\nDado que el ajuste AJ-551 por merma de $2.350.000 esta \"Pendiente de aprobacion\"\nCuando el auditor lo aprueba ingresando el codigo de verificacion que recibio en su celular\nEntonces el ajuste AJ-551 queda \"Aprobado\" y se descuenta del inventario\n\nEscenario 2: Codigo incorrecto\nDado que el ajuste AJ-551 esta \"Pendiente de aprobacion\"\nCuando el auditor ingresa un codigo de verificacion errado\nEntonces el ajuste AJ-551 sigue \"Pendiente de aprobacion\" y se muestra \"Codigo invalido\"\n\nEscenario 3: Ajuste por debajo del tope\nDado que se registra el ajuste AJ-552 por merma de $480.000\nCuando se guarda el ajuste\nEntonces el ajuste AJ-552 se aplica sin pedir aprobacion del auditor",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "C": 2,
+    "G": 2,
+    "errores": [],
+    "evidencias": [],
+    "trampas": [
+      "Palabra con cara de vaga pero medida: 'de forma segura (solo con mi usuario y un codigo de verificacion...)'"
+    ],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "perfil_estudiante": "el que entendio la plantilla despues de la retroalimentacion del primer corte",
+    "foco_lote": "valor y estimabilidad",
+    "hu_corregida": "",
+    "motivo_principal": "HU correcta: 'segura' esta definida en la misma frase",
+    "motivo_secundario": "",
+    "justificacion": "'De forma segura' queda definida por el segundo factor, asi que T y C se mantienen en 2. Aprobar o rechazar es una sola decision sobre el mismo ajuste, y los escenarios cubren aprobacion, codigo errado y limite del monto."
+  },
+  {
+    "titulo_hu": "HU-91 Registro de vehiculos de transportadoras en porteria",
+    "hu": "Como usuario quiero registrar la placa del vehiculo, el nombre y la cedula del conductor cuando una transportadora llega a la porteria a recoger mercancia, para saber que vehiculos estan dentro de la planta en cada momento",
+    "ca": "1. Crear formulario de ingreso con placa, nombre y cedula.\n2. Validar en el backend el formato de la placa (3 letras y 3 numeros).\n3. Guardar el registro en la tabla ingresos_porteria.\n4. Hacer el endpoint GET /vehiculos-dentro.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "No",
+    "I": 2,
+    "N": 2,
+    "V": 1,
+    "E": 2,
+    "S": 2,
+    "T": 1,
+    "C": 2,
+    "G": 0,
+    "errores": [
+      17,
+      1
+    ],
+    "evidencias": [
+      {
+        "error": 17,
+        "donde": "ca",
+        "fragmento": "1. Crear formulario de ingreso con placa, nombre y cedula.",
+        "sutil": false
+      },
+      {
+        "error": 1,
+        "donde": "hu",
+        "fragmento": "Como usuario",
+        "sutil": false
+      }
+    ],
+    "trampas": [
+      "'y' legitimo: 'el nombre y la cedula del conductor' une dos datos"
+    ],
+    "ruido_redaccion": [
+      "tildes omitidas",
+      "spanglish (backend, endpoint)"
+    ],
+    "perfil_estudiante": "el que piensa como programador y escribe los CA como su lista de pendientes",
+    "foco_lote": "verificabilidad y Gherkin",
+    "hu_corregida": "Como vigilante de porteria quiero registrar la placa del vehiculo, el nombre y la cedula del conductor cuando una transportadora llega a la porteria a recoger mercancia, para saber que vehiculos estan dentro de la planta en cada momento",
+    "motivo_principal": "CA escritos como lista de tareas de desarrollo",
+    "motivo_secundario": "Rol generico 'usuario'",
+    "justificacion": "Los criterios son pendientes de programacion (formulario, backend, tabla, endpoint), no comportamientos: G = 0 y T = 1 (no 0, porque la regla de la placa si se puede comprobar). 'Usuario' no dice quien registra en porteria; V = 1 porque el beneficio si es claro."
+  },
+  {
+    "titulo_hu": "HU-92 Auxiliar obligatorio en rutas pesadas",
+    "hu": "Como coordinador de flota quiero que toda ruta de mas de 1.500 kg de carga tenga asignado al menos un auxiliar de reparto antes de poder publicarla, para que el conductor no tenga que descargar solo y se demore en las entregas",
+    "ca": "Escenario 1: Ruta pesada sin auxiliar\nCuando el coordinador intenta publicar la ruta R-21, de 1.820 kg, sin auxiliar asignado\nEntonces el sistema no publica la ruta y muestra \"La ruta R-21 (1.820 kg) requiere al menos un auxiliar\"\n\nEscenario 2: Ruta liviana sin auxiliar\nDado que la ruta R-22 tiene 900 kg de carga y no tiene auxiliar asignado\nCuando el coordinador la publica\nEntonces la ruta R-22 queda en estado \"Publicada\"",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Parcial",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "C": 2,
+    "G": 1,
+    "errores": [
+      59
+    ],
+    "evidencias": [
+      {
+        "error": 59,
+        "donde": "ca",
+        "fragmento": "",
+        "sutil": true
+      }
+    ],
+    "trampas": [],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "perfil_estudiante": "el que copia y pega escenarios y no revisa que queden completos",
+    "foco_lote": "verificabilidad y Gherkin",
+    "hu_corregida": "",
+    "motivo_principal": "Escenario sin 'Dado': no fija el estado inicial",
+    "motivo_secundario": "",
+    "justificacion": "Casi correcta: la HU y el segundo escenario estan bien, pero el primero arranca en el 'Cuando' y deja el estado inicial metido en esa linea. G = 1 porque la estructura falla en un escenario; T se mantiene en 2 porque los datos (1.820 kg, mensaje) permiten comprobarlo."
+  },
+  {
+    "titulo_hu": "HU-93 Entrega de turno en bodega",
+    "hu": "Como supervisor de bodega quiero registrar la entrega de turno con los pedidos que quedan pendientes por alistar, para que el supervisor que recibe sepa exactamente con que arranca",
+    "ca": "Escenario 1\nDado que hago clic en el boton \"Cerrar turno\"\nCuando lleno el formulario y le doy guardar\nEntonces todo queda bien guardado\n\nEscenario 2\nDado que entro a la pantalla de entrega de turno\nCuando diligencio los pendientes y le doy al boton guardar\nEntonces la entrega de turno queda correctamente registrada",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Parcial",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 0,
+    "C": 2,
+    "G": 1,
+    "errores": [
+      57,
+      20,
+      61
+    ],
+    "evidencias": [
+      {
+        "error": 57,
+        "donde": "ca",
+        "fragmento": "Entonces todo queda bien guardado",
+        "sutil": false
+      },
+      {
+        "error": 20,
+        "donde": "ca",
+        "fragmento": "Dado que hago clic en el boton \"Cerrar turno\"",
+        "sutil": false
+      },
+      {
+        "error": 61,
+        "donde": "ca",
+        "fragmento": "Cuando diligencio los pendientes y le doy al boton guardar",
+        "sutil": true
+      }
+    ],
+    "trampas": [],
+    "ruido_redaccion": [
+      "tildes omitidas",
+      "registro oral (le doy guardar)"
+    ],
+    "perfil_estudiante": "el apurado que entrega a ultima hora",
+    "foco_lote": "verificabilidad y Gherkin",
+    "hu_corregida": "",
+    "motivo_principal": "Resultado no observable: 'todo queda bien guardado'",
+    "motivo_secundario": "Pasos de interfaz y dos escenarios que prueban lo mismo",
+    "justificacion": "La historia esta bien, pero los resultados ('bien guardado', 'correctamente registrada') no dicen que debe verse ni con que datos: T = 0. Los pasos son clics y pantallas, y los dos escenarios prueban lo mismo con otras palabras, por eso G = 1."
+  },
+  {
+    "titulo_hu": "HU-94 Lectura del QR de la estiba al cargar el camion",
+    "hu": "Como montacarguista quiero leer el codigo QR de cada estiba al subirla al camion y que el sistema me confirme si pertenece a la ruta de ese camion, para no cargar estibas de otra ruta y tener que bajarlas despues",
+    "ca": "Escenario 1: Estiba de la ruta correcta\nDado que el camion SXT-123 esta asignado a la ruta R-07 y la estiba EST-0457 pertenece a la ruta R-07\nCuando el montacarguista lee el QR de la estiba EST-0457 en el muelle 3\nEntonces el sistema confirma \"Estiba correcta - R-07\" y la marca como cargada\n\nEscenario 2: Estiba de otra ruta\nDado que el camion SXT-123 esta asignado a la ruta R-07 y la estiba EST-0460 pertenece a la ruta R-09\nCuando el montacarguista lee el QR de la estiba EST-0460 en el muelle 3\nEntonces el sistema muestra \"Estiba de la ruta R-09 - no cargar\" y no la marca como cargada",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "C": 2,
+    "G": 2,
+    "errores": [],
+    "evidencias": [],
+    "trampas": [
+      "Tecnologia que es parte del negocio: 'leer el codigo QR de cada estiba'",
+      "Pronombre con referente evidente: 'bajarlas' remite a las estibas de la misma frase"
+    ],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "perfil_estudiante": "el que hizo pruebas en la bodega de su practica antes de escribir",
+    "foco_lote": "verificabilidad y Gherkin",
+    "hu_corregida": "",
+    "motivo_principal": "HU correcta con escenarios de exito y rechazo",
+    "motivo_secundario": "",
+    "justificacion": "El QR es la forma en que se identifican las estibas en la operacion, no una imposicion tecnica. Leer y confirmar son la misma accion vista desde el usuario, y los escenarios tienen datos y resultados observables."
+  },
+  {
+    "titulo_hu": "HU-95 Historial de novedades de una guia",
+    "hu": "Como agente de servicio al cliente quiero buscar una guia por su numero y ver todas las novedades que ha tenido (direccion errada, destinatario ausente, reprogramacion) en orden cronologico, para responderle al cliente en la misma llamada",
+    "ca": "Escenario: consultar novedades\nDado que soy agente de servicio al cliente\nCuando busco la guia 4471\nEntonces veo sus novedades en orden cronologico y la consulta responde rapido y se ve ordenada",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 0,
+    "C": 2,
+    "G": 1,
+    "errores": [
+      18,
+      "Precondicion que describe al actor en vez del estado de los datos"
+    ],
+    "evidencias": [
+      {
+        "error": 18,
+        "donde": "ca",
+        "fragmento": "la consulta responde rapido y se ve ordenada",
+        "sutil": false
+      },
+      {
+        "error": "Precondicion que describe al actor en vez del estado de los datos",
+        "donde": "ca",
+        "fragmento": "Dado que soy agente de servicio al cliente",
+        "sutil": true
+      }
+    ],
+    "trampas": [],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "perfil_estudiante": "el que llena los escenarios con lo primero que se le ocurre",
+    "foco_lote": "verificabilidad y Gherkin",
+    "hu_corregida": "",
+    "motivo_principal": "CA subjetivo: 'responde rapido y se ve ordenada'",
+    "motivo_secundario": "El 'Dado' dice quien soy y no que novedades tiene la guia (error fuera del catalogo)",
+    "justificacion": "El resultado depende de opiniones ('rapido', 'se ve ordenada'), por eso T = 0. El 'Dado' describe al actor y no las novedades registradas de la guia 4471, asi que no hay contra que comparar el orden; G queda en 1 porque la estructura Dado/Cuando/Entonces si se respeta."
+  },
+  {
+    "titulo_hu": "HU-96 Bloqueo de importados sin sticker en español",
+    "hu": "Como sistema quiero bloquear la salida de producto importado que no tenga el sticker en español, tomando la informacion del registro de importaciones que va a construir el equipo de comercio exterior, para cumplir con la norma de rotulado",
+    "ca": "Escenario: producto sin sticker\nDado que un producto importado no tiene sticker\nCuando se intenta despachar\nEntonces se bloquea",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 0,
+    "N": 2,
+    "V": 1,
+    "E": 2,
+    "S": 2,
+    "T": 1,
+    "C": 2,
+    "G": 1,
+    "errores": [
+      2,
+      11,
+      22
+    ],
+    "evidencias": [
+      {
+        "error": 2,
+        "donde": "hu",
+        "fragmento": "Como sistema",
+        "sutil": false
+      },
+      {
+        "error": 11,
+        "donde": "hu",
+        "fragmento": "tomando la informacion del registro de importaciones que va a construir el equipo de comercio exterior",
+        "sutil": true
+      },
+      {
+        "error": 22,
+        "donde": "ca",
+        "fragmento": "Dado que un producto importado no tiene sticker",
+        "sutil": true
+      }
+    ],
+    "trampas": [
+      "Restriccion legal que no es decision tecnica: 'cumplir con la norma de rotulado'"
+    ],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "perfil_estudiante": "el que redacta desde el punto de vista del software",
+    "foco_lote": "general",
+    "hu_corregida": "Como coordinador de despachos quiero que no se pueda despachar un producto importado que en la recepcion quedo marcado sin sticker en español, para cumplir con la norma de rotulado",
+    "motivo_principal": "Rol equivocado: 'Como sistema'",
+    "motivo_secundario": "Depende de un registro que otro equipo va a construir; escenario sin datos",
+    "justificacion": "El sistema no es un rol con necesidades: V = 1 (no 0, porque el beneficio normativo es claro). Usa datos de un registro que otro equipo aun no construye, por eso I = 0. El escenario no dice que producto ni que mensaje se espera: T y G en 1. Cumplir la norma de rotulado no baja N."
+  },
+  {
+    "titulo_hu": "HU-97 Registro de visitantes con induccion de seguridad",
+    "hu": "Como vigilante de porteria quiero registrar a cada visitante de la bodega con su nombre y numero de cedula y la empresa que representa, y no dejarlo pasar si no ha aprobado la induccion de seguridad del dia, para cumplir el reglamento de seguridad industrial de la bodega",
+    "ca": "Escenario 1: Visitante con induccion aprobada\nDado que el visitante Mario Silva, CC 91.234.567, de \"Auditores SAS\", aprobo la induccion de seguridad el 2026-11-12\nCuando el vigilante registra su ingreso ese dia a las 9:15\nEntonces el ingreso queda registrado con fecha y hora 2026-11-12 09:15 y Mario Silva aparece en el listado de visitantes dentro de la bodega\n\nEscenario 2: Visitante sin induccion\nDado que la visitante Laura Mejia, CC 1.098.765.432, no ha presentado la induccion de seguridad del 2026-11-12\nCuando el vigilante intenta registrar su ingreso\nEntonces el sistema no permite el ingreso y muestra \"Debe aprobar la induccion de seguridad\"",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "C": 2,
+    "G": 2,
+    "errores": [],
+    "evidencias": [],
+    "trampas": [
+      "'y' legitimo: 'nombre y numero de cedula' une datos del visitante",
+      "Negacion simple y clara: 'no dejarlo pasar si no ha aprobado la induccion'",
+      "Restriccion del reglamento de seguridad industrial, no decision tecnica"
+    ],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "perfil_estudiante": "la que trabajo en seguridad industrial y escribe con cuidado",
+    "foco_lote": "general",
+    "hu_corregida": "",
+    "motivo_principal": "HU correcta: registro con restriccion de ingreso clara",
+    "motivo_secundario": "",
+    "justificacion": "Registrar al visitante y negarle el paso sin induccion son la misma regla de control de ingreso, no dos objetivos. La negacion es simple y los escenarios cubren ingreso permitido y rechazado con datos concretos."
+  },
+  {
+    "titulo_hu": "HU-98 Aviso de mantenimiento preventivo por horometro",
+    "hu": "Como tecnico de mantenimiento de equipos quiero que se avise cuando a un montacargas le falten 20 horas de horometro para su mantenimiento preventivo, con una ventana emergente en la esquina superior derecha de la pantalla de inicio, para programar el mantenimiento antes de que el equipo se vare en plena operacion",
+    "ca": "Escenario 1: Faltan 20 horas\nDado que el montacargas MC-04 tiene programado el mantenimiento preventivo a las 500 horas y su ultima lectura de horometro fue de 475 horas\nCuando se registra una lectura de 480 horas\nEntonces se genera la alerta \"MC-04: faltan 20 horas para mantenimiento preventivo\"\n\nEscenario 2: Aun no esta cerca\nDado que el montacargas MC-05 tiene programado el mantenimiento preventivo a las 500 horas\nCuando se registra una lectura de 470 horas\nEntonces no se genera ninguna alerta para MC-05",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 1,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "C": 1,
+    "G": 2,
+    "errores": [
+      48,
+      31
+    ],
+    "evidencias": [
+      {
+        "error": 48,
+        "donde": "hu",
+        "fragmento": "con una ventana emergente en la esquina superior derecha de la pantalla de inicio",
+        "sutil": false
+      },
+      {
+        "error": 31,
+        "donde": "hu",
+        "fragmento": "quiero que se avise cuando a un montacargas le falten 20 horas",
+        "sutil": true
+      }
+    ],
+    "trampas": [],
+    "ruido_redaccion": [
+      "tildes omitidas",
+      "regionalismo (se vare)"
+    ],
+    "perfil_estudiante": "el que imagina la pantalla pero no dice quien hace que",
+    "foco_lote": "general",
+    "hu_corregida": "Como tecnico de mantenimiento de equipos quiero recibir un aviso cuando a un montacargas le falten 20 horas de horometro para su mantenimiento preventivo, para programar el mantenimiento antes de que el equipo se vare en plena operacion",
+    "motivo_principal": "Dicta la interfaz (ventana emergente y su posicion)",
+    "motivo_secundario": "Impersonal: 'que se avise' no dice a quien",
+    "justificacion": "Fijar una ventana emergente en una esquina de la pantalla es decidir el diseño: N = 1 (no 0, porque no impone tecnologia). 'Que se avise' no dice si el aviso le llega al tecnico, al jefe de bodega o a otro, por eso C = 1; el umbral de 20 horas si es claro y comprobable."
+  },
+  {
+    "titulo_hu": "HU-99 lo del combustible",
+    "hu": "Como conductor y tambien como jefe de flota y contador quiero lo del combustible bien hecho y sin enredos, que no sea que no se registre el tanqueo si no es de la estacion del convenio, con lo que salga del modulo de convenios que todavia no esta",
+    "ca": "Dado que el conductor tanquea en la estacion\nEntonces todo debe quedar controlado",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Parcial",
+    "I": 0,
+    "N": 2,
+    "V": 0,
+    "E": 0,
+    "S": 1,
+    "T": 0,
+    "C": 0,
+    "G": 1,
+    "errores": [
+      34,
+      39,
+      24,
+      5,
+      12,
+      11,
+      19,
+      57
+    ],
+    "evidencias": [
+      {
+        "error": 34,
+        "donde": "hu",
+        "fragmento": "lo del combustible bien hecho y sin enredos",
+        "sutil": false
+      },
+      {
+        "error": 39,
+        "donde": "hu",
+        "fragmento": "Como conductor y tambien como jefe de flota y contador",
+        "sutil": false
+      },
+      {
+        "error": 24,
+        "donde": "hu",
+        "fragmento": "que no sea que no se registre el tanqueo si no es de la estacion del convenio",
+        "sutil": false
+      },
+      {
+        "error": 5,
+        "donde": "hu",
+        "fragmento": "",
+        "sutil": false
+      },
+      {
+        "error": 12,
+        "donde": "hu",
+        "fragmento": "quiero lo del combustible",
+        "sutil": false
+      },
+      {
+        "error": 11,
+        "donde": "hu",
+        "fragmento": "con lo que salga del modulo de convenios que todavia no esta",
+        "sutil": true
+      },
+      {
+        "error": 19,
+        "donde": "ca",
+        "fragmento": "",
+        "sutil": false
+      },
+      {
+        "error": 57,
+        "donde": "ca",
+        "fragmento": "Entonces todo debe quedar controlado",
+        "sutil": false
+      }
+    ],
+    "trampas": [],
+    "ruido_redaccion": [
+      "tildes omitidas",
+      "registro oral (que no sea que)"
+    ],
+    "perfil_estudiante": "el que escribe como habla y quiere quedar bien con todos",
+    "foco_lote": "general",
+    "hu_corregida": "Como conductor quiero registrar cada tanqueo con los galones, el valor y la estacion, sin que se pueda registrar un tanqueo hecho en una estacion que no sea del convenio, para que me reconozcan el combustible en la legalizacion del viaje",
+    "motivo_principal": "El nucleo de lo pedido es vago ('lo del combustible bien hecho y sin enredos')",
+    "motivo_secundario": "Tres roles, negacion enredada, sin beneficio, dependencia de un modulo inexistente y escenario sin 'Cuando'",
+    "justificacion": "Inservible: no se sabe que se quiere hacer con el combustible (C, T y E en 0) y la negacion encadenada admite lecturas opuestas. No tiene beneficio (V = 0), junta tres roles (S = 1 porque el tema si es uno solo) y depende de un modulo que no existe (I = 0). El escenario no tiene 'Cuando' y su resultado no es observable."
+  },
+  {
+    "titulo_hu": "HU-100 Costo de devoluciones de envios rechazados",
+    "hu": "Como emprendedor que vende por Instagram y despacha con la transportadora quiero ver cuanto me han cobrado en el mes por los envios que el destinatario rechazo y fueron devueltos, para decidir si sigo ofreciendo pago contraentrega",
+    "ca": "Escenario: devoluciones del mes\nDado que en noviembre de 2026 el emprendedor tuvo 3 envios rechazados por el destinatario con un cobro de retorno de $9.000 cada uno\nCuando consulta las devoluciones de noviembre de 2026\nEntonces ve 3 envios devueltos y un total cobrado de $27.000",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 1,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "C": 2,
+    "G": 2,
+    "errores": [
+      45
+    ],
+    "evidencias": [
+      {
+        "error": 45,
+        "donde": "hu",
+        "fragmento": "quiero ver cuanto me han cobrado en el mes por los envios que el destinatario rechazo y fueron devueltos",
+        "sutil": true
+      }
+    ],
+    "trampas": [
+      "Rol que suena generico pero esta acotado: 'emprendedor que vende por Instagram y despacha con la transportadora'"
+    ],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "perfil_estudiante": "la que vende por redes y escribe desde su propia experiencia",
+    "foco_lote": "general",
+    "hu_corregida": "Como emprendedor que vende por Instagram y despacha con la transportadora quiero ver el total del mes que me cobraron por el retorno de los envios que el destinatario rechazo, tomando el valor de retorno que la transportadora ya liquida en cada guia devuelta, para decidir si sigo ofreciendo pago contraentrega",
+    "motivo_principal": "Dependencia implicita: da por hecho que el cobro de cada devolucion ya se registra",
+    "motivo_secundario": "",
+    "justificacion": "Casi correcta: para mostrar el total hace falta que cada devolucion tenga registrado su cobro de retorno, y ninguna historia lo pide. I queda en 1 y no en 0 porque no nombra un modulo pendiente, solo supone un dato que quiza ya exista en la liquidacion de guias."
+  }
+]

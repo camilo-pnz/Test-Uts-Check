@@ -1,0 +1,1139 @@
+[
+  // =========================================================================
+  // LOTE 1: HU-01 a HU-13 (Perfil dominante: El estudiante que domina el negocio clínico pero descuida el alcance o la verificabilidad del Gherkin)
+  // =========================================================================
+  {
+    "titulo_hu": "HU-01 Clasificación de triage en urgencias",
+    "hu": "Como medico de urgencias kiero registrar los signos vitales y el motivo de consulta de un paciente al ingreso para asignarle el nivel de triage (I a V) y priorizar la atencion de los casos con riesgo vital inmediato",
+    "ca": "Escenario 1: Asignación automática de Triage I por compromiso vital\nDado que ingresa un paciente a admisión de urgencias con saturación de oxígeno de 82% y escala de coma de Glasgow de 7/15\nCuando el médico de urgencias registra estos signos vitales en la valoración inicial\nEntonces el sistema clasifica al paciente en \"Triage I - Atención Inmediata\" y lo ubica en el primer lugar de la lista de reanimación con tiempo máximo de espera de 0 minutos.\n\nEscenario 2: Asignación de Triage IV para consulta prioritaria no vital\nDado que el paciente presenta dolor faríngeo de 2 días de evolución con temperatura de 37.6 °C, presión arterial de 120/80 mmHg y frecuencia cardíaca de 78 lpm\nCuando el médico guarda la valoración de triage\nEntonces el episodio queda clasificado como \"Triage IV\" con tiempo estimado de atención de hasta 120 minutos.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "G": 2,
+    "errores": [],
+    "ruido_redaccion": [
+      "ortografía",
+      "tildes omitidas",
+      "tecleos mal escritos",
+      "falta de puntuación"
+    ],
+    "motivo_principal": "Ninguno (cumple todos los criterios)",
+    "motivo_secundario": "",
+    "justificacion": "Más allá de las tildes omitidas y el 'kiero', la historia identifica un rol clínico concreto, una necesidad puntual y el beneficio crítico de priorizar el riesgo vital. Los escenarios en Gherkin usan parámetros clínicos reales y verificables según la resolución colombiana de Triage."
+  },
+  {
+    "titulo_hu": "HU02 - Prescripcion de medicamentos ambulatorios",
+    "hu": "Como médico especialista de consulta externa quiero formular los medicamentos con su denominación común internacional (DCI), dosis, vía de administración y duración del tratamiento para formularle los medicamentos al paciente en la consulta.",
+    "ca": "Escenario 1: Formulación válida en DCI\nDado que el médico especialista tiene abierta la evolución clínica del paciente con diagnóstico \"I10X - Hipertensión esencial\"\nCuando prescribe \"Losartán 50 mg tableta\", vía oral, 1 tableta cada 12 horas durante 30 días\nEntonces el sistema genera la orden médica con cantidad total de 60 tabletas en estado \"Vigente para dispensación\".\n\nEscenario 2: Bloqueo por intento de prescribir marca comercial\nDado que la normativa vigente exige prescripción en denominación común internacional\nCuando el médico intenta guardar una fórmula digitando el nombre comercial \"Cozaar\"\nEntonces el sistema impide el guardado y sugiere seleccionar el principio activo \"Losartán\".",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 1,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "G": 2,
+    "errores": [
+      7
+    ],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "motivo_principal": "El beneficio ('para formularle los medicamentos al paciente en la consulta') repite con otras palabras la misma funcionalidad del 'quiero'.",
+    "motivo_secundario": "",
+    "justificacion": "Los escenarios de aceptación son impecables y reflejan muy bien la norma de prescribir en DCI y calcular la cantidad total del tratamiento. Sin embargo, penalizo el criterio Valiosa (V=1) porque el 'para qué' es redundante: decir 'quiero formular medicamentos... para formularle medicamentos' no explica el beneficio real (evitar errores de medicación y permitir la dispensación exacta en farmacia)."
+  },
+  {
+    "titulo_hu": "HU_03_Kardex_Administracion_Dosis",
+    "hu": "Como enfermero jefe de hospitalización quiero registrar la aplicación de cada dosis de medicamento en la hoja de administración del paciente hospitalizado verificando la hora programada y el lote administrado para asegurar el cumplimiento horario del tratamiento y evitar duplicidad de dosis entre turnos.",
+    "ca": "Escenario 1: Registro oportuno en ventana horaria\nDado que el paciente en la cama \"302-A\" tiene prescrita \"Ceftriaxona 1 g IV\" programada para las 14:00\nCuando el enfermero registra la administración a las 14:10 ingresando el lote \"L9921\" y vía intravenosa\nEntonces la dosis de las 14:00 cambia a estado \"Administrada\" con marca de tiempo 14:10 y el nombre del enfermero responsable.\n\nEscenario 2: Alerta por intento de doble administración\nDado que la dosis de las 14:00 de \"Ceftriaxona 1 g IV\" ya figura en estado \"Administrada\" por el turno anterior\nCuando otro enfermero intenta registrar nuevamente la aplicación de esa misma dosis de las 14:00\nEntonces el sistema bloquea el registro y muestra la alerta \"Esta dosis ya fue administrada a las 14:10\".",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "G": 2,
+    "errores": [],
+    "ruido_redaccion": [],
+    "motivo_principal": "Ninguno (cumple todos los criterios)",
+    "motivo_secundario": "",
+    "justificacion": "Excelente historia de usuario: aborda un riesgo clínico real (la doble dosificación en cambios de turno de enfermería) y sus escenarios en Gherkin son completamente verificables y atómicos."
+  },
+  {
+    "titulo_hu": "HU-04 Sala de espera de teleconsulta",
+    "hu": "Como paciente con cita programada quiero ingresar a la sala de espera virtual de mi teleconsulta desde el enlace de confirmación verificando mi cámara y micrófono para ser atendido por el médico especialista sin desplazamientos al hospital.",
+    "ca": "Escenario: Flujo de ingreso y atención completa\nDado que el paciente tiene una teleconsulta de Dermatología programada hoy a las 09:00 y son las 08:50\nCuando ingresa al enlace de la cita y confirma la prueba de audio y video\nEntonces su estado en la agenda del especialista cambia a \"Paciente en sala virtual\"\nY cuando el médico especialista finaliza con el paciente anterior e inicia la videollamada\nY cuando el médico diligencia la historia clínica y le envía la incapacidad al correo\nEntonces la cita queda cerrada.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Parcial",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "G": 1,
+    "errores": [
+      19
+    ],
+    "ruido_redaccion": [],
+    "motivo_principal": "El escenario Gherkin encadena múltiples bloques 'Cuando' después del primer 'Entonces', mezclando la entrada del paciente a la sala con el cierre de la consulta y el envío de incapacidad por parte del médico.",
+    "motivo_secundario": "",
+    "justificacion": "El enunciado de la historia delimita muy bien el alcance al ingreso del paciente a la sala de espera virtual. El error está en el Gherkin: después del primer 'Entonces' agregaste dos 'Y cuando' ejecutados por el médico (iniciar llamada, evolucionar y enviar incapacidad), mezclando varios comportamientos y actores en un solo escenario."
+  },
+  {
+    "titulo_hu": "HU 5 - Alerta de interaccion medicamentosa",
+    "hu": "Como químico farmacéutico de dispensación quiero que el sistema valide las interacciones farmacológicas severas entre los medicamentos de una fórmula antes de entregarlos para prevenir reacciones adversas graves en el paciente.",
+    "ca": "Escenario: Detección de interacción\nDado que el paciente tiene una fórmula médica en farmacia\nCuando el químico farmacéutico revisa los medicamentos formulados\nEntonces el sistema muestra de forma clara y amigable si hay interacciones peligrosas.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 0,
+    "G": 1,
+    "errores": [
+      18,
+      22
+    ],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "motivo_principal": "El escenario Gherkin carece de datos concretos (no menciona principios activos ni nivel de severidad) y utiliza criterios subjetivos ('de forma clara y amigable').",
+    "motivo_secundario": "",
+    "justificacion": "La historia plantea una necesidad farmacéutica de alto valor, pero el escenario Gherkin no se puede probar: no especificaste qué par de fármacos entra (p. ej., Warfarina + Ácido Acetilsalicílico) ni qué acción toma el sistema, limitándote a pedir que se muestre 'de forma clara y amigable' (T=0, G=1)."
+  },
+  {
+    "titulo_hu": "HU-06 Validación y firma de resultados de laboratorio",
+    "hu": "Como bacteriólogo de laboratorio clínico quiero validar los resultados analíticos de un hemograma comparándolos contra los valores de referencia por edad y sexo del paciente para liberar el informe oficial en la historia clínica y notificar hallazgos críticos al médico tratante.",
+    "ca": "Escenario 1: Validación de resultado con alerta de valor pánico\nDado que se procesó la muestra \"M-8821\" de un paciente adulto con resultado de Hemoglobina en 5.8 g/dL (rango normal 13.5 a 17.5 g/dL y umbral crítico menor a 7.0 g/dL)\nCuando el bacteriólogo valida y firma digitalmente el resultado tras confirmar el procesamiento por duplicado\nEntonces el informe pasa a estado \"Validado\" en la historia clínica, se marca con bandera \"Valor Crítico / Pánico\" y se genera una notificación inmediata al médico de urgencias o piso responsable.\n\nEscenario 2: Bloqueo de firma si faltan parámetros obligatorios del perfil\nDado que el hemograma tipo IV requiere los valores de leucocitos, hemoglobina, hematocrito y recuento de plaquetas\nY el campo de recuento de plaquetas se encuentra vacío\nCuando el bacteriólogo intenta firmar el informe\nEntonces el sistema impide la validación e indica \"No se puede firmar un perfil con analitos pendientes de resultado\".",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "G": 2,
+    "errores": [],
+    "ruido_redaccion": [],
+    "motivo_principal": "Ninguno (cumple todos los criterios)",
+    "motivo_secundario": "",
+    "justificacion": "Trabajo sobresaliente: el rol y el beneficio están perfectamente alineados con la operación de un laboratorio clínico, y los escenarios en Gherkin especifican umbrales numéricos reales (Hemoglobina de 5.8 g/dL frente a umbral crítico de 7.0 g/dL)."
+  },
+  {
+    "titulo_hu": "HU7 Descarga de autorizaciones por cuidador",
+    "hu": "Como cuidador autorizado del paciente quiero descargar las órdenes de exámenes diagnósticos y autorizaciones de procedimientos de mi familiar adulto mayor registrado a mi cargo",
+    "ca": "Escenario 1: Descarga permitida con vínculo de cuidador vigente\nDado que el usuario con documento 1098445123 está registrado y verificado como \"Cuidador autorizado\" del paciente mayor de 75 años con documento 13801234\nCuando selecciona la orden vigente de \"Ecocardiograma transtorácico\" del perfil de su familiar\nEntonces el sistema descarga el documento PDF de la orden médica junto con el código de autorización de la aseguradora.\n\nEscenario 2: Acceso denegado a notas confidenciales de psicología\nDado que el cuidador autorizado tiene permiso únicamente sobre órdenes, fórmulas y citas\nCuando intenta abrir las notas de evolución confidencial de salud mental del paciente\nEntonces el sistema restringe la visualización indicando que ese documento está protegido por reserva de historia clínica.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 0,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "G": 2,
+    "errores": [
+      5
+    ],
+    "ruido_redaccion": [
+      "tildes omitidas",
+      "falta de punto final"
+    ],
+    "motivo_principal": "Beneficio ausente en el enunciado de la HU (olvidó escribir el 'para...').",
+    "motivo_secundario": "",
+    "justificacion": "Los escenarios de aceptación son excelentes e incluso contemplan la reserva legal de la historia clínica frente al cuidador. Sin embargo, dejaste truncado el enunciado de la HU sin la cláusula 'para...', por lo que según la rúbrica el criterio Valiosa cae a 0 al no declararse el beneficio."
+  },
+  {
+    "titulo_hu": "HU-08 Auditoría de cuentas médicas y glosas",
+    "hu": "Como auditor médico de facturación quiero cruzar los medicamentos e insumos cobrados en la prefactura de hospitalización contra las notas de administración de enfermería usando una tabla en Vue.js con filas rojas #FF4D4D y un microservicio en Go conectado a Oracle para evitar que las EPS nos devuelvan facturas por glosas de soportes.",
+    "ca": "Escenario: Detección de insumo facturado sin registro de aplicación\nDado que la prefactura de la estancia \"EST-409\" incluye 5 ampollas de \"Omeprazol 40 mg\"\nY en el registro de administración de enfermería solo figuran 3 ampollas aplicadas al paciente\nCuando el auditor médico ejecuta la validación de pertinencia de la cuenta\nEntonces el sistema marca una inconsistencia por 2 ampollas sin soporte clínico antes de emitir la factura electrónica.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 0,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "G": 2,
+    "errores": [
+      9,
+      14
+    ],
+    "ruido_redaccion": [],
+    "motivo_principal": "Impone stack tecnológico y detalles de diseño visual (Vue.js, color hexadecimal #FF4D4D, Go y Oracle) directamente en el enunciado de la HU.",
+    "motivo_secundario": "Exceso de detalle de implementación que anula la negociación con el equipo de desarrollo.",
+    "justificacion": "El problema de negocio (evitar glosas de las EPS por insumos no soportados en notas de enfermería) y el escenario Gherkin están muy bien planteados. No obstante, arruinaste la Negociabilidad (N=0) al exigir Vue.js, colores hexadecimales, Go y Oracle dentro del enunciado de la historia."
+  },
+  {
+    "titulo_hu": "HU 09 - Consulta de historia clinica",
+    "hu": "Como usuario quiero ver la historia clínica para tener la información del paciente.",
+    "ca": "Escenario: Ver historia\nDado que soy un usuario en el sistema del hospital\nCuando consulto la historia clínica\nEntonces puedo ver la historia clínica del paciente.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 1,
+    "E": 2,
+    "S": 2,
+    "T": 1,
+    "G": 1,
+    "errores": [
+      1,
+      7,
+      16,
+      22
+    ],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "motivo_principal": "Rol genérico ('usuario') crítico en un dominio con reserva legal de datos sensibles, beneficio tautológico y escenario Gherkin que solo repite el enunciado sin datos concretos.",
+    "motivo_secundario": "",
+    "justificacion": "En un sistema hospitalario jamás puedes usar el rol genérico 'usuario' porque los permisos cambian radicalmente entre un médico, un facturador o un paciente (V=1). Además, el beneficio repite la acción ('ver la historia para tener la información') y el Gherkin copia literalmente la HU sin definir qué secciones clínicas se muestran ni bajo qué condiciones de acceso."
+  },
+  {
+    "titulo_hu": "HU10 Broker HL7 FHIR para monitores multiparámetro",
+    "hu": "Como servidor de integración Kafka quiero consumir las tramas HL7 v2.5 por socket MLLP desde los monitores de signos vitales de UCI y transformarlas a recursos JSON FHIR Observation en MongoDB para persistir la telemetría.",
+    "ca": "1. Abrir puerto TCP 2575 para escuchar tramas MLLP ORM/ORU.\n2. Parsear el segmento OBX con la librería HAPI HL7.\n3. Insertar el documento en la colección fhir_observations de MongoDB y responder ACK.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "No",
+    "I": 2,
+    "N": 0,
+    "V": 1,
+    "E": 2,
+    "S": 2,
+    "T": 1,
+    "G": 0,
+    "errores": [
+      2,
+      8,
+      17
+    ],
+    "ruido_redaccion": [
+      "spanglish"
+    ],
+    "motivo_principal": "Rol equivocado ('Como servidor de integración Kafka'), tarea netamente técnica de infraestructura y criterios de aceptación redactados como lista de tareas de programación.",
+    "motivo_secundario": "No utiliza formato Gherkin.",
+    "justificacion": "Un servidor Kafka no es un usuario humano del hospital y abrir puertos TCP para parsear tramas HL7 es una tarea de arquitectura backend, no una historia de usuario (N=0, V=1). Para volverla HU debiste redactarla desde la perspectiva del enfermero jefe o intensivista que necesita ver las constantes vitales automatizadas en la hoja neurológica, usando escenarios Gherkin en lugar de una lista de pasos de código."
+  },
+  {
+    "titulo_hu": "HU-11 Escala de riesgo de caídas y úlceras por presión",
+    "hu": "Como enfermero jefe de hospitalización quiero valorar el riesgo de caídas (escala Morse) y de lesiones por presión (escala Braden) al ingreso del paciente a piso para activar el protocolo de barandas elevadas, manilla de alerta y cambios posturales cada 2 horas.",
+    "ca": "Escenario 1: Clasificación de alto riesgo de caída en escala Morse\nDado que el paciente hospitalizado tiene antecedente de caídas recientes (25 pts), diagnóstico secundario (15 pts), venoclisis instalada (20 pts) y marcha débil (10 pts)\nCuando el enfermero jefe registra la valoración al ingreso sumando 70 puntos en la escala de Morse\nEntonces el sistema clasifica al paciente en \"Riesgo Alto de Caída (> 50 pts)\", activa el distintivo de alerta en el censo de camas y genera las tareas de cuidado preventivo en el plan de enfermería.\n\nEscenario 2: Riesgo bajo sin activación de alerta especial\nDado que un paciente joven postoperatorio ambulatorio obtiene un puntaje total de 15 puntos en la escala de Morse\nCuando el enfermero guarda la valoración\nEntonces el paciente queda clasificado en \"Riesgo Bajo (< 25 pts)\" con medidas estándar de hospitalización.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "G": 2,
+    "errores": [],
+    "ruido_redaccion": [],
+    "motivo_principal": "Ninguno (cumple todos los criterios)",
+    "motivo_secundario": "",
+    "justificacion": "Historia ejemplar: conecta la valoración clínica con el beneficio directo en seguridad del paciente y detalla con exactitud matemática los puntajes de corte de la escala de Morse en los escenarios Gherkin."
+  },
+  {
+    "titulo_hu": "HU12 - Modulo de telemedicina y urgencias",
+    "hu": "Como [rol clínico] quiero [funcionalidad de videollamada, chat médico, envío de fórmulas y facturación RIPS] para [beneficio]",
+    "ca": "",
+    "tiene_ca": "No",
+    "formato_gherkin": "No",
+    "I": 2,
+    "N": 2,
+    "V": 0,
+    "E": 0,
+    "S": 0,
+    "T": 0,
+    "G": 0,
+    "errores": [
+      4,
+      10,
+      12,
+      15
+    ],
+    "ruido_redaccion": [
+      "tildes omitidas",
+      "copiar y pegar con restos del formato",
+      "falta de puntuación"
+    ],
+    "motivo_principal": "Plantilla dejada sin diligenciar con corchetes ('[rol clínico]', '[beneficio]'), alcance épico vago que mezcla cuatro módulos y ausencia total de criterios de aceptación.",
+    "motivo_secundario": "",
+    "justificacion": "Dejaste los marcadores de la plantilla entre corchetes sin completar el rol ni el beneficio (V=0), metiste cuatro módulos completos dentro del 'quiero' (S=0, E=0) y entregaste el ítem sin criterios de aceptación (T=0, G=0). Es una entrega completamente inservible para un sprint."
+  },
+  {
+    "titulo_hu": "HU-13 Dispensación de medicamentos de control especial",
+    "hu": "Como químico farmacéutico de dispensación quiero entregar medicamentos de control especial (franja violeta) a cualquier paciente cuya fórmula tenga más de 30 días de expedida para asegurar el tratamiento del dolor crónico.",
+    "ca": "Escenario 1: Dispensación dentro de la vigencia legal de 15 días\nDado que la normativa del Fondo Nacional de Estupefacientes establece que las fórmulas de medicamentos de control especial (como Morfina o Fentanilo) vencen a los 15 días calendario de su expedición\nY el paciente presenta una fórmula expedida hace 6 días con todos los requisitos legales\nCuando el químico farmacéutico registra la dispensación\nEntonces el sistema descuenta el lote del inventario de control especial y archiva el recetario oficial.\n\nEscenario 2: Bloqueo obligatorio por fórmula vencida (> 15 días)\nDado que la fórmula de control especial fue expedida hace 20 días calendario\nCuando el químico farmacéutico intenta dispensar el medicamento\nEntonces el sistema bloquea la entrega e informa \"Fórmula de control especial vencida: supera el plazo legal de 15 días calendario\".",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 1,
+    "E": 1,
+    "S": 2,
+    "T": 1,
+    "G": 2,
+    "errores": [
+      "Contradicción directa entre el enunciado de la HU (pide entregar fórmulas con 'más de 30 días de expedida') y los escenarios de los CA (que bloquean cualquier fórmula con más de 15 días según la ley)."
+    ],
+    "ruido_redaccion": [],
+    "motivo_principal": "Error fuera de catálogo: Contradicción lógica y normativa entre la regla pedida en el enunciado de la HU y el comportamiento verificado en los criterios de aceptación.",
+    "motivo_secundario": "",
+    "justificacion": "Los escenarios en Gherkin están muy bien construidos y reflejan correctamente la norma colombiana (vigencia máxima de 15 días para franja violeta), pero en el enunciado de la HU escribiste exactamente lo opuesto ('entregar a cualquier paciente cuya fórmula tenga más de 30 días'). Esa contradicción hace imposible saber qué debe programar y probar el equipo."
+  },
+
+  // =========================================================================
+  // LOTE 2: HU-14 a HU-26 (Perfil dominante: El estudiante con mentalidad de programador que mezcla requisitos clásicos, dependencias y UI)
+  // =========================================================================
+  {
+    "titulo_hu": "HU-14: Rechazo de muestra hemolizada o insuficiente en laboratorio",
+    "hu": "Como bacteriólogo de laboratorio clínico quiero registrar el rechazo de una muestra biológica especificando la causal preanalítica (hemólisis, muestra coagulada o volumen insuficiente) para solicitar de inmediato una nueva toma al servicio de enfermería y evitar emitir resultados clínicos erróneos.",
+    "ca": "Escenario 1: Registro de rechazo y solicitud automática de retoma\nDado que ingresó al área de química sanguínea el tubo rotulado \"TUB-5042\" del paciente hospitalizado en \"Urgencias Camas - 08\"\nCuando el bacteriólogo marca la muestra como \"Rechazada\" seleccionando la causal \"Muestra severamente hemolizada\"\nEntonces la orden de laboratorio cambia a estado \"Pendiente de nueva toma por rechazo preanalítico\"\nY se genera una alerta en la bandeja del enfermero jefe de \"Urgencias Camas\" indicando el motivo y el tubo requerido.\n\nEscenario 2: Obligatoriedad de la causal de rechazo\nDado que el bacteriólogo selecciona la opción de rechazar la muestra \"TUB-5042\"\nCuando intenta confirmar el rechazo sin seleccionar ni describir una causal preanalítica\nEntonces el sistema impide guardar el estado y solicita indicar el motivo del rechazo.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "G": 2,
+    "errores": [],
+    "ruido_redaccion": [],
+    "motivo_principal": "Ninguno (cumple todos los criterios)",
+    "motivo_secundario": "",
+    "justificacion": "Excelente historia: demuestra entendimiento del flujo preanalítico entre laboratorio y enfermería, aporta un valor claro para la seguridad diagnóstica y define escenarios Gherkin precisos."
+  },
+  {
+    "titulo_hu": "HU-15 Gestión integral de urgencias y hospitalización",
+    "hu": "Como médico de urgencias quiero evolucionar al paciente, pedir interconsultas a cirugía, ordenar tomografías, asignar cama de hospitalización, generar la epicrisis de salida y también liquidar los honorarios médicos para atender bien el servicio de urgencias.",
+    "ca": "Given que el doctor hace login en el dashboard de urgencias\nWhen atiende al paciente y pide examenes y le da alta\nThen se guarda todo en la base de datos y se factura.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Parcial",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 0,
+    "S": 0,
+    "T": 1,
+    "G": 1,
+    "errores": [
+      10,
+      19,
+      21,
+      22
+    ],
+    "ruido_redaccion": [
+      "spanglish",
+      "tildes omitidas"
+    ],
+    "motivo_principal": "Épica disfrazada que agrupa seis procesos hospitalarios completos en una sola HU, acompañada de un único escenario Gherkin en spanglish ('Given que / When / Then') sin datos concretos.",
+    "motivo_secundario": "",
+    "justificacion": "Metiste todo el sistema de urgencias (evolución, interconsultas, imágenes, censo de camas, epicrisis y facturación) en una sola historia, lo que hace imposible estimarla o terminarla en un sprint (S=0, E=0). Además, mezclaste inglés y español en el Gherkin y escribiste un único escenario genérico ('se guarda todo y se factura') que no verifica nada."
+  },
+  {
+    "titulo_hu": "HU 16 - Reprogramacion de cita por paciente",
+    "hu": "Como paciente con cita programada quiero reprogramar mi consulta externa con al menos 24 horas de anticipación eligiendo un nuevo horario disponible del mismo especialista para no perder la cita ni recibir sanción por inasistencia injustificada.",
+    "ca": "Escenario 1: Reprogramación exitosa con más de 24 horas de antelación\nDado que el paciente tiene una cita de \"Medicina Interna\" para el viernes 20 de noviembre a las 10:00\nY la fecha y hora actual es miércoles 18 de noviembre a las 15:00 (más de 24 horas antes)\nCuando selecciona la nueva franja disponible del martes 24 de noviembre a las 08:00 y confirma el cambio\nEntonces la cita del paciente queda actualizada para el 24 de noviembre a las 08:00 y el cupo del 20 de noviembre a las 10:00 se libera para otros pacientes.\n\nEscenario 2: Bloqueo de reprogramación sobre el tiempo límite (< 24 horas)\nDado que faltan solo 6 horas para la hora programada de la consulta\nCuando el paciente intenta modificar la fecha de la cita por autogestión\nEntonces el sistema impide la reprogramación e informa \"Las modificaciones deben realizarse con mínimo 24 horas de anticipación\".",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "G": 2,
+    "errores": [],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "motivo_principal": "Ninguno (cumple todos los criterios)",
+    "motivo_secundario": "",
+    "justificacion": "Muy bien planteada: la regla de negocio de las 24 horas de anticipación y la liberación automática del cupo anterior están perfectamente reflejadas en ambos escenarios Gherkin."
+  },
+  {
+    "titulo_hu": "HU17 Consentimiento informado digital",
+    "hu": "El sistema debe permitir capturar la firma del paciente o de su cuidador en el consentimiento informado antes de una cirugía una vez que esté terminado y desplegado el módulo nuevo de digitalización biométrica de tabletas Wacom del hospital.",
+    "ca": "Escenario: Firma de consentimiento\nDado que el módulo de tabletas Wacom ya fue construido por el equipo de infraestructura\nCuando el paciente firma el documento\nEntonces queda guardado el consentimiento informado.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 0,
+    "N": 0,
+    "V": 1,
+    "E": 1,
+    "S": 2,
+    "T": 1,
+    "G": 1,
+    "errores": [
+      3,
+      9,
+      11,
+      22
+    ],
+    "ruido_redaccion": [
+      "frase larguísima sin comas"
+    ],
+    "motivo_principal": "Redactada como requisito ('El sistema debe permitir...') sin rol ni beneficio claro, impone marca de hardware (tabletas Wacom) y depende de un módulo que aún no existe.",
+    "motivo_secundario": "El escenario Gherkin no especifica datos de entrada ni validaciones legales del consentimiento.",
+    "justificacion": "Olvidaste el formato de HU ('Como... quiero... para...'), amarraste la solución a una marca específica de hardware (Wacom, N=0) y supeditaste el desarrollo a otro módulo inexistente (I=0). Además, el escenario Gherkin es demasiado superficial y no verifica qué procedimiento se autoriza ni qué pasa si firma el cuidador en vez del paciente."
+  },
+  {
+    "titulo_hu": "HU-18 Nota de entrega de turno de enfermería",
+    "hu": "Como enfermero jefe de hospitalización quiero registrar la nota de entrega y recibo de turno por cada paciente de mi pabellón usando la estructura clínica SBAR (Situación, Antecedentes, Evaluación y Recomendación) para que el sistema funcione correctamente.",
+    "ca": "Escenario 1: Cierre de nota de entrega de turno completa\nDado que finaliza el turno de la mañana (07:00 a 13:00) y el enfermero tiene a cargo la cama \"401-B\"\nCuando diligencia los campos de Situación actual, Balance de líquidos y Pendientes urgentes (ej. \"Pendiente reporte de potasio sérico a las 15:00\") y firma la entrega junto con el enfermero entrante\nEntonces la nota de cambio de turno queda bloqueada contra edición en la historia clínica con la firma de ambos profesionales.\n\nEscenario 2: Advertencia por pacientes del pabellón sin nota de entrega\nDado que el pabellón 4 tiene 12 camas ocupadas y el enfermero saliente solo ha registrado nota en 11 de ellas\nCuando intenta cerrar formalmente su entrega de turno general del pabellón\nEntonces el sistema impide el cierre y resalta la cama pendiente de registro.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 1,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "G": 2,
+    "errores": [
+      6
+    ],
+    "ruido_redaccion": [],
+    "motivo_principal": "Beneficio circular/vacío ('para que el sistema funcione correctamente') que desaprovecha el verdadero valor clínico (garantizar la continuidad del cuidado en el relevo de turno).",
+    "motivo_secundario": "",
+    "justificacion": "El contexto de enfermería (metodología SBAR) y los dos escenarios en Gherkin están muy bien trabajados. Sin embargo, pusiste como beneficio 'para que el sistema funcione correctamente', que es una frase comodín vacía (V=1); el beneficio real es garantizar la continuidad del cuidado y evitar omisiones clínicas en el relevo."
+  },
+  {
+    "titulo_hu": "HU 19 - Conciliacion medicamentosa al ingreso",
+    "hu": "Como químico farmacéutico de dispensación quiero registrar la lista de medicamentos que el paciente toma habitualmente en casa al momento de su hospitalización para identificar duplicidades o suspensiones involuntarias con la nueva orden médica de piso.",
+    "ca": "Escenario: Registro desde la interfaz gráfica\nDado que abro el tab lateral izquierdo y hago clic en el botón azul redondeado \"Nuevo fármaco crónico\"\nCuando escribo en el input de texto con fuente Arial 12 y selecciono el radio button de la derecha\nEntonces se despliega un toast animado en la esquina superior y la grilla se refresca sin recargar la página.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 1,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 1,
+    "G": 1,
+    "errores": [
+      14,
+      20
+    ],
+    "ruido_redaccion": [
+      "tildes omitidas",
+      "spanglish"
+    ],
+    "motivo_principal": "El escenario Gherkin describe únicamente interacciones con controles de la interfaz ('botón azul redondeado', 'fuente Arial 12', 'radio button', 'toast animado') en lugar de verificar la lógica clínica de conciliación.",
+    "motivo_secundario": "Rígida por sobreespecificación de UI.",
+    "justificacion": "El enunciado de la historia plantea un objetivo clínico valioso (conciliación medicamentosa al ingreso), pero tu escenario Gherkin solo habla de botones azules, fuentes Arial 12 y toasts animados. Un criterio de aceptación debe probar qué ocurre cuando un fármaco crónico de casa choca o se duplica con la orden de hospitalización, no cómo se maqueta el HTML."
+  },
+  {
+    "titulo_hu": "HU-20 Emisión de incapacidad médica en consulta externa",
+    "hu": "Como médico especialista de consulta externa quiero expedir el certificado de incapacidad médica indicando diagnóstico CIE-10, fecha de inicio, días de incapacidad y prórroga para que el paciente pueda justificar su ausencia laboral y tramitar el reconocimiento económico ante su EPS.",
+    "ca": "Escenario 1: Expedición dentro del tope de días por evento\nDado que el paciente fue atendido por \"M545 - Lumbago no especificado\" en consulta externa presencial\nCuando el médico especialista registra una incapacidad ambulatoria por 5 días a partir de la fecha de atención\nEntonces el sistema genera el certificado numerado con fecha de inicio hoy, fecha de fin en 5 días calendario, código CIE-10 y firma digital del médico.\n\nEscenario 2: Advertencia por incapacidad retroactiva no permitida en consulta externa\nDado que la normativa prohíbe expedir incapacidades con fecha de inicio anterior al día de la consulta ambulatoria\nCuando el médico especialista intenta seleccionar una fecha de inicio de hace 4 días\nEntonces el sistema bloquea la emisión e informa \"En consulta externa no se permite expedir incapacidades retroactivas\".",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "G": 2,
+    "errores": [],
+    "ruido_redaccion": [],
+    "motivo_principal": "Ninguno (cumple todos los criterios)",
+    "motivo_secundario": "",
+    "justificacion": "Historia redonda y muy aterrizada a la regulación colombiana de incapacidades médicas: distingue claramente el flujo normal de la restricción legal sobre incapacidades retroactivas en consulta externa."
+  },
+  {
+    "titulo_hu": "hu21 laboratorio",
+    "hu": "como bacteriologo quiero manejar todo lo de las muestras del laboratorio de forma rapida y facil",
+    "ca": "",
+    "tiene_ca": "No",
+    "formato_gherkin": "No",
+    "I": 2,
+    "N": 2,
+    "V": 0,
+    "E": 0,
+    "S": 0,
+    "T": 0,
+    "G": 0,
+    "errores": [
+      5,
+      12,
+      13,
+      15
+    ],
+    "ruido_redaccion": [
+      "tildes omitidas",
+      "mayúsculas descuidadas",
+      "falta de puntuación"
+    ],
+    "motivo_principal": "Demasiado vaga e inestimable ('manejar todo lo de las muestras'), usa palabras subjetivas ('rápida y fácil'), carece de beneficio y no tiene criterios de aceptación.",
+    "motivo_secundario": "",
+    "justificacion": "Escribir 'manejar todo lo de las muestras de forma rápida y fácil' reúne casi todos los defectos de una mala entrega: es una épica ambigua e inestimable (E=0, S=0), usa adjetivos subjetivos (T=0), omite el 'para qué' (V=0) y ni siquiera incluye criterios de aceptación (G=0)."
+  },
+  {
+    "titulo_hu": "HU-22: Generación de archivos planos RIPS JSON para facturación",
+    "hu": "Como auditor médico de facturación quiero validar que la factura electrónica cumpla las reglas previas de la Resolución 2275 del Ministerio de Salud antes de transmitir el paquete RIPS para evitar rechazos automáticos en la plataforma ministerial.",
+    "ca": "1. Crear el validador de esquema JSON según el anexo técnico de la Resolución 2275.\n2. Consultar las tablas de consultas (AC), procedimientos (AP) y medicamentos (AM) mediante un procedimiento almacenado.\n3. Comprimir el archivo y enviarlo por REST al Ministerio.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "No",
+    "I": 2,
+    "N": 1,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 1,
+    "G": 0,
+    "errores": [
+      14,
+      17
+    ],
+    "ruido_redaccion": [],
+    "motivo_principal": "Los criterios de aceptación están redactados como una lista de tareas de desarrollo (crear validador, hacer procedimiento almacenado, enviar por REST) en lugar de escenarios Gherkin verificables.",
+    "motivo_secundario": "",
+    "justificacion": "El enunciado de la historia tiene un rol y un beneficio muy claros dentro de la facturación en salud en Colombia. El fallo está en los criterios de aceptación: escribiste una lista de tareas técnicas para el programador (stored procedures, llamadas REST) en vez de escenarios Gherkin que verifiquen qué inconsistencia clínica/administrativa detiene el envío del RIPS."
+  },
+  {
+    "titulo_hu": "HU 23 Interconsulta en urgencias",
+    "hu": "Como médico de urgencias quiero solicitar una interconsulta urgente a una especialidad quirúrgica adjuntando el resumen clínico y los paraclínicos alterados para que el especialista valore al paciente en observación y defina si requiere cirugía.",
+    "ca": "Condición inicial: el paciente en observación de urgencias tiene ecografía abdominal sugestiva de colecistitis aguda\nEvento disparador: el médico de urgencias registra la orden de interconsulta prioritaria para \"Cirugía General\"\nVerificación: la solicitud aparece en la lista de interconsultas pendientes del cirujano de turno con prioridad \"Urgente\" y hora de radicación.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Parcial",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "G": 1,
+    "errores": [
+      21
+    ],
+    "ruido_redaccion": [],
+    "motivo_principal": "Utiliza etiquetas inventadas ('Condición inicial / Evento disparador / Verificación') en lugar de las palabras clave estándar de Gherkin ('Dado que / Cuando / Entonces').",
+    "motivo_secundario": "Solo incluye un escenario sin contemplar casos alternativos.",
+    "justificacion": "Tanto la historia como la lógica clínica del caso de prueba están muy bien estructuradas. Sin embargo, inventaste tus propias palabras clave ('Condición inicial / Evento disparador / Verificación') en vez de usar el estándar Gherkin ('Dado que / Cuando / Entonces'), lo que impide que cualquier herramienta BDD lo interprete."
+  },
+  {
+    "titulo_hu": "HU-24: Notificación de preparación para examen a cuidador",
+    "hu": "Como cuidador autorizado del paciente quiero consultar las instrucciones de preparación previa (horas de ayuno o suspensión de anticoagulantes) para un examen diagnóstico programado a mi familiar después de que se implemente la HU-48 del chatbot con inteligencia artificial de WhatsApp para evitar que le cancelen el procedimiento el día de la cita.",
+    "ca": "Escenario: Consulta de requisitos de ayuno para endoscopia\nDado que el paciente a cargo tiene programada una \"Endoscopia de vías digestivas altas\" para mañana a las 08:00\nY la HU-48 del chatbot de WhatsApp ya está terminada\nCuando el cuidador consulta los requisitos de preparación del examen\nEntonces el sistema muestra la indicación de \"Ayuno absoluto de sólidos y líquidos durante las 8 horas previas al examen (desde las 00:00)\".",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 0,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "G": 2,
+    "errores": [
+      11
+    ],
+    "ruido_redaccion": [],
+    "motivo_principal": "Declara dependencia explícita de otra historia de usuario que aún no existe (HU-48 del chatbot con IA de WhatsApp).",
+    "motivo_secundario": "",
+    "justificacion": "El valor para el cuidador (evitar que devuelvan al paciente del examen por falta de ayuno) y el escenario de aceptación son muy claros. Pero rompiste el principio de Independencia (I=0) al supeditar la consulta de instrucciones a que primero exista un chatbot de WhatsApp con IA; la funcionalidad debe ser autónoma."
+  },
+  {
+    "titulo_hu": "HU-25 Registro de alergias medicamentosas y alimentarias",
+    "hu": "Como médico de urgencias quiero registrar o actualizar los antecedentes de alergias medicamentosas confirmadas del paciente como un encabezado fijo y visible en toda su historia clínica para impedir que cualquier profesional del hospital le prescriba o administre un fármaco al que es alérgico.",
+    "ca": "Escenario 1: Bloqueo de prescripción por alergia registrada al mismo grupo farmacológico\nDado que el paciente tiene registrada una alergia severa confirmada a \"Penicilina\" (reacción: anafilaxia)\nCuando un médico intenta prescribir \"Amoxicilina 500 mg\" en la orden médica del paciente\nEntonces el sistema bloquea la prescripción y despliega la alerta crítica \"Paciente con alergia severa registrada a Betalactámicos / Penicilina (riesgo de anafilaxia)\".\n\nEscenario 2: Confirmación explícita de paciente sin alergias conocidas\nDado que el paciente ingresa por primera vez y niega antecedentes alérgicos durante el interrogatorio\nCuando el médico selecciona la opción \"Niega alergias conocidas (NKA)\" y guarda\nEntonces el encabezado clínico muestra el estado \"Alergias: Niega (verificado)\" diferenciándolo de los pacientes a quienes aún no se les ha indagado.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "G": 2,
+    "errores": [],
+    "ruido_redaccion": [],
+    "motivo_principal": "Ninguno (cumple todos los criterios)",
+    "motivo_secundario": "",
+    "justificacion": "Excelente historia: aborda un pilar de seguridad del paciente y en los criterios de aceptación distingue inteligentemente entre tener una alergia activa (con bloqueo cruzado de betalactámicos) y haber verificado que no tiene alergias."
+  },
+  {
+    "titulo_hu": "HU-26: Escala de dolor en hospitalización",
+    "hu": "Como enfermero jefe de hospitalización quiero registrar la valoración del dolor del paciente en escala visual análoga (EVA de 0 a 10) tras administrar analgesia para evaluar la efectividad del medicamento y avisar al médico si el dolor persiste severo.",
+    "ca": "Escenario: Reevaluación de dolor post-analgesia\nDado que el paciente tenía dolor EVA 8/10 a las 10:00 y recibió rescate analgésico intravenoso\nCuando el enfermero reevalúa al paciente a las 10:45 y registra un puntaje EVA de 3/10\nEntonces queda trazada la curva de disminución del dolor en la hoja de signos vitales.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Parcial",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "G": 1,
+    "errores": [
+      "Cobertura incompleta en los CA: la HU promete 'avisar al médico si el dolor persiste severo', pero el único escenario solo prueba cuando el dolor baja a 3/10 y omite el caso de alerta por dolor persistente (>= 7/10)."
+    ],
+    "ruido_redaccion": [],
+    "motivo_principal": "Error fuera de catálogo: Omisión en el Gherkin de la regla de negocio principal prometida en el beneficio de la HU (qué pasa cuando el dolor no cede y debe alertarse al médico).",
+    "motivo_secundario": "",
+    "justificacion": "Esta es una historia casi perfecta, pero tiene un vacío sutil en Gherkin: en el enunciado destacas la importancia de 'avisar al médico si el dolor persiste severo', y sin embargo solo escribiste el escenario donde el analgésico sí funcionó (EVA baja a 3/10). Faltó el escenario donde el EVA sigue en 8/10 y se dispara el aviso al médico de planta."
+  },
+
+  // =========================================================================
+  // LOTE 3: HU-27 a HU-38 (Perfil dominante: El estudiante que escribe de afán, mezcla flujos humanos en el 'Entonces' o infla el alcance en los CA)
+  // =========================================================================
+  {
+    "titulo_hu": "HU-27 Devolución de medicamentos no administrados a farmacia",
+    "hu": "Como enfermero jefe de hospitalización quiero generar la solicitud de devolución a farmacia de las dosis unitarias sobrantes cuando a un paciente le suspenden un medicamento o le dan el alta médica para reintegrar el insumo al inventario y evitar que se le facturen dosis no aplicadas.",
+    "ca": "Escenario 1: Devolución aceptada de medicamento con empaque íntegro\nDado que al paciente de la cama \"205-A\" se le dispensaron 6 ampollas de \"Tramadol 50 mg\" para 48 horas\nY el médico tratante ordenó el alta hospitalaria tras haberse administrado únicamente 3 ampollas\nCuando el enfermero jefe registra la devolución de las 3 ampollas sobrantes con lote \"T-401\" antes del cierre de la cuenta\nEntonces las 3 ampollas quedan en estado \"En tránsito a farmacia para reintegro\" y se descuentan del cargo preliminar de facturación del paciente.\n\nEscenario 2: Rechazo de devolución por pérdida de cadena de frío\nDado que el medicamento devuelto requiere refrigeración entre 2 °C y 8 °C (ej. Insulina Glargina)\nCuando el químico farmacéutico recibe la devolución sin registro de conservación de cadena de frío en el carro de piso\nEntonces el sistema no reintegra el lote al stock dispensable y lo registra como \"Baja por pérdida de cadena de frío\".",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "G": 2,
+    "errores": [],
+    "ruido_redaccion": [],
+    "motivo_principal": "Ninguno (cumple todos los criterios)",
+    "motivo_secundario": "",
+    "justificacion": "Excelente historia: conecta el proceso asistencial de enfermería con el control de inventarios y la facturación justa, incluyendo una excepción real de negocio como la pérdida de cadena de frío."
+  },
+  {
+    "titulo_hu": "HU28 Solicitud de segunda opinion o junta medica",
+    "hu": "Como médico especialista de consulta externa quiero convocar una junta médica interdisciplinaria para un caso oncológico complejo para definir en consenso el protocolo quirúrgico o de quimioterapia más adecuado para el paciente.",
+    "ca": "Escenario: Convocatoria de junta oncológica\nDado que el paciente tiene diagnóstico confirmado de adenocarcinoma gástrico estadio III\nCuando el oncólogo radica la solicitud de junta médica adjuntando la biopsia y la tomografía\nEntonces los tres especialistas invitados revisan el caso en la sala de juntas el jueves, discuten las opciones terapéuticas, toman café, redactan el acta en Word y el paciente inicia quimioterapia la semana siguiente.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Parcial",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 1,
+    "G": 1,
+    "errores": [
+      19,
+      20
+    ],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "motivo_principal": "El paso 'Entonces' describe acciones humanas presenciales fuera del sistema ('revisan en la sala el jueves, discuten, toman café, redactan en Word e inicia quimioterapia') en vez de la respuesta verificable del software.",
+    "motivo_secundario": "",
+    "justificacion": "El enunciado de la HU es totalmente válido, pero en el 'Entonces' pusiste actividades del mundo físico que el software no controla (reunirse el jueves, discutir, redactar en Word y que el paciente empiece quimio). El 'Entonces' debe limitarse al resultado verificable en el sistema tras radicar la junta (crear la citación, dar acceso al expediente a los especialistas convocados y dejar el caso en estado 'Programado para Junta')."
+  },
+  {
+    "titulo_hu": "HU-29: Confirmación de asistencia a cita por el paciente",
+    "hu": "Como paciente con cita programada quiero confirmar o cancelar mi asistencia a una consulta de especialista hasta 48 horas antes de la fecha asignada para liberar oportunamente el turno si no puedo asistir y reducir la inasistencia en consulta externa.",
+    "ca": "Escenario 1: Confirmación de asistencia oportuna\nDado que el paciente tiene una cita en estado \"Asignada sin confirmar\" para dentro de 72 horas\nCuando selecciona la opción \"Confirmar asistencia\" en el recordatorio de su cita\nEntonces el estado de la cita pasa a \"Confirmada por el paciente\".\n\nEscenario 2: Cancelación anticipada y reasignación automática a lista de espera\nDado que el paciente cancela su cita faltando 50 horas para la consulta\nY existen 3 pacientes en la lista de espera prioritaria para esa misma especialidad\nCuando se confirma la cancelación\nEntonces el turno queda libre y el sistema oferta el cupo al primer paciente de la lista de espera.\n\nEscenario 3: Pago de cuota moderadora con tarjeta de crédito internacional\nDado que el paciente es cotizante rango B y debe pagar $18.300 COP de cuota moderadora\nCuando ingresa su tarjeta Visa con código CVV y paga a cuotas\nEntonces la pasarela bancaria aprueba la transacción y emite factura DIAN.\n\nEscenario 4: Calificación de estrellas al médico después de la consulta\nDado que el paciente ya salió del consultorio\nCuando le da 5 estrellas al doctor y deja un comentario de felicitación\nEntonces sube el ranking del médico en el portal público.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 1,
+    "S": 0,
+    "T": 2,
+    "G": 2,
+    "errores": [
+      "Los Escenarios 3 y 4 de los criterios de aceptación introducen módulos completamente ajenos a la HU (pasarela de pago de cuotas moderadoras con facturación DIAN y sistema de reputación/estrellas post-consulta)."
+    ],
+    "ruido_redaccion": [],
+    "motivo_principal": "Error fuera de catálogo: Scope creep severo en los criterios de aceptación (agrega pasarela de pagos e interfaz de calificación por estrellas que no pertenecen a la HU de confirmar/cancelar cita).",
+    "motivo_secundario": "",
+    "justificacion": "La historia de usuario y los dos primeros escenarios estaban excelentes, pero en los Escenarios 3 y 4 metiste una pasarela de pagos con tarjeta de crédito y una encuesta de calificación por estrellas al médico. Esos son dos requisitos completamente distintos que desbordan el tamaño de la historia (S=0) y distorsionan la estimación (E=1)."
+  },
+  {
+    "titulo_hu": "HU 30 Trazabilidad de cadena de custodia de muestras de toxicologia",
+    "hu": "como bacteriologo de laboratorio clinico quiero registrar cada entrega y recepcion fisica de una muestra de alcoholemia o toxicologia forense entre el enfermero que la toma el mensajero interno y el laboratorio para garantizar la cadena de custodia legal sin alteraciones",
+    "ca": "Escenario 1: Recepción conforme con sello de seguridad intacto\nDado que la muestra forense \"TOX-901\" fue tomada en urgencias a las 02:15 con sello de seguridad \"S-7741\"\nCuando el bacteriólogo recibe la muestra a las 02:35, verifica que el sello \"S-7741\" está íntegro y firma el traspaso digital con su código profesional\nEntonces queda registrado el eslabón de custodia con fecha, hora, responsable que entrega y bacteriólogo que recibe.\n\nEscenario 2: Anulación de cadena de custodia por sello roto\nDado que el contenedor de la muestra \"TOX-902\" llega al laboratorio con el precinto de seguridad violado o sin coincidir con el número registrado\nCuando el bacteriólogo reporta \"Sello alterado en recepción\"\nEntonces el sistema bloquea el procesamiento analítico de la muestra y genera un acta de ruptura de cadena de custodia notificando a dirección médica.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "G": 2,
+    "errores": [],
+    "ruido_redaccion": [
+      "tildes omitidas",
+      "mayúsculas descuidadas",
+      "falta de puntuación"
+    ],
+    "motivo_principal": "Ninguno (cumple todos los criterios)",
+    "motivo_secundario": "",
+    "justificacion": "A pesar de la falta de tildes y comas en el enunciado de la HU, el caso de uso de cadena de custodia forense es impecable y los dos escenarios Gherkin cubren con total rigor tanto la recepción válida como el incidente por rotura de precinto."
+  },
+  {
+    "titulo_hu": "HU-31: Descarga de resultados de laboratorio por el paciente",
+    "hu": "Como persona quiero ver mis exámenes de sangre de forma rápida, segura y bonita para saber qué tengo.",
+    "ca": "Escenario: Ver exámenes\nDado que soy una persona que se hizo exámenes\nCuando entro a la página del hospital\nEntonces el sistema me muestra los resultados de forma rápida, segura y bonita.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 1,
+    "E": 1,
+    "S": 2,
+    "T": 0,
+    "G": 1,
+    "errores": [
+      1,
+      13,
+      18,
+      22
+    ],
+    "ruido_redaccion": [],
+    "motivo_principal": "Rol genérico ('persona'), adjetivos subjetivos ('rápida, segura y bonita') repetidos en la HU y en el CA, y ausencia total de datos concretos o reglas de negocio (como no liberar resultados de VIH sin asesoría médica).",
+    "motivo_secundario": "",
+    "justificacion": "Usar 'Como persona' en vez de un rol del dominio y rellenar tanto la HU como el Gherkin con palabras subjetivas ('rápida, segura y bonita') deja en cero la verificabilidad (T=0). Además, el escenario no especifica ningún dato de entrada/salida ni considera qué exámenes requieren validación previa antes de mostrarse al paciente."
+  },
+  {
+    "titulo_hu": "HU32 - Cierre de estancia y facturacion total",
+    "hu": "como auditor medico de facturacion quiero revisar las evoluciones medicas autorizar las cirugias liquidar los copagos generar la factura electronica en la DIAN radicar las glosas y conciliar la cartera con la EPS para hacer la facturacion del hospital",
+    "ca": "Dado que el paciente sale del hospital cuando facturo entonces se cobra todo a la EPS",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Parcial",
+    "I": 2,
+    "N": 2,
+    "V": 1,
+    "E": 0,
+    "S": 0,
+    "T": 1,
+    "G": 1,
+    "errores": [
+      7,
+      10,
+      12,
+      22
+    ],
+    "ruido_redaccion": [
+      "texto en una sola línea",
+      "tildes omitidas",
+      "mayúsculas descuidadas",
+      "falta de puntuación"
+    ],
+    "motivo_principal": "Épica gigantesca en una sola línea sin puntuación que mezcla seis procesos financieros y administrativos, con beneficio tautológico ('para hacer la facturación') y un Gherkin de una línea sin datos concretos.",
+    "motivo_secundario": "",
+    "justificacion": "Juntaste todo el ciclo de ingresos del hospital (autorizaciones, liquidación de copagos, facturación DIAN, glosas y cartera) en una sola oración interminable y repetiste 'para hacer la facturación' como beneficio (V=1, S=0, E=0). El criterio de aceptación de 13 palabras ('entonces se cobra todo a la EPS') tampoco aporta ninguna condición verificable."
+  },
+  {
+    "titulo_hu": "HU-33 Control de inventario por vencimiento próximo (FEFO)",
+    "hu": "Como químico farmacéutico de dispensación quiero que al alistar una fórmula hospitalaria el sistema asigne por defecto el lote con fecha de vencimiento más próxima (regla FEFO: primero en expirar, primero en salir) y bloquee lotes vencidos para evitar pérdidas financieras por medicamentos caducados en estantería y proteger al paciente.",
+    "ca": "Escenario 1: Sugerencia automática del lote más próximo a vencer vigente\nDado que en la farmacia central existen dos lotes disponibles de \"Acetaminofén 500 mg\": Lote A (vence en 3 meses, 200 unidades) y Lote B (vence en 14 meses, 500 unidades)\nCuando el químico farmacéutico alista la dispensación de 30 tabletas de \"Acetaminofén 500 mg\"\nEntonces el sistema preselecciona para el descargo las 30 unidades del \"Lote A\".\n\nEscenario 2: Bloqueo estricto de lote con fecha de vencimiento cumplida\nDado que el \"Lote C\" de \"Amikacina 500 mg\" tiene fecha de vencimiento del mes pasado y aún figura con saldo en bodega\nCuando el químico farmacéutico intenta escanear o seleccionar el \"Lote C\" para una dispensación\nEntonces el sistema bloquea la salida del medicamento y lo marca en estado \"Cuarentena por vencimiento\".",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "G": 2,
+    "errores": [],
+    "ruido_redaccion": [],
+    "motivo_principal": "Ninguno (cumple todos los criterios)",
+    "motivo_secundario": "",
+    "justificacion": "Muy buena historia: explica con claridad la regla farmacéutica FEFO y la traduce en dos escenarios Gherkin con lotes y horizontes de vencimiento concretos."
+  },
+  {
+    "titulo_hu": "HU 34 - Escala de Glasgow en trauma craneoencefalico",
+    "hu": "Como médico de urgencias quiero registrar el desglose de la escala de coma de Glasgow (apertura ocular, respuesta verbal y respuesta motora) en pacientes con trauma craneoencefálico para monitorear el deterioro neurológico y decidir oportunamente la intubación orotraqueal.",
+    "ca": "",
+    "tiene_ca": "No",
+    "formato_gherkin": "No",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 1,
+    "S": 2,
+    "T": 0,
+    "G": 0,
+    "errores": [
+      15
+    ],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "motivo_principal": "Carece por completo de criterios de aceptación (campo ca vacío).",
+    "motivo_secundario": "",
+    "justificacion": "El enunciado de la historia es excelente desde el punto de vista médico y deja clarísimo el beneficio clínico (detectar deterioro neurológico para intubación oportuna cuando Glasgow <= 8). Lamentablemente olvidaste escribir los criterios de aceptación, dejando en cero T y G."
+  },
+  {
+    "titulo_hu": "HU-35 Resumen de historia clínica (Epicrisis) para referencia",
+    "hu": "Como médico de urgencias quiero generar la epicrisis de remisión cuando el paciente requiera traslado a una clínica de cuarto nivel para entregar al equipo médico receptor todos los diagnósticos, medicamentos administrados y evolución durante la estancia.",
+    "ca": "Escenario: Generación de epicrisis\nDado que soy el médico de urgencias y el paciente requiere traslado a una clínica de cuarto nivel\nCuando genero la epicrisis de remisión del paciente\nEntonces el sistema genera la epicrisis con los diagnósticos, medicamentos administrados y evolución para entregarla al equipo médico receptor.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 1,
+    "G": 1,
+    "errores": [
+      16
+    ],
+    "ruido_redaccion": [],
+    "motivo_principal": "El único escenario Gherkin simplemente copia y pega las mismas frases del enunciado de la HU sin agregar reglas de validación ni casos de borde.",
+    "motivo_secundario": "",
+    "justificacion": "El enunciado de la historia está bien construido, pero en el criterio de aceptación hiciste trampa: repartiste literalmente las mismas palabras de la HU entre 'Dado que', 'Cuando' y 'Entonces'. Faltó especificar qué campos son obligatorios para poder cerrar la epicrisis o qué ocurre si hay órdenes de laboratorio pendientes sin cerrar."
+  },
+  {
+    "titulo_hu": "HU-36:Envío de muestras a laboratorio de referencia externo",
+    "hu": "Como bacteriólogo de laboratorio clínico quiero registrar la remisión de muestras de pruebas especiales (como carga viral o genética) a un laboratorio de referencia externo una vez esté construido e integrado el bus de mensajería empresarial SOAP con todos los laboratorios nacionales para hacer seguimiento a los resultados tercerizados.",
+    "ca": "1. Crear tabla remisiones_externas con código de barra y NIT del laboratorio receptor.\n2. Conectar el cliente SOAP con el certificado X.509 del proveedor externo.\n3. Validar en el backend que el PDF de respuesta se guarde en AWS S3.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "No",
+    "I": 0,
+    "N": 0,
+    "V": 2,
+    "E": 1,
+    "S": 2,
+    "T": 1,
+    "G": 0,
+    "errores": [
+      9,
+      11,
+      17
+    ],
+    "ruido_redaccion": [
+      "espaciado descuidado"
+    ],
+    "motivo_principal": "Depende de un bus de mensajería nacional que aún no existe (I=0), impone tecnologías específicas (SOAP, X.509, AWS S3) y redacta los CA como lista de tareas de desarrollo.",
+    "motivo_secundario": "",
+    "justificacion": "El bacteriólogo necesita llevar la trazabilidad de las muestras remitidas hoy mismo, sin esperar a que exista un bus SOAP nacional con todos los laboratorios del país (I=0, N=0). Además, escribiste los criterios de aceptación como tareas técnicas de base de datos y AWS S3 en lugar de escenarios Gherkin."
+  },
+  {
+    "titulo_hu": "HU 37 Registro de glucometrías capilares e insulina por esquema móvil",
+    "hu": "Como enfermero jefe de hospitalización quiero registrar el valor de la glucometría capilar preprandial del paciente diabético hospitalizado y visualizar las unidades de insulina cristalina correspondientes según el esquema móvil prescrito por el internista para administrar la dosis exacta de corrección y evitar hipoglucemias o cetoacidosis.",
+    "ca": "Escenario 1: Cálculo de dosis correctiva según rango del esquema móvil\nDado que el paciente tiene prescrito el esquema móvil: \"150-199 mg/dL = 2 UI; 200-249 mg/dL = 4 UI; 250-299 mg/dL = 6 UI\"\nCuando el enfermero registra una glucometría capilar prealmuerzo de 234 mg/dL\nEntonces el sistema indica que corresponde administrar \"4 UI de Insulina Cristalina subcutánea\" según la orden médica vigente.\n\nEscenario 2: Alerta de hipoglucemia con suspensión de insulina\nDado que el umbral de hipoglucemia intrahospitalaria es menor a 70 mg/dL\nCuando el enfermero registra un resultado de glucometría de 58 mg/dL\nEntonces el sistema indica \"0 UI - NO ADMINISTRAR INSULINA\", despliega la alerta de \"Hipoglucemia (< 70 mg/dL)\" y sugiere iniciar protocolo de dextrosa.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "G": 2,
+    "errores": [],
+    "ruido_redaccion": [],
+    "motivo_principal": "Ninguno (cumple todos los criterios)",
+    "motivo_secundario": "",
+    "justificacion": "Una de las mejores historias del lote: aterriza un flujo clínico real de piso (esquema móvil de insulina) y define con precisión matemática tanto el cálculo por rangos como la alerta crítica de hipoglucemia."
+  },
+  {
+    "titulo_hu": "HU-38: Anexo técnico 2 de solicitud de autorización de servicios",
+    "hu": "Como auditor médico de facturación quiero enviar la solicitud de autorización de servicios posteriores a la atención inicial de urgencias a la EPS del paciente dentro de las 4 horas siguientes al ingreso al clasificarlo en hospitalización para asegurar el respaldo financiero de la estancia sin glosas por extemporaneidad.",
+    "ca": "Escenario: Envío de solicitud y respuesta en cascada\nDado que el paciente cumplió su atención inicial de urgencias y el médico ordenó hospitalización en piso\nCuando el auditor genera y envía la solicitud de autorización de internación a la EPS a las 10:00\nY cuando el médico auditor de la EPS revisa el caso a las 13:00 y aprueba 3 días de estancia\nY cuando el facturador del hospital asocia el número de autorización al folio del paciente\nEntonces la estancia queda autorizada y lista para facturar.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Parcial",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "G": 1,
+    "errores": [
+      19
+    ],
+    "ruido_redaccion": [],
+    "motivo_principal": "Encadena tres bloques 'Cuando' en un mismo escenario Gherkin involucrando incluso a un actor externo fuera del hospital (el médico auditor de la EPS tres horas después).",
+    "motivo_secundario": "",
+    "justificacion": "La historia de usuario está muy bien redactada y responde a los tiempos normativos de urgencias en Colombia. Sin embargo, en el escenario Gherkin encadenaste tres 'Cuando' sucesivos que mezclan el envío de la solicitud, la respuesta externa de la EPS horas más tarde y la asociación manual del facturador en un solo bloque."
+  },
+
+  // =========================================================================
+  // LOTE 4: HU-39 a HU-50 (Perfil dominante: El estudiante detallista con deslices sutiles de negociabilidad, subjetividad o plantillas incompletas)
+  // =========================================================================
+  {
+    "titulo_hu": "HU-39 Receta médica digital para telemedicina con código de verificación",
+    "hu": "Como paciente con cita programada en modalidad de telemedicina quiero recibir al finalizar la videoconsulta mi fórmula médica firmada digitalmente con código único de validación para reclamar mis medicamentos en la farmacia dispensadora sin necesidad de ir al hospital por una receta impresa en papel.",
+    "ca": "Escenario 1: Disponibilidad inmediata de fórmula tras cierre de teleconsulta\nDado que el médico especialista prescribió \"Atorvastatina 20 mg\" por 30 días y cerró el acto médico de teleconsulta\nCuando el paciente consulta los documentos generados de su cita\nEntonces puede descargar el PDF de la fórmula médica con el sello de firma digital del especialista, fecha de vencimiento de la receta y código alfanumérico de verificación para la farmacia.\n\nEscenario 2: Consulta sin prescripción farmacológica\nDado que durante la teleconsulta de control el médico especialista no prescribió ningún medicamento nuevo\nCuando finaliza la atención\nEntonces el resumen de la cita informa \"No se generaron fórmulas médicas en esta atención\" sin emitir documentos en blanco.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "G": 2,
+    "errores": [],
+    "ruido_redaccion": [],
+    "motivo_principal": "Ninguno (cumple todos los criterios)",
+    "motivo_secundario": "",
+    "justificacion": "Muy buen trabajo: cierra el ciclo de valor de la telemedicina para el paciente (no tener que ir físicamente por un papel firmado) y contempla tanto el caso con prescripción como el control sin medicamentos."
+  },
+  {
+    "titulo_hu": "HU 40 - Grafica de curva febril en hospitalizacion",
+    "hu": "Como médico especialista de consulta externa que pasa revista en piso quiero visualizar la curva térmica de las últimas 72 horas del paciente hospitalizado renderizada con la librería Chart.js en un canvas HTML5 de 800x400 píxeles con línea punteada azul #1E90FF para evaluar la respuesta clínica al tratamiento antibiótico.",
+    "ca": "Escenario 1: Visualización de picos febriles mayores a 38.3 °C\nDado que el paciente hospitalizado tiene registros de temperatura cada 6 horas durante los últimos 3 días, incluyendo un pico de 38.9 °C ayer a las 18:00\nCuando el médico especialista consulta la tendencia de signos vitales de las últimas 72 horas\nEntonces se muestra la serie cronológica de temperaturas resaltando los valores superiores a 38.3 °C como \"Pico febril\" junto con la marca del inicio del antibiótico.\n\nEscenario 2: Paciente afebril durante toda la ventana de 72 horas\nDado que todas las tomas de temperatura del paciente en las últimas 72 horas están entre 36.2 °C y 37.1 °C\nCuando el médico consulta la curva térmica\nEntonces la tendencia muestra los registros dentro de la franja de normotermia sin alertas de fiebre.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 0,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "G": 2,
+    "errores": [
+      9
+    ],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "motivo_principal": "Impone una librería JavaScript específica, dimensiones en píxeles y código de color hexadecimal ('Chart.js en un canvas HTML5 de 800x400 con línea #1E90FF') en el enunciado de la HU.",
+    "motivo_secundario": "",
+    "justificacion": "Los escenarios de aceptación son excelentes y el valor clínico de correlacionar los picos febriles con el inicio del antibiótico es total. Sin embargo, penalizo Negociable con 0 porque metiste en el enunciado de la HU que debe hacerse con Chart.js, en un canvas de 800x400 px y color #1E90FF."
+  },
+  {
+    "titulo_hu": "HU-41: Respuesta a glosas médicas por auditoría",
+    "hu": "Como auditor médico de facturación quiero responder las glosas formuladas por la EPS adjuntando los folios de evolución clínica y resultados quirúrgicos dentro de los 15 días hábiles legales para levantar la objeción y recuperar el pago de los servicios prestados.",
+    "ca": "Escenario 1: Contestación de glosa dentro del término legal de 15 días hábiles\nDado que la EPS notificó una glosa por $1.200.000 COP con código \"401 - Falta de soporte de orden médica\" hace 6 días hábiles\nCuando el auditor médico adjunta el soporte PDF de la orden firmada, selecciona el concepto \"99 - Glosa no aceptada (Subsanada con soporte)\" y radica la respuesta\nEntonces la glosa cambia a estado \"Contestada en término\" con fecha de radicado y el saldo pasa a cartera en discusión.\n\nEscenario 2: Alerta de vencimiento inminente a menos de 2 días hábiles\nDado que una glosa radicada por la EPS cumple hoy el día hábil número 14 sin haber sido respondida\nCuando el auditor médico abre su bandeja de glosas pendientes\nEntonces el registro aparece priorizado en el primer lugar con la etiqueta \"Vence mañana (Día 15 de 15 hábiles)\".",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "G": 2,
+    "errores": [],
+    "ruido_redaccion": [],
+    "motivo_principal": "Ninguno (cumple todos los criterios)",
+    "motivo_secundario": "",
+    "justificacion": "Excelente dominio del proceso de auditoría de cuentas médicas: los tiempos legales de contestación de glosas (15 días hábiles) y los códigos de respuesta están plasmados en escenarios Gherkin totalmente verificables."
+  },
+  {
+    "titulo_hu": "HU42 - Notificacion de atraso del medico en teleconsulta",
+    "hu": "Como cuidador autorizado del paciente quiero recibir un aviso en pantalla cuando el médico especialista lleve más de 15 minutos de retraso respecto a la hora programada de la teleconsulta para saber que aún nos van a atender y no cerrar la sesión pensando que se cayó la llamada.",
+    "ca": "Escenario: Médico demorado en consulta previa\nDado que la teleconsulta del paciente estaba programada para las 10:00 y el cuidador ingresó puntualmente a la sala de espera virtual\nY son las 10:15 y el médico especialista sigue con su consulta anterior abierta\nCuando se cumplen los 15 minutos de espera sin inicio de la llamada\nEntonces el sistema muestra un mensaje en la sala de espera indicando que el especialista continúa atendiendo el turno anterior y ofrece la opción de mantener la espera o reprogramar sin costo.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Parcial",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "G": 1,
+    "errores": [
+      "Solo incluye un escenario Gherkin y deja sin especificar qué ocurre si el cuidador elige la opción 'reprogramar sin costo' mencionada en el mismo 'Entonces' o si el médico finalmente se conecta."
+    ],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "motivo_principal": "Error fuera de catálogo: Escenario único que introduce una bifurcación importante ('ofrece la opción de mantener la espera o reprogramar sin costo') sin definir los escenarios que verifican cada camino.",
+    "motivo_secundario": "",
+    "justificacion": "La historia es muy empática con la experiencia real del cuidador en telemedicina, pero te quedaste corto en Gherkin: en el único escenario mencionas que el sistema ofrece 'mantener la espera o reprogramar sin costo', dejando sin especificar cómo se comporta esa reprogramación ni a partir de qué minuto se cancela por inasistencia del médico."
+  },
+  {
+    "titulo_hu": "HU-43: Cronjob de purga de sesiones WebRTC de telemedicina",
+    "hu": "Como sistema de telemedicina quiero ejecutar un demon en Python cada 30 minutos que mate los contenedores Docker huérfanos del servidor TURN/STUN de Jitsi para liberar memoria RAM en el clúster Kubernetes.",
+    "ca": "Given que hay pods de Jitsi con más de 2 horas de creados y 0 participantes\nWhen corre el script cleanup_webrtc.py\nThen se ejecuta kubectl delete pod de forma rápida y segura.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Parcial",
+    "I": 2,
+    "N": 0,
+    "V": 1,
+    "E": 1,
+    "S": 2,
+    "T": 0,
+    "G": 1,
+    "errores": [
+      2,
+      8,
+      9,
+      18,
+      21
+    ],
+    "ruido_redaccion": [
+      "spanglish"
+    ],
+    "motivo_principal": "Acumula cinco errores: rol de sistema ('Como sistema de telemedicina'), tarea de infraestructura DevOps, imposición de Python/Docker/Jitsi/Kubernetes, Gherkin en inglés/español y cierre subjetivo ('rápida y segura').",
+    "motivo_secundario": "",
+    "justificacion": "El sistema de telemedicina no es un actor humano y matar pods de Kubernetes con un script en Python es una tarea de infraestructura DevOps, no una historia de usuario (V=1, N=0). Además, mezclaste palabras clave en inglés ('Given que / When / Then') y cerraste el escenario con las palabras subjetivas 'rápida y segura' (T=0)."
+  },
+  {
+    "titulo_hu": "HU 44 Corrección de resultado de laboratorio ya validado (Addendum)",
+    "hu": "Como bacteriólogo de laboratorio clínico quiero emitir una nota aclaratoria (enmienda/addendum) sobre un informe de laboratorio ya firmado sin borrar el resultado original para corregir un error detectado post-validación manteniendo la trazabilidad médico-legal de ambas versiones.",
+    "ca": "Escenario 1: Emisión de enmienda con notificación obligatoria al médico\nDado que el informe \"LAB-7712\" de Potasio sérico fue validado a las 09:00 con valor 4.1 mEq/L\nCuando el bacteriólogo registra una enmienda a las 09:40 actualizando el valor a 5.6 mEq/L y justificando \"Error en dilución de muestra reportado por control de calidad interno\"\nEntonces el informe muestra el nuevo valor 5.6 mEq/L con la etiqueta \"Informe Enmendado\", conserva visible en el historial el registro original de 4.1 mEq/L con la hora y motivo del cambio, y envía una alerta prioritaria al médico que ordenó el examen.\n\nEscenario 2: Prohibición de eliminar el registro original\nDado que un informe de laboratorio ya se encuentra en estado \"Validado y firmado\"\nCuando cualquier usuario intenta eliminar o sobrescribir silenciosamente el resultado original\nEntonces el sistema bloquea la eliminación e indica que solo se permite generar una enmienda trazable.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "G": 2,
+    "errores": [],
+    "ruido_redaccion": [],
+    "motivo_principal": "Ninguno (cumple todos los criterios)",
+    "motivo_secundario": "",
+    "justificacion": "Excelente historia: refleja con total fidelidad el estándar legal de historias clínicas y laboratorios (prohibición de sobrescribir sin rastro y uso de addendum con alerta al médico tratante)."
+  },
+  {
+    "titulo_hu": "HU-45 Solicitud de ambulancia medicalizada",
+    "hu": "El sistema debe permitir pedir una ambulancia de forma amigable y sencilla.",
+    "ca": "Escenario: Pedir ambulancia\nDado que se necesita una ambulancia\nCuando se pide en el sistema\nEntonces llega la ambulancia rápido.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 1,
+    "E": 0,
+    "S": 2,
+    "T": 0,
+    "G": 1,
+    "errores": [
+      3,
+      12,
+      13,
+      18,
+      22
+    ],
+    "ruido_redaccion": [],
+    "motivo_principal": "Redactada como requisito sin rol ni beneficio ('El sistema debe permitir...'), demasiado vaga para estimar, usa palabras subjetivas ('amigable y sencilla', 'rápido') y el Gherkin no tiene datos concretos.",
+    "motivo_secundario": "",
+    "justificacion": "En 11 palabras acumulaste cinco errores graves: no usaste la estructura de HU ni identificaste quién pide el traslado ni para qué (V=1), dejaste el alcance tan vago que no se sabe si es despacho propio o convenio (E=0), y pusiste 'amigable, sencilla y rápido' como únicos criterios (T=0, G=1)."
+  },
+  {
+    "titulo_hu": "HU-46: Balance hídrico (líquidos administrados y eliminados)",
+    "hu": "Como enfermero jefe de hospitalización quiero registrar los líquidos administrados (vía oral y endovenosa) y los líquidos eliminados (diuresis, drenajes y emesis) por turno en pacientes con falla cardíaca o renal para calcular automáticamente el balance hídrico acumulado en 24 horas y detectar sobrecarga de volumen o deshidratación.",
+    "ca": "Escenario 1: Cálculo de balance hídrico positivo al cierre de turno\nDado que el paciente de 70 kg en la cama \"UCI-03\" recibió en las últimas 6 horas 800 mL de solución salina IV y 200 mL de agua oral (Total administrado: 1000 mL)\nY registró una diuresis por sonda vesical de 350 mL sin otras pérdidas medibles (Total eliminado: 350 mL)\nCuando el enfermero cierra el corte del turno de 6 horas\nEntonces el sistema calcula un balance hídrico parcial de \"+650 mL\" y un gasto urinario de \"0.83 mL/kg/hora\".\n\nEscenario 2: Alerta por oliguria (gasto urinario menor a 0.5 mL/kg/hora)\nDado que el paciente de 80 kg eliminó únicamente 120 mL de orina en un periodo de 6 horas\nCuando el enfermero registra el volumen de diuresis del turno\nEntonces el sistema calcula un gasto urinario de \"0.25 mL/kg/hora\" y resalta la alerta clínica \"Oliguria detectada (< 0.5 mL/kg/h)\".",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "G": 2,
+    "errores": [],
+    "ruido_redaccion": [],
+    "motivo_principal": "Ninguno (cumple todos los criterios)",
+    "motivo_secundario": "",
+    "justificacion": "Magnífica historia clínica: explica por qué el balance hídrico es vital en pacientes renales/cardíacos y aporta en los escenarios Gherkin las fórmulas exactas en mL y gasto urinario por kg/hora para que el equipo de desarrollo y QA no tengan ninguna duda."
+  },
+  {
+    "titulo_hu": "HU 47 Consulta de copagos y topes anuales por paciente",
+    "hu": "Como paciente con cita programada del régimen contributivo (beneficiario) quiero consultar cuánto dinero he pagado acumulado en copagos durante el año calendario para [completar beneficio del paciente]",
+    "ca": "Escenario: Consulta de acumulado anual\nDado que el paciente beneficiario categoría A tiene un tope legal máximo de copagos por año calendario de 11.5 UVT ($541.248 COP)\nY durante el año 2026 ya ha pagado $480.000 COP en hospitalizaciones previas\nCuando consulta su estado de topes de copago en el portal del paciente\nEntonces el sistema muestra que lleva $480.000 COP acumulados y que solo le restan $61.248 COP para quedar exento de copagos por el resto del año.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 0,
+    "E": 0,
+    "S": 2,
+    "T": 2,
+    "G": 2,
+    "errores": [
+      4
+    ],
+    "ruido_redaccion": [
+      "tildes omitidas",
+      "copiar y pegar con restos del formato",
+      "falta de punto final"
+    ],
+    "motivo_principal": "Dejó la plantilla sin terminar en el beneficio ('para [completar beneficio del paciente]').",
+    "motivo_secundario": "",
+    "justificacion": "Se nota que habías pensado muy bien el caso porque el escenario Gherkin con el cálculo del tope anual en UVT está excelente, pero olvidaste borrar el texto guía '[completar beneficio del paciente]' al final de la HU. Según la rúbrica, dejar marcadores de plantilla sin terminar penaliza automáticamente V=0 y E=0."
+  },
+  {
+    "titulo_hu": "HU-48: Escala de sedación RASS en pacientes ventilados",
+    "hu": "Como enfermero jefe de hospitalización quiero registrar el nivel de sedación y agitación de los pacientes bajo ventilación mecánica.",
+    "ca": "Escenario: Registro de escala RASS\nDado que el paciente está en ventilación mecánica con infusión de Midazolam\nCuando el enfermero evalúa la respuesta del paciente\nEntonces se registra el puntaje RASS correspondiente en la hoja de signos.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 0,
+    "E": 2,
+    "S": 2,
+    "T": 1,
+    "G": 1,
+    "errores": [
+      5,
+      22
+    ],
+    "ruido_redaccion": [],
+    "motivo_principal": "Beneficio ausente en el enunciado de la HU (falta la cláusula 'para...') y escenario Gherkin sin datos concretos de entrada ni de salida.",
+    "motivo_secundario": "",
+    "justificacion": "Omitiste por completo el 'para qué' en la historia de usuario (p. ej., ajustar la titulación de sedantes y evitar la sobresedación o autoextubación), lo que deja V=0. Además, el escenario Gherkin no incluye ningún valor concreto de la escala RASS (de +4 a -5) ni qué ocurre si el paciente está agitado (+2) frente a la meta prescrita."
+  },
+  {
+    "titulo_hu": "HU-49 Alerta de medicamentos LASA (aspecto o nombre parecido)",
+    "hu": "Como químico farmacéutico de dispensación quiero que el sistema resalte con tipografía diferenciada Tall Man Lettering (ej. DOBUTamina vs. DOPamina) y pida doble verificación con código de barras al alistar medicamentos clasificados como LASA para evitar errores de confusión al empacar fármacos de alto riesgo con nombres o envases similares.",
+    "ca": "Escenario 1: Confirmación mediante lectura de código de barras en medicamento LASA\nDado que la orden médica solicita 1 ampolla de \"DOBUTamina 250 mg/5 mL\" (clasificado como medicamento LASA de alto riesgo)\nCuando el químico farmacéutico escanea por error el código de barras de una ampolla de \"DOPamina 200 mg/5 mL\"\nEntonces el sistema bloquea el alistamiento y emite la alerta crítica \"Medicamento LASA incorrecto: se esperaba DOBUTamina y se escaneó DOPamina\".\n\nEscenario 2: Coincidencia correcta del código de barras\nDado que la orden solicita \"DOBUTamina 250 mg/5 mL\"\nCuando el químico farmacéutico escanea el código EAN/GTIN correspondiente al lote vigente de \"DOBUTamina 250 mg/5 mL\"\nEntonces el sistema valida la coincidencia y permite continuar con el cierre de la dispensación.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "Sí",
+    "I": 2,
+    "N": 2,
+    "V": 2,
+    "E": 2,
+    "S": 2,
+    "T": 2,
+    "G": 2,
+    "errores": [],
+    "ruido_redaccion": [],
+    "motivo_principal": "Ninguno (cumple todos los criterios)",
+    "motivo_secundario": "",
+    "justificacion": "Excelente historia: el estándar internacional Tall Man Lettering para medicamentos LASA es una regla del dominio de seguridad farmacéutica (no un capricho de diseño) y los dos escenarios Gherkin prueban con claridad la prevención del error entre Dobutamina y Dopamina."
+  },
+  {
+    "titulo_hu": "HU 50 - Verificacion de derechos y cobertura de poliza al ingreso",
+    "hu": "Como médico de urgencias quiero que al ingresar el documento del paciente el sistema consulte la base de datos ADRES, liquide el copago, imprima las manillas en una impresora Zebra GK420t por puerto USB COM3 y que la pantalla sea súper rápida e intuitiva para usar el sistema.",
+    "ca": "- Hacer scraping a la página de ADRES con Puppeteer.\n- Configurar el driver EPL2 de la impresora Zebra GK420t en el puerto COM3.\n- Que la pantalla cargue bonito y en menos de nada.",
+    "tiene_ca": "Sí",
+    "formato_gherkin": "No",
+    "I": 2,
+    "N": 0,
+    "V": 1,
+    "E": 0,
+    "S": 0,
+    "T": 0,
+    "G": 0,
+    "errores": [
+      2,
+      6,
+      9,
+      10,
+      13,
+      17,
+      18
+    ],
+    "ruido_redaccion": [
+      "tildes omitidas"
+    ],
+    "motivo_principal": "Historia completamente inservible que acumula siete errores: rol clínico inadecuado para labores de facturación/admisión, beneficio circular ('para usar el sistema'), épica con varios objetivos, imposición de hardware/librerías (Zebra GK420t, COM3, Puppeteer), adjetivos subjetivos ('súper rápida, intuitiva, bonito') y CA redactados como tareas técnicas sin Gherkin.",
+    "motivo_secundario": "",
+    "justificacion": "Esta historia tiene fallos en todos los frentes: el médico de urgencias no es quien liquida copagos ni configura impresoras en admisiones, el beneficio 'para usar el sistema' es circular (V=1) y mezclaste tres objetivos distintos imponiendo un modelo exacto de impresora Zebra por puerto COM3 (N=0, S=0). Para rematar, los criterios de aceptación no están en Gherkin, piden hacer web scraping con Puppeteer y usan frases subjetivas como 'que cargue bonito y en menos de nada' (T=0, G=0)."
+  }
+]
