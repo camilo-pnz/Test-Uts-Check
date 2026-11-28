@@ -8,7 +8,7 @@
 | Correcciones del Scrum Master y plan del Sprint 8 | Director, Scrum Master y equipo | [CORRECCIONES_SCRUM_MASTER.md](CORRECCIONES_SCRUM_MASTER.md) | [word/CORRECCIONES_SCRUM_MASTER.docx](word/CORRECCIONES_SCRUM_MASTER.docx) |
 
 
-**Despliegue gratuito (Hugging Face + Neon):** [DESPLIEGUE.md](DESPLIEGUE.md)
+**Despliegue (Azure for Students + Neon):** [DESPLIEGUE.md](DESPLIEGUE.md)
 
 ## Carpetas
 

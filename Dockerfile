@@ -1,12 +1,12 @@
-# HU-CHECK UTS — imagen única (frontend + backend) para Hugging Face Spaces.
+# HU-CHECK UTS — imagen única (frontend + backend) para desplegar en un solo contenedor
+# (Azure App Service, Hugging Face Spaces u otro).
 #
-# Sirve en dos modos:
-#  - En el Space: el repositorio del Space solo tiene este Dockerfile y un README. La imagen
-#    clona el código de REPO_URL (repositorio público) al compilar.
-#  - En local (para probar): docker build --build-arg REPO_URL= -t hu-check-uts .
-#    Con REPO_URL vacío usa el código de la carpeta actual.
+# Modos de compilación:
+#  - Con el código de la carpeta actual (GitHub Actions, local):
+#      docker build --build-arg REPO_URL= -t hu-check-uts .
+#  - Clonando el repositorio público (cuando solo se sube este Dockerfile, p. ej. a un Space).
 #
-# Variables que se configuran como secretos del Space (nunca en este archivo):
+# Variables que se configuran en la plataforma (nunca en este archivo):
 #   DATABASE_URL (PostgreSQL de Neon), SECRET_KEY, DOCENTE_INVITE_CODE
 
 # ─── 1. Código fuente ─────────────────────────────────────────────────────────
@@ -56,12 +56,13 @@ COPY --from=frontend --chown=user /src/frontend/dist ./frontend_dist
 # Configuración del despliegue (los secretos van en el Space, no aquí)
 ENV ENVIRONMENT=production \
     FRONTEND_DIR=/home/user/app/frontend_dist \
-    FRAME_ANCESTORS="https://huggingface.co" \
-    TRUSTED_PROXIES='["10.0.0.0/8","172.16.0.0/12","192.168.0.0/16","100.64.0.0/10","127.0.0.1/32"]' \
+    FRAME_ANCESTORS="'none'" \
+    TRUSTED_PROXIES='["10.0.0.0/8","172.16.0.0/12","192.168.0.0/16","100.64.0.0/10","169.254.0.0/16","127.0.0.1/32"]' \
     RATE_LIMIT_MAX_REQUESTS=600 \
     LLM_PROVIDER=heuristic
 
 EXPOSE 7860
+# En Azure App Service, definir WEBSITES_PORT=7860 en la configuración
 # Migraciones contra Neon y arranque. Un solo proceso: el rate limit y el bloqueo de login
 # viven en memoria y deben ser compartidos por todas las peticiones.
 CMD ["sh", "-c", "alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port 7860"]
