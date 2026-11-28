@@ -9,6 +9,7 @@ psycopg2-binary==2.9.10
 
 # ─── Configuración y validación ───────────────────────────────────────────────
 pydantic==2.9.2
+email-validator==2.3.0
 pydantic-settings==2.6.1
 PyYAML==6.0.2
 
