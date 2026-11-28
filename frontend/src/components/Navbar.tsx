@@ -2,7 +2,7 @@ import React from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { healthApi } from '../api'
 import { useAppStore, AppTab } from '../store'
-import { LogOut, Sparkles } from 'lucide-react'
+import { LogOut, MessageSquareText, Sparkles } from 'lucide-react'
 
 const ROLES: Record<string, string> = {
   ADMIN: 'Administrador',
@@ -112,6 +112,22 @@ export const Navbar: React.FC = () => {
             />
             <span className="sr-only">{bdActiva ? 'Base de datos activa' : 'Base de datos inactiva'}</span>
           </span>
+
+          {/* Formulario de opinión: solo si el backend tiene configurado FEEDBACK_FORM_URL */}
+          {health?.formulario_opinion?.startsWith('https://') && (
+            <a
+              id="btn-nav-opinion"
+              href={health.formulario_opinion}
+              target="_blank"
+              rel="noopener noreferrer"
+              title="Danos tu opinión (encuesta anónima)"
+              className={botonCabecera}
+            >
+              <MessageSquareText aria-hidden="true" className="h-4 w-4" />
+              <span className="hidden xl:inline">Danos tu opinión</span>
+              <span className="sr-only xl:hidden">Danos tu opinión (encuesta anónima)</span>
+            </a>
+          )}
 
           <button
             id="btn-nav-ai-assistant"

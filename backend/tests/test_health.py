@@ -1,10 +1,23 @@
 from __future__ import annotations
 
+import pytest
 from fastapi.testclient import TestClient
 
 from app.main import app
 
 client = TestClient(app)
+
+
+def test_formulario_de_opinion_solo_https(monkeypatch: pytest.MonkeyPatch) -> None:
+    from app.core.config import settings
+
+    monkeypatch.setattr(settings, "FEEDBACK_FORM_URL", None)
+    assert client.get("/api/health").json()["formulario_opinion"] is None
+    monkeypatch.setattr(settings, "FEEDBACK_FORM_URL", "javascript:alert(1)")
+    assert client.get("/api/health").json()["formulario_opinion"] is None
+    url = "https://forms.office.com/r/abc123"
+    monkeypatch.setattr(settings, "FEEDBACK_FORM_URL", url)
+    assert client.get("/api/health").json()["formulario_opinion"] == url
 
 
 def test_health_acepta_head() -> None:

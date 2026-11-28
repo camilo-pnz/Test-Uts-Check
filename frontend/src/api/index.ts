@@ -41,6 +41,7 @@ export const healthApi = {
     sprint_title?: string
     demo_mode?: boolean
     base_datos?: 'activa' | 'inactiva'
+    formulario_opinion?: string | null
   }> => {
     const res = await api.get('/health', { baseURL: '/api' })
     return res.data

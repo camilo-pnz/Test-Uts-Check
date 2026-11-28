@@ -92,6 +92,12 @@ async def health_check() -> dict:
         "demo_mode": settings.demo_activo,
         # spacy_es_core_news_md = respaldo menos preciso (falta el modelo de Sentence Transformers)
         "modelo_similitud": modelo_de_similitud_activo(),
+        # Solo enlaces https: la interfaz lo abre en otra pestaña
+        "formulario_opinion": (
+            settings.FEEDBACK_FORM_URL
+            if (settings.FEEDBACK_FORM_URL or "").startswith("https://")
+            else None
+        ),
     }
 
 

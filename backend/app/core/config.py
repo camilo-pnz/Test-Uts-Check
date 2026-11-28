@@ -77,6 +77,9 @@ class Settings(BaseSettings):
     # Despliegue de un solo contenedor (Hugging Face): carpeta del build del frontend que sirve
     # el propio backend, y quién puede incrustar la app en un iframe (CSP frame-ancestors).
     FRONTEND_DIR: str | None = None
+    # Enlace público del formulario de opinión (Microsoft Forms, Google Forms…). Si está vacío,
+    # la interfaz no muestra el botón «Danos tu opinión».
+    FEEDBACK_FORM_URL: str | None = None
     FRAME_ANCESTORS: str = "'none'"
     RATE_LIMIT_MAX_REQUESTS: int = 120  # requests por minuto por IP
     RATE_LIMIT_WINDOW_SECONDS: int = 60
